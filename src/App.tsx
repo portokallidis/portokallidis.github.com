@@ -55,14 +55,14 @@ export default function App({ initialYear = new Date().getFullYear() }: { initia
   const [year, setYear] = useState(initialYear);
   useEffect(() => { setYear(new Date().getFullYear()); }, []);
   const published = publishedRoute(pathname);
-  const links = [{ path: '/work', label: 'Work' }, { path: '/about', label: 'About' }];
+  const links = [{ path: '/work/', label: 'Work' }, { path: '/about/', label: 'About' }];
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="site-header"><div className="header-inner frame">
       <Brand />
       <nav aria-label="Main navigation">
         {links.map(({ path, label }) => {
-          const active = published && (published.path === path || published.path.startsWith(path + '/'));
+          const active = published?.path.startsWith(path);
           return <Link key={path} to={path} aria-current={active ? 'page' : undefined}>{label}</Link>;
         })}
         <Link to="/#contact">Contact <Arrow diagonal /></Link>
@@ -73,13 +73,13 @@ export default function App({ initialYear = new Date().getFullYear() }: { initia
         <NavigationEffects />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
+          <Route path="/work/" element={<Work />} />
           {routeManifest.filter(route => route.kind === 'case').map(route =>
             <Route key={route.path} path={route.path} element={<CaseStudy slug={route.slug} />} />
           )}
-          <Route path="/about" element={<About />} />
-          <Route path="/privacy" element={<Privacy />} />
-          {retiredLabPaths.map(path => <Route key={path} path={path} element={<Navigate to="/work" replace />} />)}
+          <Route path="/about/" element={<About />} />
+          <Route path="/privacy/" element={<Privacy />} />
+          {retiredLabPaths.map(path => <Route key={path} path={path} element={<Navigate to="/work/" replace />} />)}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
@@ -89,7 +89,7 @@ export default function App({ initialYear = new Date().getFullYear() }: { initia
       <nav aria-label="Footer navigation">
         <a href={contact.github}>GitHub <Arrow diagonal /></a>
         <a href="https://2025.nporto.com/">2025 archive <Arrow diagonal /></a>
-        <Link to="/privacy">Privacy</Link>
+        <Link to="/privacy/">Privacy</Link>
       </nav>
     </footer>
   </>;

@@ -4,6 +4,31 @@ import { portfolioTagline, routeManifest } from '../../src/route-manifest';
 
 const routes = routeManifest.map(route => route.path);
 
+test('crawler policy distinguishes search from training and the sitemap lists direct canonical URLs', async ({ request }) => {
+  const robots = await request.get('/robots.txt', { maxRedirects: 0 });
+  expect(robots.status()).toBe(200);
+  const policy = (await robots.text()).trim().split(/\n\s*\n/);
+  expect(policy).toEqual(expect.arrayContaining([
+    'User-agent: *\nAllow: /',
+    'User-agent: OAI-SearchBot\nAllow: /',
+    'User-agent: ChatGPT-User\nAllow: /',
+    'User-agent: GPTBot\nDisallow: /',
+    'Sitemap: https://nporto.com/sitemap.xml',
+  ]));
+  const sitemap = await request.get('/sitemap.xml', { maxRedirects: 0 });
+  expect(sitemap.status()).toBe(200);
+  const addresses = Array.from((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g), match => new URL(match[1]));
+  expect(addresses.map(url => url.pathname)).toEqual(routes);
+  for (const address of addresses) {
+    expect(address.origin).toBe('https://nporto.com');
+    expect(address.pathname).toMatch(/\/$/);
+    const response = await request.get(address.pathname, { maxRedirects: 0 });
+    expect(response.status(), address.href).toBe(200);
+    expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/noindex|none/i);
+    expect(await response.text()).toContain('<link rel="canonical" href="' + address.href + '">');
+  }
+});
+
 test('every route serves unique complete HTML before JavaScript', async ({ browser, request }) => {
   const titles = new Set<string>();
   const favicon = await request.get('/favicon.ico');
@@ -25,12 +50,12 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
         await expect(page.locator('.cover-intro')).toHaveText(portfolioTagline);
         await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', portfolioTagline);
       }
-      if (route === '/about') {
+      if (route === '/about/') {
         const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
         expect(profile.mainEntity.name).toBe('Nick Portokallidis');
         expect(profile.mainEntity.description).toBe(portfolioTagline);
       }
-      if (route === '/work/carre' || route === '/work/thrombus-plus') {
+      if (route === '/work/carre/' || route === '/work/thrombus-plus/') {
         await expect(page.locator('.case-facts dd').first()).toHaveText('Research Software Engineer');
       }
       const title = await page.title();
@@ -60,9 +85,9 @@ test('host returns real 404s, removes public recordings, and redirects legacy ro
     expect((await request.get(route)).status(), route).toBe(404);
   }
   const redirects: Record<string, string> = {
-    '/projects': '/work', '/demos': '/work', '/demos/': '/work', '/lab': '/work', '/lab/': '/work', '/lab/ask-about-my-work': '/work',
-    '/cv': '/about', '/cv/index.html': '/about', '/cv/short_cv.html': '/about', '/academic': '/about', '/techstack': '/about',
-    '/work/': '/work', '/work/carre/': '/work/carre',
+    '/projects': '/work/', '/demos': '/work/', '/demos/': '/work/', '/lab': '/work/', '/lab/': '/work/', '/lab/ask-about-my-work': '/work/',
+    '/cv': '/about/', '/cv/index.html': '/about/', '/cv/short_cv.html': '/about/', '/academic': '/about/', '/techstack': '/about/',
+    '/work': '/work/', '/work/carre': '/work/carre/',
   };
   for (const [from, to] of Object.entries(redirects)) {
     const response = await request.get(from, { maxRedirects: 0 });
@@ -90,18 +115,18 @@ test('navigation hydrates cleanly and restores history', async ({ page }) => {
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(navigation.getByRole('link')).toHaveCount(3);
   await navigation.getByRole('link', { name: 'Work', exact: true }).click();
-  await expect(page).toHaveURL(/\/work$/);
+  await expect(page).toHaveURL(/\/work\/$/);
   await expect(page.locator('main')).toBeFocused();
   await page.locator('main').getByRole('link', { name: /CARRE|healthcare knowledge/i }).first().click();
-  await expect(page).toHaveURL(/\/work\/carre$/);
+  await expect(page).toHaveURL(/\/work\/carre\/$/);
   await expect(page.getByRole('navigation', { name: 'Case study sections' })).toBeVisible();
   // Let the static page's route module hydrate before testing back/forward navigation.
   await page.reload({ waitUntil: 'networkidle' });
   await expect(page.locator('h1')).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL(/\/work$/);
+  await expect(page).toHaveURL(/\/work\/$/);
   await page.goForward();
-  await expect(page).toHaveURL(/\/work\/carre$/);
+  await expect(page).toHaveURL(/\/work\/carre\/$/);
   expect(errors).toEqual([]);
 });
 
@@ -140,8 +165,8 @@ test('nested 404 hydrates coherently and restores metadata when navigating to wo
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await navigation.getByRole('link', { name: 'Work', exact: true }).click();
-  await expect(page).toHaveURL(/\/work$/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nporto.com/work');
+  await expect(page).toHaveURL(/\/work\/$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nporto.com/work/');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(navigation.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute('aria-current', 'page');
   expect(errors).toEqual([]);
@@ -242,8 +267,8 @@ test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open 
   await expect(work).toBeInViewport();
   const stories = work.locator('article a');
   await expect(stories).toHaveCount(2);
-  await expect(stories.nth(0)).toHaveAttribute('href', '/work/sylva');
-  await expect(stories.nth(1)).toHaveAttribute('href', '/work/thrombus-plus');
+  await expect(stories.nth(0)).toHaveAttribute('href', '/work/sylva/');
+  await expect(stories.nth(1)).toHaveAttribute('href', '/work/thrombus-plus/');
   for (const [index, brand] of ['sylva', 'thrombus-plus'].entries()) {
     const logo = stories.nth(index).locator('img');
     await expect(logo).toHaveAttribute('src', '/brand/' + brand + '.png');
@@ -253,7 +278,7 @@ test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('ThrombUS+.');
   await page.getByRole('banner').getByRole('link', { name: 'nporto.com, home' }).click();
   await page.getByRole('link', { name: /published AI research/i }).click();
-  await expect(page).toHaveURL(/\/about#publications$/);
+  await expect(page).toHaveURL(/\/about\/#publications$/);
   await expect(page.locator('#publications h2')).toBeInViewport();
 });
 
@@ -302,8 +327,8 @@ test('the plain-text guide links to the public work and research without JavaScr
   expect(response.headers()['content-type']).toContain('text/plain');
   const guide = await response.text();
   expect(guide).toContain(portfolioTagline);
-  expect(guide).toContain('[ThrombUS+](https://nporto.com/work/thrombus-plus): Research Software Engineer, 2024-2027');
-  expect(guide).toContain('[CARRE](https://nporto.com/work/carre): Research Software Engineer, 2014-2016');
+  expect(guide).toContain('[ThrombUS+](https://nporto.com/work/thrombus-plus/): Research Software Engineer, 2024-2027');
+  expect(guide).toContain('[CARRE](https://nporto.com/work/carre/): Research Software Engineer, 2014-2016');
   expect(guide).toContain('https://doi.org/10.5220/0014741500004070');
   expect(guide).not.toMatch(/sourceReference|CV 2025, page|Owner implementation request/);
 });

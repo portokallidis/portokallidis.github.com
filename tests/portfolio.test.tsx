@@ -25,7 +25,7 @@ it('uses unnumbered descriptive experience links', () => {
   render(<MemoryRouter><Home /></MemoryRouter>);
   const experience = screen.getByRole('region', { name: 'Experience in brief' });
   for (const link of within(experience).getAllByRole('link')) expect(link).not.toHaveTextContent(/\d/);
-  expect(within(experience).getByRole('link', { name: /published AI research/i })).toHaveAttribute('href', '/about#publications');
+  expect(within(experience).getByRole('link', { name: /published AI research/i })).toHaveAttribute('href', '/about/#publications');
 });
 
 it('introduces Nick without assigning the visitor to an industry', () => {

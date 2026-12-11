@@ -33,7 +33,7 @@ function text(html: string): string {
 
 await visit(root);
 for (const route of routes) {
-  const path = route === '/' ? 'index.html' : `${route.slice(1)}/index.html`;
+  const path = `${route.slice(1)}index.html`;
   const html = await readFile(join(root, path), 'utf8');
   const title = /<title>([\s\S]*?)<\/title>/i.exec(html)?.[1];
   assert(title && !titles.has(title), `Missing or duplicate title: ${route}`);
@@ -43,7 +43,7 @@ for (const route of routes) {
   assert(description && !descriptions.has(description), `Missing or duplicate description: ${route}`);
   descriptions.add(description);
   const canonical = html.match(/<link\b[^>]*>/gi)?.find((tag) => attribute(tag, 'rel') === 'canonical');
-  assert.equal(canonical && attribute(canonical, 'href'), `${origin}${route === '/' ? '/' : route}`, `Incorrect canonical: ${route}`);
+  assert.equal(canonical && attribute(canonical, 'href'), `${origin}${route}`, `Incorrect canonical: ${route}`);
   const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
   assert.equal(headings.length, 1, `Expected exactly one H1: ${route}`);
   assert(text(headings[0][1]).length > 5, `Empty page heading: ${route}`);
@@ -70,7 +70,7 @@ for (const policy of policies) {
   assert.equal(directives.get('worker-src'), "'none'", 'Production must not enable model workers');
 }
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
-for (const route of routes) assert(sitemap.includes(`<loc>${origin}${route === '/' ? '/' : route}</loc>`), `Sitemap missing ${route}`);
+for (const route of routes) assert(sitemap.includes(`<loc>${origin}${route}</loc>`), `Sitemap missing ${route}`);
 assert(![...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].some((match) => match[1].includes('?')), 'Sitemap must exclude query variants');
 for (const file of files) {
   assert(!portablePath.test(file), `Portable model artifact must not deploy: ${file}`);

@@ -43,7 +43,7 @@ export function Contact() {
 
 export function ProjectStory({ project }: { project: Project }) {
   return <article className="project-story" id={project.slug}>
-    <Link className="project-row" to={'/work/' + project.slug}>
+    <Link className="project-row" to={`/work/${project.slug}/`}>
       <div className="project-id"><span className="metadata">{project.domain}{project.classification === 'research' && ' · ' + project.role}</span><h3>{project.name}</h3></div>
       <p>{project.title}</p>
       <ProjectLogo {...project.logo} />

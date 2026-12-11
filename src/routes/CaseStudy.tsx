@@ -18,7 +18,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
     <div className="frame inner-page">
       <header className="case-intro">
         <h1>{project.name}<span className="stop">.</span></h1>
-        <Link className="back-link" to="/work"><Arrow /> Project index</Link>
+        <Link className="back-link" to="/work/"><Arrow /> Project index</Link>
         <p className="standfirst">{project.title}</p>
         <dl className="case-facts">
           <div><dt>My role</dt><dd>{project.role}</dd></div>
@@ -35,7 +35,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Markdown skipHtml components={{ h2: ({ children }) => <h2 id={headingId(String(children))}>{children}</h2> }}>{project.body}</Markdown>
         </article>
       </div>
-      <Link className="next-project" to={'/work/' + next.slug}>
+      <Link className="next-project" to={`/work/${next.slug}/`}>
         <span className="metadata">Next project</span><strong>{next.name}</strong><Arrow />
       </Link>
     </div>

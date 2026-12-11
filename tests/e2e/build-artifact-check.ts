@@ -24,7 +24,7 @@ async function verifyDeploymentBoundary(): Promise<void> {
     cwd: fixture, encoding: 'utf8', timeout: 30_000,
   });
   for (const route of routeManifest) {
-    const path = route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`;
+    const path = `${route.path.slice(1)}index.html`;
     await write(path, `<html><head><title>Verifier fixture ${route.path}</title><meta name="description" content="Synthetic verification fixture for ${route.path}"><link rel="canonical" href="${origin}${route.path}"></head><body><main><h1>Deployment fixture ${route.path}</h1><p>${'This synthetic page exercises build policy and does not represent published content. '.repeat(3)}</p></main></body></html>`);
   }
   await write('404.html', '<h1>Not found</h1>');

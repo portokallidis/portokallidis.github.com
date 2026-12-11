@@ -7,9 +7,9 @@ import { portfolioTagline, siteOrigin } from '../route-manifest';
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  url: siteOrigin + '/about',
+  url: siteOrigin + '/about/',
   mainEntity: {
-    '@type': 'Person', '@id': siteOrigin + '/about#nick', name: 'Nick Portokallidis',
+    '@type': 'Person', '@id': siteOrigin + '/about/#nick', name: 'Nick Portokallidis',
     url: siteOrigin + '/', description: portfolioTagline, image: siteOrigin + '/art/nick-portrait.webp',
     sameAs: [contact.github], knowsAbout: practiceAreas,
   },
@@ -23,8 +23,8 @@ export default function About() {
       <header className="about-intro" id="approach">
         <div>
           <p className="standfirst">I came to software through mathematics. I’ve since built applications, led development teams, and published research with people from several fields.</p>
-          <p>At <Link to="/work/sylva">SYLVA AG</Link>, I spent seven years leading the development of tools for teachers. I worked on the architecture, reviewed code, and built the platform alongside the team.</p>
-          <p>In healthcare research, I’ve helped connect wearable sensors with software and co-authored a dataset paper on evaluating AI with ultrasound video. <Link to="/work/thrombus-plus">Read about ThrombUS+ <Arrow diagonal /></Link></p>
+          <p>At <Link to="/work/sylva/">SYLVA AG</Link>, I spent seven years leading the development of tools for teachers. I worked on the architecture, reviewed code, and built the platform alongside the team.</p>
+          <p>In healthcare research, I’ve helped connect wearable sensors with software and co-authored a dataset paper on evaluating AI with ultrasound video. <Link to="/work/thrombus-plus/">Read about ThrombUS+ <Arrow diagonal /></Link></p>
         </div>
         <Portrait />
       </header>
