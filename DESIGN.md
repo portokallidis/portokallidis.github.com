@@ -35,7 +35,7 @@ components:
 Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting on a plain warm-white background. Each selected project pairs his contribution with the official company or project logo.
 
 - The bare NP monogram links home.
-- The frameless portrait shows the paper through its transparent edges.
+- The frameless portrait shows the paper through its transparent edges. Hovering the photo lets both eyes follow the mouse a little to the left or right. Touch and reduced motion keep the drawing still.
 
 ## Colors
 
@@ -56,8 +56,8 @@ Draw the action face with a thin ink border and a transparent interior. The soli
 ## Components
 
 - Underline the current navigation link. Give supporting links a stroked arrow and primary actions an outlined button with a solid angled shadow.
-- Keep the main navigation visible while scrolling. On wide, tall screens, the About section headings and case-study index stay in view alongside their content.
-- Move the practice strip as the visitor scrolls. Support horizontal swipe and keyboard scrolling. Reduced motion wraps all labels into view.
+- Keep the compact main navigation visible while scrolling. Its divider grows outward from the center over 900ms on the first scroll and retracts over 230ms at the top. On wide, tall screens, the About section headings and case-study index stay in view alongside their content.
+- The practice areas roll from edge to edge in a seamless leftward loop. Keyboard focus holds the strip still and reduced motion wraps the full list.
 - Use each project’s own artwork in its original colors and proportions. The index lines up the logos between the descriptions and dates. On phones the logo sits next to the name and the description has the full row. The white NaroClips wordmark uses the blue from its original header.
 
 ## Do's and Don'ts

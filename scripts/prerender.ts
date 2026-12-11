@@ -35,7 +35,7 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 Sitemap: ${origin}/sitemap.xml
 `);

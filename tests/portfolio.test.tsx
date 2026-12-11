@@ -9,8 +9,9 @@ it('introduces Nick by name and exposes the areas of practice as a focusable lis
   expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Nick Portokallidis/i);
   const areas = screen.getByRole('region', { name: 'Areas of practice' });
   expect(areas).toHaveAttribute('tabindex', '0');
+  const list = within(areas).getByRole('list');
   for (const label of ['Distributed Systems', 'Cloud Engineering', 'IoT', 'EdTech', 'AI pipelines']) {
-    expect(within(areas).getByText(label)).toBeInTheDocument();
+    expect(within(list).getByText(label)).toBeInTheDocument();
   }
   expect(screen.queryByRole('checkbox', { name: /pause/i })).toBeNull();
   expect(within(screen.getByRole('region', { name: /Selected work/i })).getAllByRole('link').length).toBeGreaterThan(2);

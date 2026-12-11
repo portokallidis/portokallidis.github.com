@@ -8,6 +8,6 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 Sitemap: https://nporto.com/sitemap.xml

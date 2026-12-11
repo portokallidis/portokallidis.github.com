@@ -4,15 +4,16 @@ import { portfolioTagline, routeManifest } from '../../src/route-manifest';
 
 const routes = routeManifest.map(route => route.path);
 
-test('crawler policy distinguishes search from training and the sitemap lists direct canonical URLs', async ({ request }) => {
+test('the public portfolio allows all crawlers and lists direct canonical URLs', async ({ request }) => {
   const robots = await request.get('/robots.txt', { maxRedirects: 0 });
   expect(robots.status()).toBe(200);
-  const policy = (await robots.text()).trim().split(/\n\s*\n/);
-  expect(policy).toEqual(expect.arrayContaining([
+  const policy = await robots.text();
+  expect(policy).not.toMatch(/^Disallow:[ \t]*\S/im);
+  expect(policy.trim().split(/\n\s*\n/)).toEqual(expect.arrayContaining([
     'User-agent: *\nAllow: /',
     'User-agent: OAI-SearchBot\nAllow: /',
     'User-agent: ChatGPT-User\nAllow: /',
-    'User-agent: GPTBot\nDisallow: /',
+    'User-agent: GPTBot\nAllow: /',
     'Sitemap: https://nporto.com/sitemap.xml',
   ]));
   const sitemap = await request.get('/sitemap.xml', { maxRedirects: 0 });
@@ -51,9 +52,14 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
         await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', portfolioTagline);
       }
       if (route === '/about/') {
+        await expect(page.getByRole('heading', { level: 1, name: 'About Me', exact: true })).toBeVisible();
         const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
         expect(profile.mainEntity.name).toBe('Nick Portokallidis');
         expect(profile.mainEntity.description).toBe(portfolioTagline);
+      }
+      if (route === '/work/') {
+        await expect(page.getByRole('heading', { level: 1, name: 'Selected work' })).toHaveClass('visually-hidden');
+        await expect(page.getByRole('combobox', { name: 'Filter by field' })).toBeVisible();
       }
       if (route === '/work/carre/' || route === '/work/thrombus-plus/') {
         await expect(page.locator('.case-facts dd').first()).toHaveText('Research Software Engineer');
@@ -282,22 +288,65 @@ test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open 
   await expect(page.locator('#publications h2')).toBeInViewport();
 });
 
-test('areas of practice follow the reader’s scroll and wrap under reduced motion', async ({ page }) => {
+test('only the portrait arms the horizontal gaze on each page', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.clock.install();
+  const photo = page.getByAltText('Ink portrait of Nick Portokallidis');
+  const eyes = page.locator('.portrait-eyes');
+  const pixels = () => eyes.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  const logo = page.getByRole('banner').getByRole('link', { name: 'nporto.com, home' });
+
+  await photo.dispatchEvent('pointerenter', { pointerType: 'touch' });
+  await logo.hover();
+  await page.mouse.move(8, 15);
+  await page.clock.runFor(200);
+  await expect(eyes).toBeHidden();
+
+  await photo.hover();
+  await page.mouse.move(8, 30);
+  await page.clock.runFor(1000);
+  await expect(eyes).toBeVisible();
+  const left = await pixels();
+  await page.mouse.move(8, 650);
+  await page.clock.runFor(1000);
+  expect(await pixels()).toBe(left);
+  await page.mouse.move(1200, 650);
+  await page.clock.runFor(1000);
+  expect(await pixels()).not.toBe(left);
+
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'About' }).click();
+  await logo.hover();
+  await page.clock.runFor(200);
+  await expect(eyes).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await photo.hover();
+  await page.mouse.move(8, 30);
+  await page.clock.runFor(200);
+  await expect(eyes).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await photo.hover();
+  await page.mouse.move(8, 30);
+  await page.clock.runFor(200);
+  await expect(eyes).toBeVisible();
+});
+
+test('areas of practice roll automatically without a scrollbar and wrap under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/', { waitUntil: 'networkidle' });
   const strip = page.getByRole('region', { name: 'Areas of practice' });
   await expect(strip.getByRole('listitem')).toHaveCount(12);
-  const offset = () => strip.evaluate(el => el.scrollLeft);
-  await strip.evaluate(el => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - window.innerHeight * .6));
-  await expect.poll(offset).toBeGreaterThan(0);
+  const track = strip.locator('.ticker-track');
+  const offset = () => track.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41);
   const first = await offset();
-  await page.evaluate(() => window.scrollBy(0, 60));
-  await expect.poll(offset).toBeGreaterThan(first);
-  await strip.focus();
-  const beforeKey = await offset();
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(offset).toBeGreaterThan(beforeKey);
+  await expect.poll(offset).toBeLessThan(first - 2);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(strip).toHaveCSS('overflow-x', 'clip');
+  await expect(strip.locator('button, input')).toHaveCount(0);
+  const widths = await track.evaluate(el => Array.from(el.children, group => getComputedStyle(group).width));
+  expect(widths).toHaveLength(2);
+  expect(widths[0]).toBe(widths[1]);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track).toHaveCSS('animation-name', 'none');
   await expect(strip.getByRole('list')).toHaveCSS('flex-wrap', 'wrap');
   expect(await strip.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
@@ -319,6 +368,38 @@ test('navigation and wide-screen bio headings stay visible without covering anch
       await expect.poll(top).toBeLessThan(headerHeight + 40);
     } else await expect.poll(top).toBeLessThan(0);
   }
+});
+
+test('the ticker reaches both screen edges and the compact header reveals its divider from the centre', async ({ page }) => {
+  const header = page.getByRole('banner');
+  const ticker = page.getByRole('region', { name: 'Areas of practice' });
+  const dividerScale = () => header.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el, '::after').transform).a);
+  const duration = () => header.evaluate(el => getComputedStyle(el, '::after').transitionDuration);
+  for (const width of [390, 3840]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const viewport = await page.evaluate(() => document.documentElement.clientWidth);
+    const bounds = await ticker.boundingBox();
+    expect(bounds?.x).toBe(0);
+    expect(bounds?.width).toBe(viewport);
+    const groupWidth = await ticker.locator('.type-strip').first().evaluate((el: HTMLUListElement) => el.offsetWidth);
+    expect(groupWidth).toBeGreaterThanOrEqual(viewport);
+    const size = await header.boundingBox();
+    expect(size!.height).toBeLessThanOrEqual(width === 390 ? 48 : 58);
+    expect(await header.evaluate(el => parseFloat(getComputedStyle(el, '::after').transformOrigin))).toBeCloseTo(viewport / 2, 1);
+    await expect(header).toHaveCSS('box-shadow', 'none');
+    await expect.poll(dividerScale).toBe(0);
+    await page.evaluate(() => window.scrollTo(0, 3));
+    await expect.poll(dividerScale).toBe(1);
+    expect(await duration()).toBe('0.9s');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(dividerScale).toBe(0);
+    expect(await duration()).toBe('0.23s');
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await duration()).toBe('0s');
+  await page.evaluate(() => window.scrollTo(0, 12));
+  await expect.poll(dividerScale).toBe(1);
 });
 
 test('the plain-text guide links to the public work and research without JavaScript', async ({ request }) => {

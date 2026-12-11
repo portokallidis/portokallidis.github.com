@@ -22,4 +22,4 @@ Nick’s ink portrait and standalone NP monogram identify the site. A rolling st
 
 Feature SYLVA AG first, where Nick led development of a platform for creating courses, teaching and grading. Follow it with ThrombUS+, where he contributed to wearable sensing and software integration in deep vein thrombosis research. Use the approved records in `src/content` for roles, dates and publications.
 
-Prerender the pages so readers can browse without JavaScript. Let visitors scroll through the practice areas at their own pace and show the full list when they request reduced motion.
+Prerender the pages so readers can browse without JavaScript. Let the practice areas roll automatically and show the full list when visitors request reduced motion.

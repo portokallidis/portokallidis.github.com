@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { contact } from '../content';
 import type { Project } from '../content';
+import { trackPortraitGaze } from '../portrait-gaze';
 
 export function Arrow({ diagonal = false, down = false }: { diagonal?: boolean; down?: boolean }) {
   const path = diagonal ? 'M5 19 19 5M6 5h13v13' : 'M3 12h17m-7-7 7 7-7 7';
@@ -19,14 +20,22 @@ export function Brand() {
 }
 
 export function Portrait({ cover = false }: { cover?: boolean }) {
-  return <img
-    className={cover ? 'portrait cover-portrait' : 'portrait about-portrait'}
-    src="/art/nick-portrait.webp"
-    srcSet="/art/nick-portrait-480.webp 480w, /art/nick-portrait.webp 800w"
-    sizes={cover ? '(max-width: 650px) 155px, 210px' : '(max-width: 680px) 260px, 340px'}
-    width="800" height="800" fetchPriority={cover ? 'high' : undefined}
-    alt="Ink portrait of Nick Portokallidis"
-  />;
+  const image = useRef<HTMLImageElement>(null);
+  const eyes = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (image.current && eyes.current) return trackPortraitGaze(image.current, eyes.current);
+  }, []);
+  return <span className={cover ? 'portrait cover-portrait' : 'portrait about-portrait'}>
+    <img
+      ref={image}
+      src="/art/nick-portrait.webp"
+      srcSet="/art/nick-portrait-480.webp 480w, /art/nick-portrait.webp 800w"
+      sizes={cover ? '(max-width: 690px) 155px, 210px' : '(max-width: 690px) 180px, 288px'}
+      width="800" height="800" fetchPriority={cover ? 'high' : undefined}
+      alt="Ink portrait of Nick Portokallidis"
+    />
+    <canvas ref={eyes} className="portrait-eyes" width="800" height="800" aria-hidden="true" />
+  </span>;
 }
 
 export function ProjectLogo({ src, width, height, alt = '' }: Project['logo']) {

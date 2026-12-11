@@ -52,13 +52,26 @@ function NavigationEffects () {
 
 export default function App({ initialYear = new Date().getFullYear() }: { initialYear?: number }) {
   const { pathname } = useLocation();
+  const header = useRef<HTMLElement>(null);
   const [year, setYear] = useState(initialYear);
   useEffect(() => { setYear(new Date().getFullYear()); }, []);
+  useEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    const updateDivider = () => element.toggleAttribute('data-scrolled', window.scrollY > 0);
+    updateDivider();
+    window.addEventListener('scroll', updateDivider, { passive: true });
+    window.addEventListener('pageshow', updateDivider);
+    return () => {
+      window.removeEventListener('scroll', updateDivider);
+      window.removeEventListener('pageshow', updateDivider);
+    };
+  }, []);
   const published = publishedRoute(pathname);
   const links = [{ path: '/work/', label: 'Work' }, { path: '/about/', label: 'About' }];
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="site-header"><div className="header-inner frame">
+    <header className="site-header" ref={header}><div className="header-inner frame">
       <Brand />
       <nav aria-label="Main navigation">
         {links.map(({ path, label }) => {

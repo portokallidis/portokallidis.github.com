@@ -15,7 +15,7 @@ export default function Work() {
   return <>
     <div className="frame inner-page">
       <header className="page-intro">
-        <h1>Project index<span className="stop">.</span></h1>
+        <h1 className="visually-hidden">Selected work</h1>
         <p>Browse by field to see what I contributed to each project.</p>
       </header>
       <div className="filter-bar">

@@ -19,7 +19,7 @@ export default function About() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} />
     <div className="frame inner-page about-page">
-      <h1>About Nick<span className="stop">.</span></h1>
+      <h1>About Me<span className="stop" aria-hidden="true">.</span></h1>
       <header className="about-intro" id="approach">
         <div>
           <p className="standfirst">I came to software through mathematics. I’ve since built applications, led development teams, and published research with people from several fields.</p>
