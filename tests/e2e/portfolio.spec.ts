@@ -189,8 +189,10 @@ test('rolling type respects its keyboard pause control and reduced motion', asyn
   await pause.focus();
   await page.keyboard.press('Space');
   await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await expect(page.locator('.motion-label').getByText('Resume', { exact: true })).toBeVisible();
   await page.keyboard.press('Space');
   await expect(track).toHaveCSS('animation-play-state', 'running');
+  await expect(page.locator('.motion-label').getByText('Pause', { exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(track).toHaveCSS('animation-name', 'none');
   await expect(pause).toBeHidden();
@@ -225,23 +227,28 @@ test('the raised work key travels diagonally on press and returns on release', a
   await expect.poll(() => face.evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(top + 3);
 });
 
-test('the personal cover has a light canvas and entirely outlined beveled buttons', async ({ page }) => {
+test('the business portfolio uses a plain background and a solid shadow outside each outlined face', async ({ page }) => {
   await page.goto('/');
   for (const brand of await page.locator('.brand').all()) expect((await brand.innerText()).trim()).toBe('');
-  const key = page.getByRole('link', { name: 'See my work' });
-  const face = key.locator('.key-cap');
-  await expect(face).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  const planes = await face.evaluate(el => ['::before', '::after'].map(pseudo => {
-    const css = getComputedStyle(el, pseudo);
-    return { fill: css.backgroundColor, line: css.borderRightStyle, angle: css.transform };
-  }));
-  for (const plane of planes) {
-    expect(plane.fill).toBe('rgba(0, 0, 0, 0)');
-    expect(plane.line).toBe('solid');
-    expect(plane.angle).not.toBe('none');
-  }
   await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(252, 251, 248)');
-  await expect(page.locator('.cover summary')).toHaveCount(0);
+  for (const surface of await page.locator('html, body, main, .cover').all()) {
+    await expect(surface).toHaveCSS('background-image', 'none');
+  }
+  await expect(page.locator('.desktop-scene, .titlebar, .desk-shortcut')).toHaveCount(0);
+  for (const label of ['See my work', 'Email me']) {
+    const face = page.getByRole('link', { name: label, exact: true }).locator('.key-cap');
+    await expect(face).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(face).toHaveCSS('border-top-style', 'solid');
+    const walls = await face.evaluate(el => ['::before', '::after'].map(pseudo => {
+      const css = getComputedStyle(el, pseudo);
+      return { fill: css.backgroundColor, opacity: css.opacity, angle: css.transform };
+    }));
+    for (const wall of walls) {
+      expect(wall.fill).not.toBe('rgba(0, 0, 0, 0)');
+      expect(wall.opacity).toBe('1');
+      expect(wall.angle).not.toBe('none');
+    }
+  }
 });
 
 test('every edge of the projecting work key activates with a mouse or a tap', async ({ browser }) => {

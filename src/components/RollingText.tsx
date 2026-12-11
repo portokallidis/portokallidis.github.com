@@ -14,14 +14,11 @@ export default function RollingText() {
   return <div className="ticker" role="region" aria-label="Areas of practice">
     <p className="visually-hidden">{disciplines.join(', ')}</p>
     <input className="visually-hidden motion-toggle" type="checkbox" id="pause-ticker" aria-label="Pause rolling text" />
-    <div className="ticker-window" aria-hidden="true">
+    <div className="ticker-viewport" aria-hidden="true">
       <div className="ticker-track"><TypeStrip /><TypeStrip /></div>
     </div>
-    <label className="key motion-label" htmlFor="pause-ticker" title="Pause or resume rolling text">
-      <span className="key-cap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-        <path className="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z" />
-        <path className="play-icon" d="m7 4 13 8-13 8z" />
-      </svg></span>
+    <label className="motion-label" htmlFor="pause-ticker">
+      <span className="pause-text">Pause</span><span className="resume-text">Resume</span>
     </label>
   </div>;
 }

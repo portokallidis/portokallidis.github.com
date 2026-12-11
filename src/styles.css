@@ -69,8 +69,8 @@ main:focus { outline: 0; }
 .site-header nav a[aria-current], .site-header nav a:hover, .site-footer nav a:hover { text-decoration: underline; text-underline-offset: .34em; }
 .text-link, .back-link { display: inline-flex; align-items: center; gap: .32em; width: fit-content; min-height: 40px; font-size: .95rem; }
 
-/* The stationary target includes both projecting edges. The moving face, its
-   two walls, and the small cast shadow are drawn entirely with outlines. */
+/* Only the projecting walls carry ink. Keep the whole silhouette clickable
+   while the transparent face moves. */
 .key {
   --run: 9px;
   --drop: 7px;
@@ -78,23 +78,17 @@ main:focus { outline: 0; }
   position: relative; display: inline-flex; flex: none;
   color: var(--ink); text-decoration: none; touch-action: manipulation;
 }
-.key::before, .key::after { content: ""; position: absolute; }
-.key::before {
-  inset: auto calc(-2px - var(--run)) calc(-2px - var(--drop)) calc(var(--run) + 2px);
-  height: calc(100% - var(--drop)); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
-  opacity: .43; pointer-events: none;
-}
-.key::after { inset: -2px calc(-1px - var(--run)) calc(-1px - var(--drop)) -2px; }
+.key::after { content: ""; position: absolute; inset: -2px calc(-1px - var(--run)) calc(-1px - var(--drop)) -2px; }
 .key-cap {
   --wall-x: var(--run); --wall-y: var(--drop);
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .8em; width: 100%;
   min-height: 44px; padding: .54em 1.08em; pointer-events: none;
-  border: var(--line) solid currentColor;
+  border: var(--line) solid currentColor; background-color: transparent;
   font: 600 .99rem/1.2 var(--body); white-space: nowrap;
   transition: transform 110ms ease-out;
 }
 .key-cap::before, .key-cap::after {
-  content: ""; position: absolute; border: var(--line) solid currentColor; transform-origin: left top;
+  content: ""; position: absolute; border: var(--line) solid currentColor; background-color: currentColor; transform-origin: left top;
 }
 .key-cap::before {
   left: calc(100% + var(--line)); top: calc(0px - var(--line)); width: var(--wall-x); height: calc(100% + var(--line) + var(--line));
@@ -102,7 +96,7 @@ main:focus { outline: 0; }
 }
 .key-cap::after {
   left: calc(0px - var(--line)); top: calc(100% + var(--line)); width: calc(100% + var(--line) + var(--line)); height: var(--wall-y);
-  border-top: 0; transform: skewX(52.125deg);
+  border-top: 0; background-color: color-mix(in srgb, currentColor 80%, var(--paper)); transform: skewX(52.125deg);
 }
 @media (hover: hover) { .key:hover .key-cap { transform: translate(-1px,-1px); } }
 .key:active .key-cap { --wall-x: 1.8px; --wall-y: 1.4px; transform: translate(calc(var(--run) - 1.8px),calc(var(--drop) - 1.4px)); transition-duration: 0s; }
@@ -120,19 +114,20 @@ h1 em, h2 em { font-weight: inherit; }
   display: flex; align-items: center; position: relative; max-width: 1400px; margin-inline: auto;
   border-block: 1px solid var(--rule); padding: 8px max(16px, calc((100% - 1184px)/2)); gap: 12px;
 }
-.ticker-window { overflow: hidden; flex: 1; }
+.ticker-viewport { overflow: hidden; flex: 1; }
 .ticker-track { display: flex; width: max-content; animation: roll-type 48s linear infinite; }
 .type-strip { display: flex; min-width: max(750px, 85vw); justify-content: space-around; flex: none; }
 .type-strip > span { display: inline-flex; align-items: center; justify-content: space-between; white-space: nowrap; gap: clamp(28px, 4vw, 65px); padding-right: clamp(28px, 4vw, 65px); color: #4a5049; font: 500 clamp(.74rem, 1.05vw, .93rem)/1.4 var(--mono); }
 .type-strip svg { width: .56em; height: .56em; color: var(--accent); }
-.motion-label { --run: 3.6px; --drop: 2.8px; --line: 1px; cursor: pointer; margin: 0 5px 3px 0; }
-.motion-label .key-cap { min-height: 27px; width: 31px; padding: 0; }
-.motion-label::before { display: none; }
-.motion-label svg { width: 13px; height: 13px; }
-.motion-toggle:focus-visible ~ .motion-label { outline: 2px dashed var(--accent); outline-offset: 4px; }
-.play-icon, .motion-toggle:checked ~ .motion-label .pause-icon { display: none; }
-.motion-toggle:checked ~ .ticker-window .ticker-track { animation-play-state: paused; }
-.motion-toggle:checked ~ .motion-label .play-icon { display: block; }
+.motion-label {
+  display: inline-grid; place-items: center; flex: none; min-width: 6ch; min-height: 32px;
+  color: var(--muted); font: 500 .78rem/1.2 var(--body); text-decoration: underline; text-underline-offset: .23em; cursor: pointer;
+}
+.motion-label:hover { color: var(--accent); }
+.motion-toggle:focus-visible ~ .motion-label { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.resume-text, .motion-toggle:checked ~ .motion-label .pause-text { display: none; }
+.motion-toggle:checked ~ .ticker-viewport .ticker-track { animation-play-state: paused; }
+.motion-toggle:checked ~ .motion-label .resume-text { display: inline; }
 @keyframes roll-type { to { transform: translateX(-50%); } }
 
 .section { padding-top: clamp(48px, 5.7vw, 87px); }

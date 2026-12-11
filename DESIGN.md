@@ -32,7 +32,7 @@ components:
 
 **Ink portrait on warm paper**
 
-Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting, with enough space to read the name and introduction together.
+Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting on a plain warm-white background. The project rows pair his contribution with a small illustration of the work.
 
 - The bare NP monogram links home.
 - The frameless portrait shows the paper through its transparent edges.
@@ -51,15 +51,15 @@ Center the content within 1056px. Give the homepage introduction 41 characters o
 
 ## Elevation & Depth
 
-Draw the transparent action face and both walls in the same stroke. The walls project 9px right and 7px down, with a faint outline shadow beyond them. A press compresses the walls to 1.8px by 1.4px at the same angle. The pause control starts at 3.6px by 2.8px and uses the two walls alone.
+Draw the action face with a thin ink border and a transparent interior. The solid right and bottom walls form the angled shadow, projecting 9px right and 7px down. The right wall uses ink, and the bottom wall uses an opaque mix of ink and paper. On press, the walls compress to 1.8px by 1.4px at the same angle.
 
 ## Components
 
-- Underline the current navigation link. Give supporting links a stroked arrow and primary actions a square wireframe button.
-- Run the four practice areas in a 48-second loop with a keyboard-operable pause control. Reduced motion shows one wrapping line of labels.
+- Underline the current navigation link. Give supporting links a stroked arrow and primary actions an outlined button with a solid angled shadow.
+- Run the four practice areas in a 48-second loop with a keyboard-operable Pause and Resume text control. Reduced motion shows one wrapping line of labels.
 - Pair each selected project with a desaturated illustration. In the full index, a field selector sits above ruled rows of names, descriptions and dates.
 
 ## Do's and Don'ts
 
-- **Do** keep the link or label and its pointer target stationary while the button face moves.
+- **Do** keep the action link and its pointer target stationary while the button face moves.
 - **Don't** number the experience links.
