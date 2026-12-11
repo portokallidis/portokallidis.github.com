@@ -61,8 +61,8 @@ export const projects: Project[] = [
     classification: 'research',
     role: 'Research participation',
     start: 2024,
-    end: null,
-    dateLabel: 'Start: 2024',
+    end: 2027,
+    dateLabel: '2024-2027',
     summary:
       'Research participation spanning wearable sensor networks, DVT risk-estimation tasks, and system integration. My recorded involvement includes lower-limb activity sensing, wearable integration and signal quality, as well as central intelligence software, communications, security, and privacy. These describe my participation in the research programme, without implying clinical validation.',
     contribution:
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     body: thrombusBody,
     approval,
     sourceReference:
-      'CV 2025, pages 1-2, Research Experience & Projects: ThrombUS+',
+      'CV 2025, pages 1-2, Research Experience & Projects: ThrombUS+. Project dates confirmed by the portfolio owner.',
   },
   {
     slug: 'carre',

@@ -6,7 +6,11 @@ describe('public content boundary', () => {
   it('accepts the approved portfolio and preserves historical dates', () => {
     expect(() => validateProjects(projects)).not.toThrow();
     expect(projects.filter(project => project.featured).map(project => project.slug)).toEqual(['sylva', 'thrombus-plus', 'carre']);
-    expect(projects.find(project => project.slug === 'thrombus-plus')?.dateLabel).toBe('Start: 2024');
+    expect(projects.find(project => project.slug === 'thrombus-plus')).toMatchObject({
+      start: 2024,
+      end: 2027,
+      dateLabel: '2024-2027',
+    });
   });
   it('rejects duplicate slugs, unapproved claims, inferred Present dates, and unsafe Markdown links', () => {
     expect(() => validateProjects([...projects, projects[0]])).toThrow();

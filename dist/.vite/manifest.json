@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-DazyWctn.js",
+    "file": "assets/index-DFPuA2hH.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -17,7 +17,7 @@
     ]
   },
   "src/routes/About.tsx": {
-    "file": "assets/About-QoXyUNWB.js",
+    "file": "assets/About-DptekBlZ.js",
     "name": "About",
     "src": "src/routes/About.tsx",
     "isDynamicEntry": true,
@@ -26,7 +26,7 @@
     ]
   },
   "src/routes/CaseStudy.tsx": {
-    "file": "assets/CaseStudy-BG7bN25r.js",
+    "file": "assets/CaseStudy-DoK2y8BI.js",
     "name": "CaseStudy",
     "src": "src/routes/CaseStudy.tsx",
     "isDynamicEntry": true,
@@ -36,7 +36,7 @@
     ]
   },
   "src/routes/Home.tsx": {
-    "file": "assets/Home-C6_0oRgN.js",
+    "file": "assets/Home-vpwiionr.js",
     "name": "Home",
     "src": "src/routes/Home.tsx",
     "isDynamicEntry": true,
@@ -45,7 +45,7 @@
     ]
   },
   "src/routes/NotFound.tsx": {
-    "file": "assets/NotFound-DVMRcAeJ.js",
+    "file": "assets/NotFound-B9xVNy6r.js",
     "name": "NotFound",
     "src": "src/routes/NotFound.tsx",
     "isDynamicEntry": true,
@@ -54,7 +54,7 @@
     ]
   },
   "src/routes/Privacy.tsx": {
-    "file": "assets/Privacy-D5mGT5mk.js",
+    "file": "assets/Privacy-B2z-6BCQ.js",
     "name": "Privacy",
     "src": "src/routes/Privacy.tsx",
     "isDynamicEntry": true,
@@ -63,7 +63,7 @@
     ]
   },
   "src/routes/Work.tsx": {
-    "file": "assets/Work-B-lUwjfY.js",
+    "file": "assets/Work-brFT1fDB.js",
     "name": "Work",
     "src": "src/routes/Work.tsx",
     "isDynamicEntry": true,
