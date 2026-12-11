@@ -164,6 +164,25 @@ test('published pages pass the automated WCAG AA accessibility audit', async ({ 
   }
 });
 
+test('one self-hosted IBM Plex Mono family sets text and controls on every page', async ({ page }) => {
+  for (const route of [...routes, '/missing']) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const families = await page.locator('header *, main *, footer *').evaluateAll(elements => {
+      const withText = elements.filter(el => el.tagName === 'SELECT' || [...el.childNodes].some(
+        node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
+      ));
+      return [...new Set(withText.map(el => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '')))];
+    });
+    expect(families, route).toEqual(['IBM Plex Mono']);
+    const regular = await page.evaluate(async () => {
+      const [face] = await document.fonts.load('400 16px "IBM Plex Mono"');
+      return face?.status;
+    });
+    expect(regular, route).toBe('loaded');
+  }
+});
+
 test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open their records', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'See my work' }).click();
@@ -173,6 +192,11 @@ test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open 
   await expect(stories).toHaveCount(2);
   await expect(stories.nth(0)).toHaveAttribute('href', '/work/sylva');
   await expect(stories.nth(1)).toHaveAttribute('href', '/work/thrombus-plus');
+  for (const [index, brand] of ['sylva', 'thrombus-plus'].entries()) {
+    const logo = stories.nth(index).locator('img');
+    await expect(logo).toHaveAttribute('src', '/brand/' + brand + '.png');
+    await logo.evaluate((image: HTMLImageElement) => image.decode());
+  }
   await stories.nth(1).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('ThrombUS+.');
   await page.getByRole('banner').getByRole('link', { name: 'nporto.com, home' }).click();

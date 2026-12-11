@@ -1,6 +1,6 @@
 ---
 name: Nick Portokallidis’s portfolio
-description: An ink portrait, serif headlines and ruled project lists on warm white paper.
+description: An ink portrait, IBM Plex Mono and ruled project lists on warm white paper.
 colors:
   paper: "#fcfbf8"
   ink: "#232522"
@@ -8,12 +8,12 @@ colors:
   rule: "#c9cac2"
   accent: "#304a9e"
 typography:
-  display: { fontFamily: '"Instrument Serif", Georgia, serif', fontSize: "clamp(57px, 7.6vw, 115px)", fontWeight: 400, lineHeight: 0.96, letterSpacing: "-.025em" }
-  heading: { fontFamily: '"Instrument Serif", Georgia, serif', fontSize: "clamp(40px, 4.7vw, 68px)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-.025em" }
-  title: { fontFamily: '"Instrument Serif", Georgia, serif', fontSize: "clamp(37px, 4vw, 59px)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-.025em" }
-  body: { fontFamily: '"DM Sans", sans-serif', fontSize: "100%", fontWeight: 400, lineHeight: 1.55 }
-  metadata: { fontFamily: '"IBM Plex Mono", monospace', fontSize: ".72rem", fontWeight: 500, lineHeight: 1.5, letterSpacing: ".06em" }
-  action: { fontFamily: '"DM Sans", sans-serif', fontSize: ".99rem", fontWeight: 600, lineHeight: 1.2 }
+  display: { fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: "clamp(2rem, 5.7vw, 4.25rem)", fontWeight: 400, lineHeight: 1.12, letterSpacing: "-.035em" }
+  heading: { fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: "clamp(1.75rem, 3.5vw, 3rem)", fontWeight: 400, lineHeight: 1.14, letterSpacing: "-.035em" }
+  title: { fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: "clamp(1.5rem, 2.9vw, 2.5rem)", fontWeight: 500, lineHeight: 1.16, letterSpacing: "-.035em" }
+  body: { fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: "100%", fontWeight: 400, lineHeight: 1.65 }
+  metadata: { fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: ".72rem", fontWeight: 500, lineHeight: 1.5, letterSpacing: ".06em" }
+  action: { fontFamily: '"IBM Plex Mono", ui-monospace, monospace', fontSize: ".99rem", fontWeight: 600, lineHeight: 1.2 }
 spacing:
   gutter: "clamp(20px, 5.2vw, 82px)"
   section-top: "clamp(48px, 5.7vw, 87px)"
@@ -32,7 +32,7 @@ components:
 
 **Ink portrait on warm paper**
 
-Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting on a plain warm-white background. The project rows pair his contribution with a small illustration of the work.
+Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting on a plain warm-white background. Each selected project pairs his contribution with the official company or project logo.
 
 - The bare NP monogram links home.
 - The frameless portrait shows the paper through its transparent edges.
@@ -43,11 +43,11 @@ Use ink for headlines, muted gray for supporting text and a fine gray rule betwe
 
 ## Typography
 
-Set headings in Instrument Serif at regular weight and italicize Nick’s name in the greeting. DM Sans carries paragraphs, navigation and actions. IBM Plex Mono sets practice areas and uppercase metadata.
+Use IBM Plex Mono throughout. Regular sets the greeting and body copy, italic emphasizes Nick’s name, medium identifies projects and metadata, and semibold distinguishes actions. Self-host the fonts so the publication list can render authors’ diacritics in the same family.
 
 ## Layout
 
-Center the content within 1056px. Give the homepage introduction 41 characters of measure and case-study prose 66. At 690px and below, the experience links become rows and the case-study index moves above the article. The project list keeps its thumbnails to the right of the copy.
+Center the content within 1056px. Give the homepage introduction up to 64 characters of measure and case-study prose 66. At 690px and below, place the logo beside the project name and let the description span the row. The experience links become rows and the case-study index moves above the article.
 
 ## Elevation & Depth
 
@@ -57,7 +57,7 @@ Draw the action face with a thin ink border and a transparent interior. The soli
 
 - Underline the current navigation link. Give supporting links a stroked arrow and primary actions an outlined button with a solid angled shadow.
 - Run the four practice areas in a 48-second loop with a keyboard-operable Pause and Resume text control. Reduced motion shows one wrapping line of labels.
-- Pair each selected project with a desaturated illustration. In the full index, a field selector sits above ruled rows of names, descriptions and dates.
+- Use the original colors and proportions of the SYLVA and ThrombUS+ wordmarks. In the full index, a field selector sits above ruled rows of names, descriptions and dates.
 
 ## Do's and Don'ts
 

@@ -12,7 +12,7 @@ People considering Nick for a software engineering role, a product collaboration
 
 ## Product purpose
 
-Open with “Hi, I’m Nick Portokallidis.” Introduce his work across software, team leadership and AI research in the first person. Visitors can follow a project to its case study, browse publications and education on the About page, or get in touch.
+Open with “Hi, I’m Nick Portokallidis.” Follow with “I write software, build products, and publish research on AI.” Visitors can follow a project to its case study, browse publications and education on the About page, or get in touch.
 
 ## Brand commitments
 

@@ -5,7 +5,7 @@ export default function Privacy() {
     <header className="page-intro"><h1>Site privacy<span className="stop">.</span></h1></header>
     <article className="prose privacy-copy">
       <h2>Reading the site</h2>
-      <p>These pages, fonts, and illustrations come from the portfolio’s host. The site uses no analytics, advertising, or application cookies. The hosting provider may receive technical details such as your IP address when it delivers a page.</p>
+      <p>These pages, fonts, and images come from the portfolio’s host. The site uses no analytics, advertising, or application cookies. The hosting provider may receive technical details such as your IP address when it delivers a page.</p>
       <h2>Getting in touch</h2>
       <p>The email link opens your mail app. Your email provider and mine handle the message you choose to send. For questions about the site, <a href={'mailto:' + contact.email}>email me</a>.</p>
       <h2>Following a link</h2>

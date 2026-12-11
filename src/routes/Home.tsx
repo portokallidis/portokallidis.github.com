@@ -7,7 +7,7 @@ export default function Home() {
     <section className="cover frame" aria-labelledby="cover-title">
       <Portrait cover />
       <h1 id="cover-title">Hi, I’m <em>Nick Portokallidis</em><span className="stop">.</span></h1>
-      <p className="cover-intro">I write software, lead teams, and publish research on AI. Here’s a little of each.</p>
+      <p className="cover-intro">I write software, build products, and publish research on AI.</p>
       <div className="cover-links">
         <a className="key" href="#selected-work"><span className="key-cap">See my work <Arrow down /></span></a>
         <TextLink to="/about">About me</TextLink>
@@ -19,11 +19,11 @@ export default function Home() {
       <div className="features">
         <article className="feature"><Link className="feature-link" to="/work/sylva">
           <div className="feature-copy"><p className="metadata">Education · Technical lead</p><h3>SYLVA AG <Arrow diagonal /></h3><p>I led development of tools for teachers to create courses, teach classes, and grade student work.</p></div>
-          <img className="project-print" src="/art/education.webp" alt="" width="860" height="430" loading="lazy" decoding="async" />
+          <img className="project-logo" src="/brand/sylva.png" alt="" width="640" height="179" loading="lazy" decoding="async" />
         </Link></article>
         <article className="feature"><Link className="feature-link" to="/work/thrombus-plus">
           <div className="feature-copy"><p className="metadata">Healthcare · Wearable systems</p><h3>ThrombUS+ <Arrow diagonal /></h3><p>I worked on the sensors and software behind a wearable system for research into deep vein thrombosis.</p></div>
-          <img className="project-print" src="/art/ultrasound.webp" alt="" width="720" height="480" loading="lazy" decoding="async" />
+          <img className="project-logo" src="/brand/thrombus-plus.png" alt="" width="1044" height="132" loading="lazy" decoding="async" />
         </Link></article>
       </div>
     </section>

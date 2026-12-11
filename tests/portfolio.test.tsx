@@ -33,5 +33,6 @@ it('introduces Nick without assigning the visitor to an industry', () => {
   render(<MemoryRouter><Home /></MemoryRouter>);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hi, I’m Nick Portokallidis.');
   const intro = screen.getByRole('region', { name: /Hi, I’m Nick Portokallidis/i });
+  expect(within(intro).getByRole('paragraph')).toHaveTextContent(/^I write software, build products, and publish research on AI\.$/);
   expect(intro).not.toHaveTextContent(/healthcare|teacher|classroom|ultrasound|medical|education/i);
 });
