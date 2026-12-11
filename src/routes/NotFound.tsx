@@ -1,6 +1,14 @@
+import { WindowTitle } from '../components/Desktop';
 import { Link } from 'react-router';
 import { Arrow } from '../components/Shared';
 
 export default function NotFound() {
-  return <section className="not-found"><p className="eyebrow">404 / Page not found</p><h1>A path<br /><span>not taken.</span></h1><p>This page doesn’t exist, or its address has changed.<br />There’s still plenty of work to explore.</p><div className="inline-links"><Link className="button" to="/work">Explore selected work<Arrow /></Link><Link className="text-link" to="/">Back to home<Arrow /></Link></div></section>;
+  return <section className="frame inner-page not-found">
+    <WindowTitle icon="document">Page missing.</WindowTitle>
+    <p>That address might be out of date. The project index is a good place to pick up the thread.</p>
+    <div className="cover-links">
+      <Link className="key button" to="/work"><span className="key-cap">Project index <Arrow /></span></Link>
+      <Link className="key text-link" to="/"><span className="key-cap">Back home <Arrow /></span></Link>
+    </div>
+  </section>;
 }

@@ -1,8 +1,10 @@
 /projects /work 301
-/demos /lab/ask-about-my-work 301
-/demos/ /lab/ask-about-my-work 301
-/lab /lab/ask-about-my-work 301
-/lab/ /lab/ask-about-my-work 301
+/demos /work 301
+/demos/ /work 301
+/lab /work 301
+/lab/ /work 301
+/lab/ask-about-my-work /work 301
+/lab/ask-about-my-work/ /work 301
 /cv /about 301
 /cv/ /about 301
 /cv/index.html /about 301

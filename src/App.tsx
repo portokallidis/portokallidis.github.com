@@ -1,14 +1,14 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router';
+import { Brand } from './components/Shared';
+import { PixelIcon } from './components/Desktop';
 import { contact } from './content';
-import { notFoundMeta, publishedRoute, routeManifest, siteOrigin } from './route-manifest';
-import { registerPortfolioTools } from './webmcp';
+import { notFoundMeta, publishedRoute, retiredLabPaths, routeManifest, siteOrigin } from './route-manifest';
 
 const Home = lazy(() => import('./routes/Home'));
 const Work = lazy(() => import('./routes/Work'));
 const CaseStudy = lazy(() => import('./routes/CaseStudy'));
 const About = lazy(() => import('./routes/About'));
-const Ask = lazy(() => import('./routes/Ask'));
 const Privacy = lazy(() => import('./routes/Privacy'));
 const NotFound = lazy(() => import('./routes/NotFound'));
 
@@ -51,20 +51,48 @@ function NavigationEffects () {
   return null;
 }
 
-export default function App () {
-  useEffect(() => registerPortfolioTools(), []);
+export default function App() {
   const { pathname } = useLocation();
   const published = publishedRoute(pathname);
-  const navItems = [{ path: '/work', label: 'Work' }, { path: '/about', label: 'About' }, { path: '/lab/ask-about-my-work', label: 'Ask' }];
+  const links = [{ path: '/work', label: 'Work', icon: 'folder' }, { path: '/about', label: 'About', icon: 'profile' }] as const;
+
   return <>
-    <a href="#main-content" className="skip-link" tabIndex={0}>Skip to content</a>
-    <header className="site-header wrap"><Link className="wordmark" to="/" aria-label="nporto.com, home"><img className="brand-logo" src="/brand/nporto-logo.png" width="48" height="53" alt="nporto.com" /></Link><nav aria-label="Main navigation">{navItems.map(item => { const active = published && (pathname === item.path || pathname.startsWith(item.path + '/')); return <Link key={item.path} to={item.path} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</Link>; })}<Link className="nav-contact" to="/#contact">Contact <span aria-hidden="true">↗</span></Link></nav></header>
-    <main id="main-content" tabIndex={-1} className="wrap">
-      <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}>
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <header className="console-bar">
+      <div className="site-header frame">
+        <Brand />
+        <nav aria-label="Main navigation">
+          {links.map(({ path, label, icon }) => {
+            const active = published && (published.path === path || published.path.startsWith(path + '/'));
+            return <Link className="key" key={path} to={path} aria-current={active ? 'page' : undefined}><span className="key-cap"><PixelIcon name={icon} />{label}</span></Link>;
+          })}
+          <Link className="key" to="/#contact"><span className="key-cap"><PixelIcon name="mail" />Contact</span></Link>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" tabIndex={-1}>
+      <Suspense fallback={<p className="frame loading" role="status">Loading page…</p>}>
         <NavigationEffects />
-        <Routes>{routeManifest.map(route => <Route key={route.path} path={route.path} element={route.kind === 'home' ? <Home /> : route.kind === 'work' ? <Work /> : route.kind === 'case' ? <CaseStudy slug={route.slug} /> : route.kind === 'about' ? <About /> : route.kind === 'ask' ? <Ask /> : <Privacy />} />)}<Route path="/lab" element={<Navigate to="/lab/ask-about-my-work" replace />} /><Route path="/demos" element={<Navigate to="/lab/ask-about-my-work" replace />} /><Route path="*" element={<NotFound />} /></Routes>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<Work />} />
+          {routeManifest.filter(route => route.kind === 'case').map(route =>
+            <Route key={route.path} path={route.path} element={<CaseStudy slug={route.slug} />} />
+          )}
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
+          {retiredLabPaths.map(path => <Route key={path} path={path} element={<Navigate to="/work" replace />} />)}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </Suspense>
     </main>
-    <footer className="site-footer wrap"><div><Link className="footer-name" to="/" aria-label="nporto.com, home"><img className="brand-logo" src="/brand/nporto-logo.png" width="40" height="44" alt="nporto.com" /></Link><p>Nick Portokallidis</p></div><nav aria-label="Footer navigation"><Link to="/work">Work</Link><Link to="/about">About</Link><Link to="/privacy">Privacy</Link><a href="https://2018.nporto.com/">Previous portfolio <span aria-hidden="true">↗</span></a><a href={contact.github}>GitHub <span aria-hidden="true">↗</span></a></nav></footer>
+    <footer className="site-footer frame">
+      <Brand />
+      <nav aria-label="Footer navigation">
+        <a className="key" href={contact.github}><span className="key-cap">GitHub</span></a>
+        <a className="key" href="https://2018.nporto.com/"><span className="key-cap">Previous portfolio</span></a>
+        <Link className="key" to="/privacy"><span className="key-cap">Privacy</span></Link>
+      </nav>
+    </footer>
   </>;
 }

@@ -25,7 +25,6 @@ try {
   }
   await symlink(join(project, 'node_modules'), join(fixture, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   const steps = [
-    ['tsx/dist/cli.mjs', 'scripts/build-content.ts'],
     ['vite/bin/vite.js', 'build'],
     ['vite/bin/vite.js', 'build', '--ssr', 'src/entry-server.tsx', '--outDir', '.build/server'],
     ['tsx/dist/cli.mjs', 'scripts/prerender.ts'],

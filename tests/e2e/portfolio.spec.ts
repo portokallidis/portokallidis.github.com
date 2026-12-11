@@ -1,179 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { routeManifest } from '../../src/route-manifest';
 
-const askPath = '/lab/ask-about-my-work';
-const routes = ['/', '/work', '/work/sylva', '/work/carre', '/work/thrombus-plus', askPath, '/about', '/privacy'];
-const optionalResource = /lab-artifacts|\/assets\/[^/]*(?:AskWork|webgpu|native-answer|answer-context|transformers|onnxruntime)|huggingface\.co|hf\.co|\.onnx(?:$|\?)|\.wasm(?:$|\?)/i;
-const question = 'What did Nick contribute to CARRE?';
-
-async function withoutLocalAI (page: Page) {
-  await page.addInitScript(() => {
-    Object.defineProperty(window, 'LanguageModel', { configurable: true, value: undefined });
-    Object.defineProperty(navigator, 'gpu', { configurable: true, value: undefined });
-  });
-}
-
-interface NativeHarness {
-  creates: number;
-  clones: number;
-  destroyed: number;
-  aborted: number;
-  activation: boolean | null;
-  prompts: string[];
-  progress (value: number): void;
-  finishStartup (): void;
-  finishAnswer (): void;
-}
-
-interface FixtureSession {
-  destroy (): void;
-  clone (options: { signal: AbortSignal }): Promise<FixtureSession>;
-  prompt (input: string, options: { signal: AbortSignal; responseConstraint: { properties: { citations: { items: { enum: string[] } } } } }): Promise<string>;
-}
-
-declare global {
-  interface Window { __portfolioNative: NativeHarness }
-}
-
-async function withNativeAI (page: Page, scenario: 'ready' | 'loading' | 'error-first' | 'slow-answer' | 'invalid-answer' | 'refusal' = 'ready') {
-  await page.addInitScript((scenario) => {
-    Object.defineProperty(navigator, 'gpu', { configurable: true, value: undefined });
-    const harness: NativeHarness = {
-      creates: 0, clones: 0, destroyed: 0, aborted: 0, activation: null, prompts: [],
-      progress () { }, finishStartup () { }, finishAnswer () { },
-    };
-    window.__portfolioNative = harness;
-    const session = (): FixtureSession => ({
-      destroy () { harness.destroyed++; },
-      async clone ({ signal }: { signal: AbortSignal }) {
-        if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
-        harness.clones++;
-        return session();
-      },
-      async prompt (input: string, { signal, responseConstraint }: {
-        signal: AbortSignal;
-        responseConstraint: { properties: { citations: { items: { enum: string[] } } } };
-      }) {
-        harness.prompts.push(input);
-        signal.addEventListener('abort', () => harness.aborted++, { once: true });
-        const supplied = JSON.parse(input.slice(input.lastIndexOf('\n\n') + 2)) as { sources: { id: string; text: string }[] };
-        const source = supplied.sources.find(item => responseConstraint.properties.citations.items.enum.includes(item.id));
-        if (!source) throw new Error('A native answer must receive retrieved source IDs.');
-        const answer = JSON.stringify({ answer: source.text, citations: [source.id], refusal: false });
-        if (scenario === 'refusal') return JSON.stringify({ answer: 'The public sources do not provide this information.', citations: [], refusal: true });
-        if (scenario === 'invalid-answer') return JSON.stringify({ answer: 'Unsupported test output.', citations: ['invented-source'], refusal: false });
-        if (scenario === 'slow-answer') return new Promise<string>(resolve => { harness.finishAnswer = () => resolve(answer); });
-        return answer;
-      },
-    });
-    Object.defineProperty(window, 'LanguageModel', {
-      configurable: true, value: {
-        async availability () { return 'available'; },
-        create ({ signal, monitor }: {
-          signal: AbortSignal;
-          monitor (value: { addEventListener (name: string, callback: (event: { loaded: number }) => void): void }): void;
-        }) {
-          harness.creates++;
-          harness.activation = navigator.userActivation?.isActive ?? null;
-          signal.addEventListener('abort', () => harness.aborted++, { once: true });
-          monitor({ addEventListener (_name, callback) { harness.progress = value => callback({ loaded: value }); } });
-          if (scenario === 'error-first' && harness.creates === 1) return Promise.reject(new Error('Model preparation failed.'));
-          if (scenario === 'loading') return new Promise(resolve => { harness.finishStartup = () => resolve(session()); });
-          return Promise.resolve(session());
-        },
-      }
-    });
-  }, scenario);
-}
-
-async function startConversation (page: Page) {
-  await page.goto(askPath);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByRole('log', { name: 'Conversation', exact: true })).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Your question', exact: true })).toBeVisible();
-}
-
-async function sendQuestion (page: Page, text = question) {
-  const replies = page.getByRole('log', { name: 'Conversation' }).getByRole('article');
-  const previous = await replies.count();
-  await page.getByRole('textbox', { name: 'Your question', exact: true }).fill(text);
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await expect(replies).toHaveCount(previous + 1);
-  const reply = replies.nth(previous);
-  await expect(reply).toHaveAttribute('aria-busy', 'false');
-  return reply;
-}
-
-test('Start waits for hydration so an early click cannot be lost', async ({ page }) => {
-  await withoutLocalAI(page);
-  let release!: () => void;
-  const hydration = new Promise<void>(resolve => { release = resolve; });
-  await page.route(/\/assets\/Ask-[^/]+\.js$/, async route => { await hydration; await route.continue(); });
-  try {
-    await page.goto(askPath, { waitUntil: 'commit' });
-    const start = page.getByRole('button', { name: 'Start', exact: true });
-    await expect(start).toBeVisible();
-    await expect(start).toBeDisabled();
-    release();
-    await expect(start).toBeEnabled();
-    await start.click();
-    await expect(page.getByRole('log', { name: 'Conversation' })).toBeVisible();
-  } finally { release(); }
-});
-
-test('employer fit questions offer related experience and contact without local AI', async ({ page }) => {
-  await withoutLocalAI(page);
-  await page.setViewportSize({ width: 375, height: 900 });
-  await startConversation(page);
-  for (const query of ['Are you suitable for asset management software?', 'Would you be a good fit for fintech?']) {
-    const reply = await sendQuestion(page, query);
-    await expect(reply).toContainText('Related experience');
-    await expect(reply.locator('a[href="/work/sylva#my-contribution"]')).toBeVisible();
-    await expect(reply.locator('a[href="/work/carre#what-this-work-demonstrates"]')).toBeVisible();
-    await expect(reply.locator('blockquote').first()).toBeVisible();
-    await expect(reply.getByRole('link', { name: 'Discuss your project' })).toHaveAttribute('href', '/#contact');
-    const contactBox = await reply.getByRole('link', { name: 'Discuss your project' }).boundingBox();
-    const transcriptBox = await page.getByRole('log', { name: 'Conversation' }).boundingBox();
-    expect(contactBox!.y + contactBox!.height).toBeLessThanOrEqual(transcriptBox!.y + transcriptBox!.height);
-  }
-  const followUp = await sendQuestion(page, 'Investment portfolios and reporting.');
-  await expect(followUp).toContainText('Related experience');
-  await expect(followUp).not.toContainText('Which requirements and workflows');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(accessibility.violations).toEqual([]);
-  const contact = followUp.getByRole('link', { name: 'Discuss your project' });
-  await contact.focus();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/#contact$/);
-  await expect(page.locator('#contact')).toBeInViewport();
-});
-
-test('a native fit refusal offers original experience without presenting it as a cited answer', async ({ page }) => {
-  // This checks presentation of a controlled refusal, not the quality of a real model answer.
-  await withNativeAI(page, 'refusal');
-  await startConversation(page);
-  const reply = await sendQuestion(page, 'Are you suitable for asset management software?');
-  await expect(reply).toContainText('Related experience');
-  await expect(reply.getByRole('list', { name: 'Related portfolio sources' })).toContainText('SYLVA');
-  await expect(reply.getByRole('list', { name: 'Supporting sources' })).toHaveCount(0);
-  await expect(reply.getByRole('link', { name: 'Discuss your project' })).toBeVisible();
-  await expect(reply).not.toContainText('Insufficient evidence');
-});
-
-test('a trailing slash retains published metadata and active navigation after hydration', async ({ page, request }) => {
-  // Reproduce hosts that serve the prerendered document at a trailing-slash URL.
-  const response = await request.get(askPath);
-  await page.route('**' + askPath + '/', route => route.fulfill({ response }));
-  await page.goto(askPath + '/');
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByRole('log', { name: 'Conversation' })).toBeVisible();
-  await expect(page).toHaveTitle('Ask about my work | nporto.com');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://nporto.com' + askPath);
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://nporto.com' + askPath);
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Ask', exact: true })).toHaveAttribute('aria-current', 'page');
-});
+const routes = routeManifest.map(route => route.path);
 
 test('every route serves unique complete HTML before JavaScript', async ({ browser, request }) => {
   const titles = new Set<string>();
@@ -198,7 +27,7 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
       expect(title, route).not.toContain('Nikolaos');
       for (const landmark of [page.getByRole('banner'), page.getByRole('contentinfo')]) {
         await expect(landmark.getByRole('link', { name: 'nporto.com, home', exact: true })).toBeVisible();
-        await expect(landmark.getByRole('img', { name: 'nporto.com', exact: true })).toBeVisible();
+        await expect(landmark.getByRole('link', { name: 'nporto.com, home', exact: true }).locator('img')).toBeVisible();
         await expect(landmark).not.toContainText('nporto.com');
       }
       expect(await page.getByRole('banner').locator('img').evaluate(element => (element as HTMLImageElement).naturalWidth)).toBe(200);
@@ -213,12 +42,12 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
 
 test('host returns real 404s, removes public recordings, and redirects legacy routes directly', async ({ request }) => {
   for (const route of ['/does-not-exist', '/work/unknown-project', '/archive/legacy-site/index.html', '/cv/Portokallidis-CV-2025.docx.pdf',
-    '/lab-artifacts/runs/portfolio-a07ddb48448f-78b077d527063018-case-01.json', '/lab-artifacts/manifest.json',
+    '/lab-artifacts/runs/portfolio-a07ddb48448f-78b077d527063018-case-01.json', '/lab-artifacts/manifest.json', '/lab-artifacts/corpus.json', '/recorder.html',
     '/lab-artifacts/evaluation-results.json', '/lab-artifacts/evaluation-summary.json', '/lab-artifacts/evaluation-cases.json', '/lab-artifacts/retrieval-evaluation.json']) {
     expect((await request.get(route)).status(), route).toBe(404);
   }
   const redirects: Record<string, string> = {
-    '/projects': '/work', '/demos': askPath, '/demos/': askPath, '/lab': askPath, '/lab/': askPath,
+    '/projects': '/work', '/demos': '/work', '/demos/': '/work', '/lab': '/work', '/lab/': '/work', '/lab/ask-about-my-work': '/work',
     '/cv': '/about', '/cv/index.html': '/about', '/cv/short_cv.html': '/about', '/academic': '/about', '/techstack': '/about',
     '/work/': '/work', '/work/carre/': '/work/carre',
   };
@@ -236,7 +65,7 @@ test('navigation hydrates cleanly and restores history', async ({ page }) => {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/');
   const navigation = page.getByRole('navigation', { name: 'Main navigation' });
-  await expect(navigation.getByRole('link', { name: 'Ask', exact: true })).toHaveAttribute('href', askPath);
+  await expect(navigation.getByRole('link')).toHaveCount(3);
   await navigation.getByRole('link', { name: 'Work', exact: true }).click();
   await expect(page).toHaveURL(/\/work$/);
   await expect(page.locator('main')).toBeFocused();
@@ -251,61 +80,6 @@ test('navigation hydrates cleanly and restores history', async ({ page }) => {
   await page.goForward();
   await expect(page).toHaveURL(/\/work\/carre$/);
   expect(errors).toEqual([]);
-});
-
-test('founders and recruiters can inspect delivery experience and contact without starting AI', async ({ page }) => {
-  const optionalRequests: string[] = [];
-  page.on('request', request => { if (optionalResource.test(request.url())) optionalRequests.push(request.url()); });
-  await page.goto('/');
-  const work = page.locator('#selected-work');
-  const experiment = page.getByRole('region', { name: 'Personal experiment', exact: true });
-  await expect(work).toBeVisible();
-  await expect(experiment.getByRole('link', { name: /Ask a question/ })).toHaveAttribute('href', askPath);
-  expect(await work.evaluate(element => {
-    const experiment = document.querySelector('[aria-label="Personal experiment"]');
-    return Boolean(experiment && (element.compareDocumentPosition(experiment) & Node.DOCUMENT_POSITION_FOLLOWING));
-  })).toBe(true);
-  await page.getByRole('link', { name: /Culcha.*Prototyping through MVP launch/i }).click();
-  await expect(page).toHaveURL(/\/work#culcha$/);
-  await expect(page.locator('#culcha').getByRole('heading', { name: /^Culcha\b/i })).toBeInViewport();
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: /^Contact/ }).click();
-  await expect(page).toHaveURL(/\/#contact$/);
-  const contact = page.locator('#contact');
-  await expect(contact).toContainText('Nick Portokallidis');
-  await expect(contact).not.toContainText('portokallidis@gmail.com');
-  await expect(contact.getByRole('link', { name: 'Email me', exact: true })).toHaveAttribute('href', 'mailto:portokallidis@gmail.com');
-  await expect(contact.getByRole('link', { name: 'Email me', exact: true })).toBeInViewport();
-  await expect(contact.getByRole('button', { name: /copy/i })).toHaveCount(0);
-  await page.waitForLoadState('networkidle');
-  expect(optionalRequests).toEqual([]);
-});
-
-test('original logos and unnumbered project rows retain comfortable padding', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [1440, 375, 320]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    const headerLogo = await page.getByRole('banner').getByRole('img', { name: 'nporto.com' }).boundingBox();
-    const footerLogo = await page.getByRole('contentinfo').getByRole('img', { name: 'nporto.com' }).boundingBox();
-    expect(headerLogo?.width).toBe(48);
-    expect(headerLogo?.height).toBe(53);
-    expect(footerLogo?.width).toBe(40);
-    expect(footerLogo?.height).toBe(44);
-    await expect(page.locator('.project-number')).toHaveCount(0);
-    const project = page.locator('.project-link').first();
-    await project.hover();
-    const inset = await project.evaluate(element => {
-      const styles = getComputedStyle(element);
-      const rect = element.getBoundingClientRect();
-      const name = element.querySelector('.project-name')!.getBoundingClientRect();
-      return { left: styles.paddingLeft, right: styles.paddingRight, contentOffset: name.left - rect.left, background: styles.backgroundColor };
-    });
-    const padding = width <= 600 ? 16 : 24;
-    expect(inset.left).toBe(`${padding}px`);
-    expect(inset.right).toBe(`${padding}px`);
-    expect(inset.contentOffset).toBeCloseTo(padding, 1);
-    expect(inset.background).not.toBe('rgba(0, 0, 0, 0)');
-  }
 });
 
 test('About lists the three verified 2026 papers first with DOI links', async ({ page }) => {
@@ -324,7 +98,7 @@ test('About lists the three verified 2026 papers first with DOI links', async ({
     await expect(item).toContainText(publication.venue);
     await expect(item.getByRole('link', { name: publication.title, exact: true })).toHaveAttribute('href', publication.doi);
   }
-  expect(await publications.locator('.mono').allTextContents()).toEqual(['2026', '2026', '2026', '2016', '2016', '2016', '2016', '2015', '2015']);
+  expect(await publications.locator('.metadata').allTextContents()).toEqual(['2026', '2026', '2026', '2016', '2016', '2016', '2016', '2015', '2015']);
 });
 
 test('nested 404 hydrates coherently and restores metadata when navigating to work', async ({ page }) => {
@@ -352,7 +126,7 @@ test('nested 404 hydrates coherently and restores metadata when navigating to wo
 
 test('work filter uses validated URL state', async ({ page }) => {
   await page.goto('/work?domain=Healthcare');
-  const domain = page.getByRole('combobox', { name: /domain/i });
+  const domain = page.getByRole('combobox', { name: /field/i });
   await expect(domain).toHaveValue('Healthcare');
   await expect(page.getByRole('heading', { name: /CARRE|healthcare knowledge/i }).first()).toBeVisible();
   await domain.selectOption('All');
@@ -374,170 +148,6 @@ test('keyboard skip and Email me link work without a clipboard control', async (
   await expect(page.getByRole('button', { name: /copy email/i })).toHaveCount(0);
 });
 
-test('Start is the loading boundary and the same chat supports source search and keyboard conversation', async ({ page }) => {
-  await withoutLocalAI(page);
-  const optionalRequests: string[] = [];
-  page.on('request', request => { if (optionalResource.test(request.url())) optionalRequests.push(request.url()); });
-  for (const route of ['/', askPath]) {
-    await page.goto(route);
-    await page.waitForLoadState('networkidle');
-    expect(optionalRequests, route).toEqual([]);
-  }
-  await expect(page.getByRole('button', { name: 'Start', exact: true })).toHaveCount(1);
-  await expect(page.getByRole('textbox')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  const conversation = page.getByRole('log', { name: 'Conversation' });
-  const input = page.getByRole('textbox', { name: 'Your question' });
-  await expect(conversation).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('Portfolio source search');
-  await expect(page.getByRole('button', { name: /Recorded examples|Search my work|Ask locally|Enable/i })).toHaveCount(0);
-  await input.fill('CARRE');
-  await input.press('Shift+Enter');
-  await input.pressSequentially('ontology');
-  await expect(input).toHaveValue('CARRE\nontology');
-  await expect(conversation.getByRole('article')).toHaveCount(0);
-  await input.press('Enter');
-  const reply = conversation.getByRole('article');
-  await expect(reply).toContainText('Source search');
-  await expect(reply.getByRole('list', { name: 'Supporting sources' })).toContainText('CARRE');
-  await expect(reply.locator('blockquote').first()).toBeVisible();
-  await expect(input).toHaveValue('');
-  await sendQuestion(page, 'Which technologies did it use?');
-  await expect(conversation.getByRole('article')).toHaveCount(2);
-  await expect(conversation.getByRole('article').last()).toContainText('CARRE');
-  expect(optionalRequests.some(url => url.endsWith('/lab-artifacts/corpus.json'))).toBe(true);
-  expect(optionalRequests.filter(url => /webgpu|native-answer|huggingface|\.onnx|\.wasm/i.test(url))).toEqual([]);
-  expect(new URL(page.url()).search).toBe('');
-  expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
-  await page.getByRole('button', { name: 'Clear conversation', exact: true }).click();
-  await expect(conversation.getByRole('article')).toHaveCount(0);
-  await expect(input).toBeFocused();
-  await expect(page.getByRole('button', { name: 'Clear conversation' })).toHaveCount(0);
-});
-
-test('corrupted sources can be retried without breaking navigation', async ({ page }) => {
-  await withoutLocalAI(page);
-  let firstRequest = true;
-  await page.route('**/lab-artifacts/corpus.json', async route => {
-    if (firstRequest) { firstRequest = false; await route.fulfill({ contentType: 'application/json', body: '{"schemaVersion":999}' }); }
-    else await route.continue();
-  });
-  await page.goto(askPath);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByRole('navigation').first().getByRole('link', { name: 'Work', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Retry loading sources' }).click();
-  await expect(page.getByRole('log', { name: 'Conversation' })).toBeVisible();
-  await expect(page.getByRole('alert')).toHaveCount(0);
-  await expect(await sendQuestion(page)).toContainText('CARRE');
-});
-
-test('empty questions and unsupported queries receive usable feedback', async ({ page }) => {
-  await withoutLocalAI(page);
-  await startConversation(page);
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('Enter a question');
-  await expect(page.getByRole('textbox', { name: 'Your question' })).toHaveAttribute('aria-invalid', 'true');
-  const reply = await sendQuestion(page, 'qzxvnonexistentterm');
-  await expect(reply).toContainText('Not covered in this portfolio');
-  await expect(reply.getByRole('list', { name: 'Supporting sources' })).toHaveCount(0);
-  await expect(page.getByRole('alert')).toHaveCount(0);
-});
-
-test('native creation starts with the click and replies cite actual portfolio anchors', async ({ page, request }) => {
-  await withNativeAI(page);
-  await page.goto(askPath);
-  expect(await page.evaluate(() => window.__portfolioNative.creates)).toBe(0);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByRole('log', { name: 'Conversation' })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('On-device chat');
-  const startup = await page.evaluate(() => ({ creates: window.__portfolioNative.creates, activation: window.__portfolioNative.activation }));
-  expect(startup.creates).toBe(1);
-  if (startup.activation !== null) expect(startup.activation).toBe(true);
-  const first = await sendQuestion(page);
-  await expect(first).toContainText('Answered locally');
-  const source = first.getByRole('list', { name: 'Supporting sources' }).getByRole('link').first();
-  const href = await source.getAttribute('href');
-  expect(href).toMatch(/^\/work\/carre(?:#|$)/);
-  expect((await request.get(href!)).status()).toBe(200);
-  await sendQuestion(page, 'Which technologies did it use?');
-  expect(await page.evaluate(() => window.__portfolioNative.prompts[1])).toContain(question);
-  expect(await page.evaluate(() => window.__portfolioNative.clones)).toBe(2);
-  const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(accessibility.violations).toEqual([]);
-  expect(await page.evaluate(() => window.__portfolioNative.destroyed)).toBeGreaterThanOrEqual(2);
-  await source.click();
-  await expect(page).toHaveURL(/\/work\/carre(?:#|$)/);
-  if (href!.includes('#')) await expect(page.locator(`#${href!.split('#')[1]}`)).toBeInViewport();
-});
-
-test('native download progress can be cancelled and a late session cannot reopen the chat', async ({ page }) => {
-  await withNativeAI(page, 'loading');
-  await page.goto(askPath);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Preparing the chat' })).toBeVisible();
-  await page.evaluate(() => window.__portfolioNative.progress(0.25));
-  await expect(page.getByRole('progressbar', { name: 'Chat loading progress' })).toHaveAttribute('value', '0.25');
-  await expect(page.getByText('25%', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
-  await page.evaluate(() => window.__portfolioNative.finishStartup());
-  await expect.poll(() => page.evaluate(() => window.__portfolioNative.destroyed)).toBe(1);
-  expect(await page.evaluate(() => window.__portfolioNative.aborted)).toBeGreaterThan(0);
-  await expect(page.getByRole('log', { name: 'Conversation' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await page.evaluate(() => window.__portfolioNative.progress(1));
-  await page.evaluate(() => window.__portfolioNative.finishStartup());
-  await expect(page.getByRole('log', { name: 'Conversation' })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('On-device chat');
-});
-
-test('a failed native startup keeps source search usable and Retry AI recovers', async ({ page }) => {
-  await withNativeAI(page, 'error-first');
-  await startConversation(page);
-  await expect(page.getByText(/Local AI couldn’t start/)).toBeVisible();
-  await expect(await sendQuestion(page)).toContainText('Source search');
-  await page.getByRole('button', { name: 'Retry AI', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('On-device chat');
-  await expect(await sendQuestion(page, 'What was the Culcha contribution?')).toContainText('Answered locally');
-  expect(await page.evaluate(() => window.__portfolioNative.creates)).toBe(2);
-});
-
-test('Stop and Clear conversation abort generation without showing late answers', async ({ page }) => {
-  await withNativeAI(page, 'slow-answer');
-  await startConversation(page);
-  const input = page.getByRole('textbox', { name: 'Your question' });
-  const conversation = page.getByRole('log', { name: 'Conversation' });
-  await input.fill(question);
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => window.__portfolioNative.prompts.length)).toBe(1);
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
-  await page.evaluate(() => window.__portfolioNative.finishAnswer());
-  await expect(conversation.getByRole('article')).toContainText('Answer stopped.');
-  await expect(conversation.getByRole('list', { name: 'Supporting sources' })).toHaveCount(0);
-  await expect(input).toBeFocused();
-  await input.fill('Which technologies are documented for SYLVA?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => window.__portfolioNative.prompts.length)).toBe(2);
-  await page.getByRole('button', { name: 'Clear conversation', exact: true }).click();
-  await page.evaluate(() => window.__portfolioNative.finishAnswer());
-  await expect(conversation.getByRole('article')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeVisible();
-  await expect(input).toBeFocused();
-  expect(await page.evaluate(() => window.__portfolioNative.aborted)).toBeGreaterThanOrEqual(2);
-});
-
-test('invalid native citations fall back to original passages in the same conversation', async ({ page }) => {
-  await withNativeAI(page, 'invalid-answer');
-  await startConversation(page);
-  const reply = await sendQuestion(page);
-  await expect(reply).toContainText('Source search');
-  await expect(reply).toContainText('I couldn’t generate a reliable answer');
-  await expect(reply).not.toContainText('Unsupported test output.');
-  await expect(reply.getByRole('list', { name: 'Supporting sources' })).toContainText('CARRE');
-  await expect(page.getByRole('button', { name: 'Retry AI', exact: true })).toBeVisible();
-});
-
 test('production static headers protect documents', async ({ request }) => {
   const headers = (await request.get('/work/carre')).headers();
   expect(headers['content-security-policy']).toContain("default-src 'self'");
@@ -554,41 +164,98 @@ test('published pages pass the automated WCAG AA accessibility audit', async ({ 
   }
 });
 
-test('source-search conversation and validation feedback remain accessible', async ({ page }) => {
-  await withoutLocalAI(page);
-  await startConversation(page);
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
-  let result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(result.violations).toEqual([]);
-  await sendQuestion(page, 'CARRE ontology');
-  result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-  expect(result.violations).toEqual([]);
+test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open their records', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'See my work' }).click();
+  const work = page.getByRole('region', { name: /Selected work/i });
+  await expect(work).toBeInViewport();
+  const stories = work.locator('article a');
+  await expect(stories).toHaveCount(2);
+  await expect(stories.nth(0)).toHaveAttribute('href', '/work/sylva');
+  await expect(stories.nth(1)).toHaveAttribute('href', '/work/thrombus-plus');
+  await stories.nth(1).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('ThrombUS+.');
+  await page.getByRole('banner').getByRole('link', { name: 'nporto.com, home' }).click();
+  await page.getByRole('link', { name: /published AI research/i }).click();
+  await expect(page).toHaveURL(/\/about#publications$/);
+  await expect(page.locator('#publications h2')).toBeInViewport();
 });
 
-for (const width of [320, 375, 768, 1024, 1440]) {
-  test(`portfolio and loaded conversation stay usable at ${width}px`, async ({ page }) => {
-    await withoutLocalAI(page);
+test('rolling type respects its keyboard pause control and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const pause = page.getByRole('checkbox', { name: 'Pause rolling text' });
+  const track = page.locator('.ticker-track');
+  await pause.focus();
+  await page.keyboard.press('Space');
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await page.keyboard.press('Space');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track).toHaveCSS('animation-name', 'none');
+  await expect(pause).toBeHidden();
+});
+
+for (const width of [320, 375, 680, 768, 1024, 1440]) {
+  test(`the portfolio fits a ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const route of ['/', '/work', '/work/carre', '/about', askPath]) {
+    for (const route of routes) {
       await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('h1')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(width);
     }
-    await page.getByRole('button', { name: 'Start', exact: true }).click();
-    const input = page.getByRole('textbox', { name: 'Your question' });
-    await expect(input).toBeVisible();
-    const reply = await sendQuestion(page, 'CARRE ontology');
-    await expect(reply.getByRole('list', { name: 'Supporting sources' })).toBeVisible();
-    await input.scrollIntoViewIfNeeded();
-    await expect(input).toBeInViewport();
-    await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeInViewport();
-    const composer = await input.boundingBox();
-    expect(composer!.x).toBeGreaterThanOrEqual(0);
-    expect(composer!.x + composer!.width).toBeLessThanOrEqual(width);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.getByRole('button', { name: 'Clear conversation', exact: true }).click();
-    await expect(page.getByRole('log', { name: 'Conversation' }).getByRole('article')).toHaveCount(0);
   });
 }
+
+test('the raised work key travels diagonally on press and returns on release', async ({ page }) => {
+  await page.goto('/');
+  const key = page.getByRole('link', { name: 'See my work' });
+  const face = key.locator('.key-cap');
+  await key.hover();
+  const anchor = await key.boundingBox();
+  const top = await face.evaluate(el => el.getBoundingClientRect().top);
+  const left = await face.evaluate(el => el.getBoundingClientRect().left);
+  await page.mouse.down();
+  await expect.poll(() => face.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(top + 3);
+  await expect.poll(() => face.evaluate(el => el.getBoundingClientRect().left)).toBeGreaterThan(left + 3);
+  expect(await key.boundingBox()).toEqual(anchor);
+  await page.mouse.move(1, 1);
+  await page.mouse.up();
+  await expect.poll(() => face.evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(top + 3);
+});
+
+test('the monogram stands alone and the introduction window rolls up with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  for (const brand of await page.locator('.brand').all()) expect((await brand.innerText()).trim()).toBe('');
+  const window = page.locator('.intro-window');
+  await expect(window).toHaveAttribute('open', '');
+  await window.locator('summary').focus();
+  await page.keyboard.press('Space');
+  await expect(window).not.toHaveAttribute('open', '');
+  await page.keyboard.press('Enter');
+  await expect(window.locator('h1')).toBeVisible();
+});
+
+test('every edge of the projecting work key activates with a mouse or a tap', async ({ browser }) => {
+  for (const touch of [false, true]) {
+    const context = await browser.newContext({ viewport: { width: touch ? 390 : 1280, height: 844 }, hasTouch: touch });
+    const page = await context.newPage();
+    for (const spot of ['top left', 'top right', 'right wall', 'bottom wall', 'center']) {
+      await page.goto('http://127.0.0.1:8787/');
+      await page.evaluate(() => document.fonts.ready);
+      const key = page.getByRole('link', { name: 'See my work' });
+      const box = await key.boundingBox();
+      if (!box) throw new Error('Work key has no hit area');
+      const points: Record<string, [number, number]> = {
+        'top left': [3, 3], 'top right': [box.width - 3, 3], 'right wall': [box.width + 3, box.height / 2],
+        'bottom wall': [box.width / 2, box.height + 3], center: [box.width / 2, box.height / 2],
+      };
+      const [x, y] = points[spot];
+      if (touch) await page.touchscreen.tap(box.x + x, box.y + y);
+      else await page.mouse.click(box.x + x, box.y + y);
+      await expect(page, `${touch ? 'Touch' : 'Mouse'} at ${spot}`).toHaveURL(/#selected-work$/, { timeout: 2000 });
+    }
+    await context.close();
+  }
+});

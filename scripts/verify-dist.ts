@@ -6,7 +6,6 @@ import { routeManifest } from '../src/route-manifest';
 
 const root = resolve('dist');
 const origin = process.env.SITE_ORIGIN ?? 'https://nporto.com';
-const trialToken = process.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
 const routes = routeManifest.map(route => route.path);
 const files: string[] = [];
 const titles = new Set<string>();
@@ -50,17 +49,14 @@ for (const route of routes) {
   assert(text(headings[0][1]).length > 5, `Empty page heading: ${route}`);
   const main = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html)?.[1];
   assert(main && text(main).length >= 150, `Missing meaningful prerendered content: ${route}`);
-  assert(!html.includes('<!--$!-->'), `Unresolved server-rendering fallback: ${route}`);
+  assert(!/<!--\$[!?]-->/.test(html), `Unresolved server-rendering fallback: ${route}`);
   assert(!/<(?:script|link)\b[^>]*(?:lab-artifacts|AskWork|retrieval|corpus|webgpu|native-answer|\/models\/|\.wasm)/i.test(html), `Demo preloaded before Start: ${route}`);
-  const trials = html.match(/<meta\b[^>]*>/gi)?.filter(tag => attribute(tag, 'http-equiv') === 'origin-trial') ?? [];
-  assert.equal(trials.length, trialToken ? 1 : 0, `Unexpected origin trial registration: ${route}`);
-  if (trialToken) assert.equal(attribute(trials[0], 'content'), trialToken, `Incorrect origin trial token: ${route}`);
 }
 
 assert(files.includes('404.html'), 'Missing real static 404 page');
 assert(files.includes('_headers'), 'Missing production security headers');
 assert(files.includes('_redirects'), 'Missing legacy URL redirects');
-assert.deepEqual(files.filter(file => file.startsWith('lab-artifacts/')), ['lab-artifacts/corpus.json'], 'Only the approved corpus may deploy as a lab artifact');
+assert(!files.some(file => file.startsWith('lab-artifacts/')), 'Retired lab artifacts must not deploy');
 const headers = await readFile(join(root, '_headers'), 'utf8');
 const policies = [...headers.matchAll(/^\s*Content-Security-Policy:\s*(.+)$/gim)].map(match => match[1]);
 assert(policies.length > 0, 'Missing production Content-Security-Policy');
@@ -112,6 +108,7 @@ assert(js.size > 0, 'Could not determine initial client asset graph');
 for (const key of seen) assert(!/(?:AskWork|corpus|retrieval|native-answer|webgpu|worker)/i.test(key), `Portfolio data or model code is loaded before an explicit action: ${key}`);
 const html = await readFile(join(root, 'index.html'), 'utf8');
 for (const tag of html.match(/<(?:link|script|img)\b[^>]*>/gi) ?? []) {
+  if (/^<img/i.test(tag) && attribute(tag, 'loading') === 'lazy') continue;
   const src = attribute(tag, 'src') ?? attribute(tag, 'href');
   if (!src?.startsWith('/') || src.startsWith('//')) continue;
   const file = src.slice(1).split(/[?#]/)[0];

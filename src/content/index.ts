@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     slug: 'sylva',
     name: 'SYLVA AG',
-    title: 'Technical leadership for an educational platform',
+    title: 'One platform for creating courses, teaching, and grading',
     domain: 'Education',
     classification: 'professional',
     role: 'Technical Lead',
@@ -47,6 +47,27 @@ export const projects: Project[] = [
     body: sylvaBody,
     approval,
     sourceReference: 'CV 2025, page 4, Professional Experience: SYLVA AG',
+  },
+  {
+    slug: 'thrombus-plus',
+    name: 'ThrombUS+',
+    title: 'Wearable systems and integration research',
+    domain: 'Healthcare',
+    classification: 'research',
+    role: 'Research participation',
+    start: 2024,
+    end: null,
+    dateLabel: 'Start: 2024',
+    summary:
+      'Research participation spanning wearable sensor networks, DVT risk-estimation tasks, and system integration. My recorded involvement includes lower-limb activity sensing, wearable integration and signal quality, as well as central intelligence software, communications, security, and privacy. These describe my participation in the research programme, without implying clinical validation.',
+    contribution:
+      'Participation in wearable-network, risk-estimation, signal-quality, and integration tasks.',
+    technologies: [],
+    featured: true,
+    body: thrombusBody,
+    approval,
+    sourceReference:
+      'CV 2025, pages 1-2, Research Experience & Projects: ThrombUS+',
   },
   {
     slug: 'carre',
@@ -81,27 +102,6 @@ export const projects: Project[] = [
     body: carreBody,
     approval,
     sourceReference: 'CV 2025, page 2, Research Experience & Projects: CARRE',
-  },
-  {
-    slug: 'thrombus-plus',
-    name: 'ThrombUS+',
-    title: 'Wearable systems and integration research',
-    domain: 'Healthcare',
-    classification: 'research',
-    role: 'Research participation',
-    start: 2024,
-    end: null,
-    dateLabel: 'Start: 2024',
-    summary:
-      'Research participation spanning wearable sensor networks, DVT risk-estimation tasks, and system integration. My recorded involvement includes lower-limb activity sensing, wearable integration and signal quality, as well as central intelligence software, communications, security, and privacy. These describe my participation in the research programme, without implying clinical validation.',
-    contribution:
-      'Participation in wearable-network, risk-estimation, signal-quality, and integration tasks.',
-    technologies: [],
-    featured: true,
-    body: thrombusBody,
-    approval,
-    sourceReference:
-      'CV 2025, pages 1-2, Research Experience & Projects: ThrombUS+',
   },
   {
     slug: 'culcha',
@@ -238,6 +238,8 @@ export const projects: Project[] = [
   },
 ];
 
+export const featuredProjects = projects.filter(project => project.featured);
+
 export const education: Education[] = [
   {
     dates: '2021-2024',
@@ -338,13 +340,3 @@ export const publications: Publication[] = [
     url: 'https://doi.org/10.34133/csbj.0082',
   },
 ];
-
-export const about: { intro: string; paragraphs: string[] } = {
-  intro:
-    'I work across software architecture and hands-on delivery, with depth in healthcare informatics and experience across education, SaaS, sustainability, workplace software, and media.',
-  paragraphs: [
-    'My work has ranged from technical leadership for an educational platform to research contributions in healthcare knowledge representation, educational-data aggregation, clinical protocols, and wearable systems. I am interested in the point where a complex domain becomes software people can use.',
-    'At SYLVA AG, I combined architecture and development with code reviews, planning, and technical guidance. Earlier work on CARRE and Electronic Clinical Protocols brought application development together with ontologies, linked data, and healthcare information.',
-    'My background in mathematics and postgraduate study in informatics and the Internet of Things supports work across applications, information models, and connected systems. Earlier educational projects, Lexikratis and Arithmosthenis, involved software and voice-over infrastructure for children with dyslexia and mathematical learning difficulties.',
-  ],
-};

@@ -10,7 +10,7 @@ const results: object[] = [];
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
 try {
-  for (const route of ['/', '/work/carre', '/lab/ask-about-my-work']) {
+  for (const route of ['/', '/work/carre', '/work/thrombus-plus']) {
     await page.goto(origin + route);
     await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
     const dimensions = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));

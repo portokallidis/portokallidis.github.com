@@ -1,31 +1,49 @@
 import { Link } from 'react-router';
 import { contact } from '../content';
-import type { Project } from '../content/types';
+import { PixelIcon, WindowTitle } from './Desktop';
+import type { Project } from '../content';
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M4 12h15m-6-6 6 6-6 6'} /></svg>;
+  const path = diagonal ? 'M5 19 19 5M6 5h13v13' : 'M3 12h17m-7-7 7 7-7 7';
+  return <svg className="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={path} /></svg>;
 }
 
-export function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="eyebrow section-label">{children}</p>;
+export function Brand() {
+  return <Link className="brand" to="/" aria-label="nporto.com, home">
+    <img className="brand-mark" src="/brand/nporto-logo.png" width="35" height="39" alt="" />
+  </Link>;
 }
 
-export function ProjectStory({ project }: { project: Project }) {
-  return <article className="project-story">
-    <Link className="project-link" to={'/work/' + project.slug} aria-labelledby={`${project.slug}-name ${project.slug}-title`}>
-      <div className="project-meta"><p className="project-name" id={`${project.slug}-name`}>{project.name}</p><span>{project.role}<br />{project.dateLabel}</span></div>
-      <div className="project-narrative"><span className="project-domain">{project.domain}</span><h3 id={`${project.slug}-title`}>{project.title}</h3><p>{project.contribution}</p></div>
-      <span className="project-arrow"><Arrow diagonal /></span>
-    </Link>
-  </article>;
+export function Portrait({ cover = false }: { cover?: boolean }) {
+  return <img
+    className={cover ? 'portrait cover-portrait' : 'portrait about-portrait'}
+    src="/art/nick-portrait.webp"
+    srcSet="/art/nick-portrait-480.webp 480w, /art/nick-portrait.webp 800w"
+    sizes={cover ? '(max-width: 680px) 55vw, (max-width: 1150px) 40vw, 490px' : '(max-width: 680px) 260px, 340px'}
+    width="800" height="800" fetchPriority={cover ? 'high' : undefined}
+    alt="Ink portrait of Nick Portokallidis"
+  />;
 }
 
 export function Contact() {
-  return <section className="contact-section section" id="contact" aria-labelledby="contact-title">
-    <div className="contact-grid"><div><h2 id="contact-title">Let’s build something.</h2><p>Have a product to develop or an engineering role to discuss? Get in touch.</p><a className="text-link" href={contact.github}>View GitHub<Arrow diagonal /></a></div><div><p className="contact-name">Nick Portokallidis</p><a className="button" href={'mailto:' + contact.email}>Email me<Arrow diagonal /></a></div></div>
+  return <section className="contact-section" id="contact" aria-labelledby="contact-title">
+    <div className="frame window contact-window">
+      <WindowTitle as="h2" icon="mail"><span id="contact-title">Say hello.</span></WindowTitle>
+      <div className="contact-inner">
+        <p>Have a project or a question in mind? I’d love to hear about it.</p>
+        <a className="key button primary-key" href={'mailto:' + contact.email}><span className="key-cap"><PixelIcon name="mail" />Email me</span></a>
+      </div>
+    </div>
   </section>;
 }
 
-export function LabTeaser() {
-  return <div className="lab-teaser"><div><p className="eyebrow">Optional experiment</p><h2>Ask about my work</h2><p>Explore my experience with a conversation grounded in this portfolio.</p></div><Link className="text-link" to="/lab/ask-about-my-work">Ask a question<Arrow /></Link></div>;
+export function ProjectStory({ project }: { project: Project }) {
+  return <article className="project-story" id={project.slug}>
+    <Link className="project-row" to={'/work/' + project.slug}>
+      <div className="project-id"><span className="metadata">{project.domain}</span><h3>{project.name}</h3></div>
+      <p>{project.title}</p>
+      <span className="metadata project-date">{project.dateLabel}</span>
+      <span className="row-arrow"><Arrow diagonal /></span>
+    </Link>
+  </article>;
 }

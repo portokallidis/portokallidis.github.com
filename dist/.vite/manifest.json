@@ -1,158 +1,60 @@
 {
-  "_Shared-C97vLGtU.js": {
-    "file": "assets/Shared-C97vLGtU.js",
-    "name": "Shared",
-    "imports": [
-      "index.html"
-    ]
-  },
-  "_answer-policy-CaIio5mI.js": {
-    "file": "assets/answer-policy-CaIio5mI.js",
-    "name": "answer-policy"
-  },
-  "_display-name-Qa1gPuQe.js": {
-    "file": "assets/display-name-Qa1gPuQe.js",
-    "name": "display-name"
-  },
-  "_retrieval-i_yEqugU.js": {
-    "file": "assets/retrieval-i_yEqugU.js",
-    "name": "retrieval",
-    "imports": [
-      "_rolldown-runtime-hePW80VL.js",
-      "_answer-policy-CaIio5mI.js"
-    ]
-  },
-  "_rolldown-runtime-hePW80VL.js": {
-    "file": "assets/rolldown-runtime-hePW80VL.js",
-    "name": "rolldown-runtime"
-  },
-  "_types-GQj5rCsY.js": {
-    "file": "assets/types-GQj5rCsY.js",
-    "name": "types"
-  },
   "index.html": {
-    "file": "assets/index-CFulNQmY.js",
+    "file": "assets/index-Bxd_JDQA.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
-    "imports": [
-      "_rolldown-runtime-hePW80VL.js"
-    ],
     "dynamicImports": [
-      "src/features/ask-work/corpus.ts",
-      "_retrieval-i_yEqugU.js",
       "src/routes/Home.tsx",
       "src/routes/Work.tsx",
       "src/routes/CaseStudy.tsx",
       "src/routes/About.tsx",
-      "src/routes/Ask.tsx",
       "src/routes/Privacy.tsx",
       "src/routes/NotFound.tsx"
     ],
     "css": [
-      "assets/index-Brcj-hDt.css"
-    ]
-  },
-  "src/features/ask-work/AskWork.tsx": {
-    "file": "assets/AskWork-BfmVmrl-.js",
-    "name": "AskWork",
-    "src": "src/features/ask-work/AskWork.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-hePW80VL.js",
-      "index.html",
-      "_Shared-C97vLGtU.js",
-      "_display-name-Qa1gPuQe.js",
-      "_types-GQj5rCsY.js",
-      "src/features/ask-work/corpus.ts",
-      "_retrieval-i_yEqugU.js",
-      "src/routes/Ask.tsx"
-    ],
-    "css": [
-      "assets/AskWork-B8-clQe2.css"
-    ]
-  },
-  "src/features/ask-work/corpus.ts": {
-    "file": "assets/corpus-BNb-DeGO.js",
-    "name": "corpus",
-    "src": "src/features/ask-work/corpus.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_types-GQj5rCsY.js"
-    ]
-  },
-  "src/features/ask-work/native-answer.ts": {
-    "file": "assets/native-answer-D4KJoRkj.js",
-    "name": "native-answer",
-    "src": "src/features/ask-work/native-answer.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_types-GQj5rCsY.js",
-      "_retrieval-i_yEqugU.js",
-      "src/routes/Ask.tsx"
+      "assets/index-WBkLrhvJ.css"
     ]
   },
   "src/routes/About.tsx": {
-    "file": "assets/About-D7LT6PgZ.js",
+    "file": "assets/About-o7LEbZUe.js",
     "name": "About",
     "src": "src/routes/About.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "index.html",
-      "_Shared-C97vLGtU.js",
-      "_display-name-Qa1gPuQe.js"
-    ]
-  },
-  "src/routes/Ask.tsx": {
-    "file": "assets/Ask-8Y3IPJVy.js",
-    "name": "Ask",
-    "src": "src/routes/Ask.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-hePW80VL.js",
-      "index.html",
-      "_Shared-C97vLGtU.js",
-      "_answer-policy-CaIio5mI.js"
-    ],
-    "dynamicImports": [
-      "src/features/ask-work/native-answer.ts",
-      "src/features/ask-work/AskWork.tsx"
+      "index.html"
     ]
   },
   "src/routes/CaseStudy.tsx": {
-    "file": "assets/CaseStudy-o2FyAwyD.js",
+    "file": "assets/CaseStudy-j7uW64IK.js",
     "name": "CaseStudy",
     "src": "src/routes/CaseStudy.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-hePW80VL.js",
       "index.html",
-      "_Shared-C97vLGtU.js",
       "src/routes/NotFound.tsx"
     ]
   },
   "src/routes/Home.tsx": {
-    "file": "assets/Home-DE5Y3Vt3.js",
+    "file": "assets/Home-BIJEZARI.js",
     "name": "Home",
     "src": "src/routes/Home.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "index.html",
-      "_Shared-C97vLGtU.js"
+      "index.html"
     ]
   },
   "src/routes/NotFound.tsx": {
-    "file": "assets/NotFound-Bn3ZZNph.js",
+    "file": "assets/NotFound-Dyw1lRK9.js",
     "name": "NotFound",
     "src": "src/routes/NotFound.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "index.html",
-      "_Shared-C97vLGtU.js"
+      "index.html"
     ]
   },
   "src/routes/Privacy.tsx": {
-    "file": "assets/Privacy-CKJoIrT0.js",
+    "file": "assets/Privacy-cTkm7smY.js",
     "name": "Privacy",
     "src": "src/routes/Privacy.tsx",
     "isDynamicEntry": true,
@@ -161,14 +63,12 @@
     ]
   },
   "src/routes/Work.tsx": {
-    "file": "assets/Work-CQRHHi8e.js",
+    "file": "assets/Work-DMNAY2Xm.js",
     "name": "Work",
     "src": "src/routes/Work.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-hePW80VL.js",
-      "index.html",
-      "_Shared-C97vLGtU.js"
+      "index.html"
     ]
   }
 }

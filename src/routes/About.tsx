@@ -1,24 +1,42 @@
-import { about, education, publications } from '../content';
+import { WindowTitle } from '../components/Desktop';
+import { Link } from 'react-router';
+import { education, publications } from '../content';
 import { displayPreferredName } from '../display-name';
-import { Contact, SectionLabel } from '../components/Shared';
+import { Arrow, Contact, Portrait } from '../components/Shared';
+
+const papers = [...publications].sort((a, b) => b.year - a.year);
 
 export default function About() {
-  const recentPublications = [...publications].sort((first, second) => second.year - first.year);
   return <>
-    <header className="page-intro"><p className="eyebrow">About Nick Portokallidis</p><h1>Engineering across<br /><span>products and domains.</span></h1><p>{about.intro}</p></header>
-    <section id="approach" className="about-body"><SectionLabel>Engineering practice</SectionLabel><div className="prose">{about.paragraphs.map(text => <p key={text}>{text}</p>)}</div></section>
-    <section className="section" id="education"><h2>Education</h2><div className="education-list">{education.map(item => <article key={item.title}><span className="mono">{item.dates}</span><div><h3>{item.title}</h3><p>{item.institution}</p></div></article>)}</div></section>
-    <section className="section" id="publications">
-      <h2>Selected publications</h2>
-      <ol className="publication-list">{recentPublications.map(item => <li key={item.title}>
-        <span className="mono">{item.year}</span>
+    <div className="frame inner-page about-page">
+      <WindowTitle icon="profile">About Nick.</WindowTitle>
+      <header className="about-intro" id="approach">
         <div>
-          <h3>{item.url ? <a href={item.url}>{item.title}<span aria-hidden="true"> ↗</span></a> : item.title}</h3>
-          <p>{displayPreferredName(item.authors)}</p>
-          <p className="publication-venue">{item.venue}</p>
+          <p className="standfirst">I came to software through mathematics. I’ve since built applications, led development teams, and published research with people from several fields.</p>
+          <p>At <Link to="/work/sylva">SYLVA AG</Link>, I spent seven years leading the development of tools for teachers. I worked on the architecture, reviewed code, and built the platform alongside the team.</p>
+          <p>In healthcare research, I’ve helped connect wearable sensors with software and co-authored a dataset paper on evaluating AI with ultrasound video. <Link to="/work/thrombus-plus">Read about ThrombUS+ <Arrow diagonal /></Link></p>
         </div>
-      </li>)}</ol>
-    </section>
+        <Portrait />
+      </header>
+      <section className="bio-section" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education<span>.</span></h2>
+        <ul className="record-list">{education.map(item => <li key={item.title}>
+          <span className="metadata">{item.dates.replace('-', '–')}</span>
+          <div><h3>{item.title}</h3><p>{item.institution}</p></div>
+        </li>)}</ul>
+      </section>
+      <section className="bio-section" id="publications" aria-labelledby="publications-title">
+        <h2 id="publications-title">Publications<span>.</span></h2>
+        <ul className="record-list">{papers.map(item => <li key={item.title}>
+          <span className="metadata">{item.year}</span>
+          <div>
+            <h3>{item.url ? <a href={item.url}>{item.title} <Arrow diagonal /></a> : item.title}</h3>
+            <p>{displayPreferredName(item.authors)}</p>
+            <p className="venue">{item.venue}</p>
+          </div>
+        </li>)}</ul>
+      </section>
+    </div>
     <Contact />
   </>;
 }

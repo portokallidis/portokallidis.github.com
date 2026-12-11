@@ -1,13 +1,55 @@
+import { WindowTitle } from '../components/Desktop';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { projects } from '../content';
+import { featuredProjects, projects } from '../content';
 import { Contact, ProjectStory } from '../components/Shared';
-import { parseDomain, domains } from '../validation';
+import { domains, parseDomain } from '../validation';
 
 export default function Work() {
   const [params, setParams] = useSearchParams();
+  // Prerender the complete index, including on hosts that serve the same HTML for every query.
   const [domain, setDomain] = useState('All');
   useEffect(() => setDomain(parseDomain(params.get('domain'))), [params]);
-  const filtered = projects.filter(project => domain === 'All' || project.domain === domain);
-  return <><header className="page-intro"><p className="eyebrow">The work</p><h1>Projects and<br /><span>contributions.</span></h1><p>Product development, technical leadership, and healthcare research. Choose a domain or explore the full list.</p></header><div className="filter-bar"><label htmlFor="domain-filter">Filter by domain</label><select id="domain-filter" aria-label="Domain" value={domain} onChange={event => { const next = parseDomain(event.target.value); setDomain(next); setParams(next === 'All' ? {} : { domain: next }); }}>{domains.map(item => <option key={item}>{item}</option>)}</select><p role="status">{filtered.length} projects</p></div><noscript><p>All projects are shown. Domain filtering requires JavaScript.</p></noscript><section className="work-results" aria-label="Project contributions"><h2 className="visually-hidden">Project contributions</h2>{filtered.filter(project => project.featured).map(project => <ProjectStory key={project.slug} project={project} />)}<div className="small-projects">{filtered.filter(project => !project.featured).map(project => <article className="small-project" key={project.slug} id={project.slug}><div><p className="eyebrow">{project.domain} / {project.dateLabel}</p><h2>{project.name}</h2><p className="muted">{project.role}</p></div><div><p>{project.summary}</p><details><summary>Contribution & technologies</summary><p>{project.contribution}</p><p className="technology-list">{project.technologies.join(' · ')}</p></details></div></article>)}</div></section><Contact /></>;
+  const matchesDomain = (project: typeof projects[number]) => domain === 'All' || project.domain === domain;
+  const filtered = projects.filter(matchesDomain);
+
+  return <>
+    <div className="frame inner-page">
+      <header className="page-intro">
+        <WindowTitle icon="folder">Project index.</WindowTitle>
+        <p>Browse by field to see what I contributed to each project.</p>
+      </header>
+      <div className="filter-bar">
+        <label htmlFor="domain">Filter by field</label>
+        <select id="domain" value={domain} onChange={event => {
+          const next = parseDomain(event.target.value);
+          setDomain(next);
+          setParams(next === 'All' ? {} : { domain: next });
+        }}>
+          {domains.map(item => <option key={item} value={item}>{item === 'All' ? 'All fields' : item}</option>)}
+        </select>
+        <span className="visually-hidden" role="status">{domain === 'All' ? 'All projects' : domain + ' projects'}</span>
+      </div>
+      <noscript><p>All projects are listed below. Turn on JavaScript to filter by field.</p></noscript>
+      <section className="project-index" aria-label="Project contributions">
+        <h2 className="visually-hidden">Project contributions</h2>
+        {featuredProjects.filter(matchesDomain).map(project => <ProjectStory key={project.slug} project={project} />)}
+        {filtered.filter(project => !project.featured).map(project =>
+          <details className="index-detail" key={project.slug} id={project.slug}>
+            <summary>
+              <span className="project-id"><span className="metadata">{project.domain}</span><strong>{project.name}</strong></span>
+              <span className="index-title">{project.title}</span>
+              <span className="metadata project-date">{project.dateLabel}</span>
+              <span className="detail-sign" aria-hidden="true" />
+            </summary>
+            <div className="project-detail-copy">
+              <p>{project.summary}</p>
+              <p className="metadata">{project.technologies.join(' · ')}</p>
+            </div>
+          </details>
+        )}
+      </section>
+    </div>
+    <Contact />
+  </>;
 }
