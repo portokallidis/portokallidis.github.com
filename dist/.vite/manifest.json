@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-DFPuA2hH.js",
+    "file": "assets/index-DLqhPYZy.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -10,14 +10,24 @@
       "src/routes/CaseStudy.tsx",
       "src/routes/About.tsx",
       "src/routes/Privacy.tsx",
-      "src/routes/NotFound.tsx"
+      "src/routes/NotFound.tsx",
+      "src/discovery.ts"
     ],
     "css": [
-      "assets/index-C_q4ni-G.css"
+      "assets/index-CXnz0Og6.css"
+    ]
+  },
+  "src/discovery.ts": {
+    "file": "assets/discovery-CwGwqmy-.js",
+    "name": "discovery",
+    "src": "src/discovery.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
     ]
   },
   "src/routes/About.tsx": {
-    "file": "assets/About-DptekBlZ.js",
+    "file": "assets/About-DSyPdUCR.js",
     "name": "About",
     "src": "src/routes/About.tsx",
     "isDynamicEntry": true,
@@ -26,7 +36,7 @@
     ]
   },
   "src/routes/CaseStudy.tsx": {
-    "file": "assets/CaseStudy-DoK2y8BI.js",
+    "file": "assets/CaseStudy-v6AWVR3i.js",
     "name": "CaseStudy",
     "src": "src/routes/CaseStudy.tsx",
     "isDynamicEntry": true,
@@ -36,7 +46,7 @@
     ]
   },
   "src/routes/Home.tsx": {
-    "file": "assets/Home-vpwiionr.js",
+    "file": "assets/Home-CJdugJbU.js",
     "name": "Home",
     "src": "src/routes/Home.tsx",
     "isDynamicEntry": true,
@@ -45,7 +55,7 @@
     ]
   },
   "src/routes/NotFound.tsx": {
-    "file": "assets/NotFound-B9xVNy6r.js",
+    "file": "assets/NotFound-BG_QIoWi.js",
     "name": "NotFound",
     "src": "src/routes/NotFound.tsx",
     "isDynamicEntry": true,
@@ -54,7 +64,7 @@
     ]
   },
   "src/routes/Privacy.tsx": {
-    "file": "assets/Privacy-B2z-6BCQ.js",
+    "file": "assets/Privacy-DpbamgiS.js",
     "name": "Privacy",
     "src": "src/routes/Privacy.tsx",
     "isDynamicEntry": true,
@@ -63,7 +73,7 @@
     ]
   },
   "src/routes/Work.tsx": {
-    "file": "assets/Work-brFT1fDB.js",
+    "file": "assets/Work-BVHmXe4E.js",
     "name": "Work",
     "src": "src/routes/Work.tsx",
     "isDynamicEntry": true,

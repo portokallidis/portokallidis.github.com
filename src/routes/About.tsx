@@ -1,12 +1,23 @@
 import { Link } from 'react-router';
-import { education, publications } from '../content';
+import { contact, education, practiceAreas, publications } from '../content';
 import { displayPreferredName } from '../display-name';
 import { Arrow, Contact, Portrait } from '../components/Shared';
+import { portfolioTagline, siteOrigin } from '../route-manifest';
 
-const papers = [...publications].sort((a, b) => b.year - a.year);
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: siteOrigin + '/about',
+  mainEntity: {
+    '@type': 'Person', '@id': siteOrigin + '/about#nick', name: 'Nick Portokallidis',
+    url: siteOrigin + '/', description: portfolioTagline, image: siteOrigin + '/art/nick-portrait.webp',
+    sameAs: [contact.github], knowsAbout: practiceAreas,
+  },
+};
 
 export default function About() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} />
     <div className="frame inner-page about-page">
       <h1>About Nick<span className="stop">.</span></h1>
       <header className="about-intro" id="approach">
@@ -26,7 +37,7 @@ export default function About() {
       </section>
       <section className="bio-section" id="publications" aria-labelledby="publications-title">
         <h2 id="publications-title">Publications<span>.</span></h2>
-        <ul className="record-list">{papers.map(item => <li key={item.title}>
+        <ul className="record-list">{publications.map(item => <li key={item.title}>
           <span className="metadata">{item.year}</span>
           <div>
             <h3>{item.url ? <a href={item.url}>{item.title} <Arrow diagonal /></a> : item.title}</h3>

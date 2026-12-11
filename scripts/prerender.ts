@@ -6,7 +6,7 @@ import { notFoundMeta, retiredLabPaths, routeManifest } from '../src/route-manif
 const origin = process.env.SITE_ORIGIN ?? 'https://nporto.com';
 const url = new URL(origin);
 if (url.protocol !== 'https:' || url.origin !== origin || /localhost|example\.|placeholder/.test(url.hostname)) throw new Error('SITE_ORIGIN must be a production HTTPS origin without a trailing slash.');
-const { render } = await import(pathToFileURL(resolve('.build/server/entry-server.js')).href) as { render: (path: string) => Promise<string> };
+const { render, portfolioGuide } = await import(pathToFileURL(resolve('.build/server/entry-server.js')).href) as typeof import('../src/entry-server');
 const template = await readFile('dist/index.html', 'utf8');
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 for (const route of [...routeManifest, { path: '/404', ...notFoundMeta }]) {
@@ -26,4 +26,5 @@ for (const path of retiredLabPaths) {
 }
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routeManifest.map(route => `<url><loc>${origin}${route.path}</loc></url>`).join('')}</urlset>\n`);
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+await writeFile('dist/llms.txt', portfolioGuide(origin));
 console.log(`Prerendered ${routeManifest.length} public routes and 404.html.`);

@@ -16,6 +16,14 @@ export const contact = {
   github: 'https://github.com/portokallidis',
 };
 
+export const practiceAreas = [
+  'Software engineering', 'Distributed Systems', 'Cloud Engineering', 'IoT', 'EdTech',
+  'AI pipelines', 'Software architecture', 'Systems integration', 'Knowledge graphs',
+  'Applied AI', 'Technical leadership', 'Research',
+];
+
+export const researchRole = 'Research Software Engineer';
+
 export const sylvaLogo = { src: '/brand/sylva.png', width: 640, height: 179 };
 export const thrombusLogo = { src: '/brand/thrombus-plus.png', width: 1044, height: 132 };
 
@@ -59,14 +67,14 @@ export const projects: Project[] = [
     title: 'Wearable systems and integration research',
     domain: 'Healthcare',
     classification: 'research',
-    role: 'Research participation',
+    role: researchRole,
     start: 2024,
     end: 2027,
     dateLabel: '2024-2027',
     summary:
-      'Research participation spanning wearable sensor networks, DVT risk-estimation tasks, and system integration. My recorded involvement includes lower-limb activity sensing, wearable integration and signal quality, as well as central intelligence software, communications, security, and privacy. These describe my participation in the research programme, without implying clinical validation.',
+      'I designed a shared device interface for the ThrombUS+ Windows hub and worked on wearable sensing, signal quality, and risk estimation.',
     contribution:
-      'Participation in wearable-network, risk-estimation, signal-quality, and integration tasks.',
+      'Designed a common SDK template for wearable sensors and USB ultrasound, and introduced local network discovery for the wearables.',
     technologies: [],
     featured: true,
     body: thrombusBody,
@@ -81,7 +89,7 @@ export const projects: Project[] = [
     title: 'Structuring healthcare knowledge and educational resources',
     domain: 'Healthcare',
     classification: 'research',
-    role: 'Research contribution',
+    role: researchRole,
     start: 2014,
     end: 2016,
     dateLabel: '2014-2016',
@@ -246,7 +254,7 @@ export const education: Education[] = [
   },
 ];
 
-export const publications: Publication[] = [
+const publicationRecords: Publication[] = [
   {
     title:
       'Integrated Visualisation of Wearable Sensor Data and Risk Models for Individualised Health Monitoring and Risk Assessment to Promote Patient Empowerment',
@@ -320,3 +328,5 @@ export const publications: Publication[] = [
     url: 'https://doi.org/10.34133/csbj.0082',
   },
 ];
+
+export const publications = publicationRecords.sort((a, b) => b.year - a.year);

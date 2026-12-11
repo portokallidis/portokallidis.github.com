@@ -20,6 +20,8 @@ npm run test:e2e
 
 The build produces the static site in `dist/`. The GitHub Pages workflow builds from source. `npm run preview:cloudflare` serves the production output locally with the configured redirects, headers, and 404 handling.
 
+The build also publishes `/llms.txt` from the portfolio records. Browsers with WebMCP can use the read-only `read_portfolio` tool to retrieve the same profile, projects, or publications.
+
 ## Content and design
 
 Project records, education, publications and case-study Markdown live in `src/content/`. The portrait lives in `public/art/`. The project index serves the following artwork from `public/brand/`.

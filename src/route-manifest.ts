@@ -1,6 +1,8 @@
 export const siteOrigin = import.meta.env?.VITE_SITE_ORIGIN ?? 'https://nporto.com';
+export const taglineLines = ['Shipping software and products since 2009.', 'Publishing research on AI.'] as const;
+export const portfolioTagline = taglineLines.join(' ');
 export const routeManifest = [
-  { path: '/', title: 'Nick Portokallidis | nporto.com', description: 'I write software, build products, and publish research on AI. Explore my work at SYLVA AG and on ThrombUS+.', kind: 'home' },
+  { path: '/', title: 'Nick Portokallidis | nporto.com', description: portfolioTagline, kind: 'home' },
   { path: '/work', title: 'Selected work | nporto.com', description: 'Technical leadership, healthcare knowledge systems, and software delivery across industries. Explore the contributions of Nick Portokallidis.', kind: 'work' },
   { path: '/work/sylva', title: 'SYLVA AG: technical leadership | nporto.com', description: 'Architecture, technical guidance, code review, and hands-on development for an integrated educational platform at SYLVA AG, 2017-2024.', kind: 'case', slug: 'sylva' },
   { path: '/work/carre', title: 'CARRE: structuring healthcare knowledge | nporto.com', description: 'Risk data entry, an educational resources ontology, and educational-data aggregation in the CARRE research project, 2014-2016.', kind: 'case', slug: 'carre' },

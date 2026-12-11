@@ -8,7 +8,7 @@ I contributed to work on lower-limb activity sensors, signal quality, risk estim
 
 ## Integration
 
-My work included the central intelligence module and app, alongside hardware and software integration, communications, security, and privacy.
+I gave the hardware partners a shared SDK template so the Windows hub could start, stop, and receive data from both wearable sensors and USB ultrasound equipment. I used multicast DNS (mDNS) to discover wearables on the network so operators could pair a device without entering its IP address.
 
 ## Related research
 

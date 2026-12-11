@@ -3,6 +3,7 @@ import { StaticRouter } from 'react-router';
 import App from './App';
 import { projects } from './content';
 import { validateProjects } from './validation';
+export { portfolioGuide } from './discovery';
 
 validateProjects(projects);
 

@@ -1,14 +1,15 @@
 import { Link } from 'react-router';
 import { Arrow, TextLink, Contact, Portrait, ProjectLogo } from '../components/Shared';
 import RollingText from '../components/RollingText';
-import { sylvaLogo, thrombusLogo } from '../content';
+import { researchRole, sylvaLogo, thrombusLogo } from '../content';
+import { taglineLines } from '../route-manifest';
 
 export default function Home() {
   return <>
     <section className="cover frame" aria-labelledby="cover-title">
       <Portrait cover />
       <h1 id="cover-title">Hi, I’m <em>Nick Portokallidis</em><span className="stop">.</span></h1>
-      <p className="cover-intro">I write software, build products, and publish research on AI.</p>
+      <p className="cover-intro"><span>{taglineLines[0]}</span>{' '}<span>{taglineLines[1]}</span></p>
       <div className="cover-links">
         <a className="key" href="#selected-work"><span className="key-cap">See my work <Arrow down /></span></a>
         <TextLink to="/about">About me</TextLink>
@@ -23,7 +24,7 @@ export default function Home() {
           <ProjectLogo {...sylvaLogo} />
         </Link></article>
         <article className="feature"><Link className="feature-link" to="/work/thrombus-plus">
-          <div className="feature-copy"><p className="metadata">Healthcare · Wearable systems</p><h3>ThrombUS+ <Arrow diagonal /></h3><p>I worked on the sensors and software behind a wearable system for research into deep vein thrombosis.</p></div>
+          <div className="feature-copy"><p className="metadata">Healthcare · {researchRole}</p><h3>ThrombUS+ <Arrow diagonal /></h3><p>I worked on the sensors and software behind a wearable system for research into deep vein thrombosis.</p></div>
           <ProjectLogo {...thrombusLogo} />
         </Link></article>
       </div>

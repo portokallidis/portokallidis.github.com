@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { routeManifest } from '../../src/route-manifest';
+import { portfolioTagline, routeManifest } from '../../src/route-manifest';
 
 const routes = routeManifest.map(route => route.path);
 
@@ -21,7 +21,18 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
       const content = await page.locator('main').innerText();
       expect(content.length, route).toBeGreaterThan(150);
       expect(content, route).not.toMatch(/\bNikolaos\b|\bN\.\s+Portokallidis\b|portokallidis@gmail\.com/);
-      if (route === '/about') expect(content).toContain('Nick Portokallidis');
+      if (route === '/') {
+        await expect(page.locator('.cover-intro')).toHaveText(portfolioTagline);
+        await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', portfolioTagline);
+      }
+      if (route === '/about') {
+        const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
+        expect(profile.mainEntity.name).toBe('Nick Portokallidis');
+        expect(profile.mainEntity.description).toBe(portfolioTagline);
+      }
+      if (route === '/work/carre' || route === '/work/thrombus-plus') {
+        await expect(page.locator('.case-facts dd').first()).toHaveText('Research Software Engineer');
+      }
       const title = await page.title();
       expect(title, route).toContain('nporto.com');
       expect(title, route).not.toContain('Nikolaos');
@@ -32,7 +43,9 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
       }
       expect(await page.getByRole('banner').locator('img').evaluate(element => (element as HTMLImageElement).naturalWidth)).toBe(200);
       await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'nporto.com');
-      await expect(page.getByRole('contentinfo').getByRole('link', { name: /previous portfolio/i })).toHaveAttribute('href', 'https://2018.nporto.com/');
+      const footer = page.getByRole('contentinfo');
+      await expect(footer.getByRole('link', { name: /2025 archive/i })).toHaveAttribute('href', 'https://2025.nporto.com/');
+      await expect(footer.locator('.copyright')).toHaveText(`© ${new Date().getFullYear()} Nick Portokallidis`);
       expect(titles.has(title), `${route} has a unique title`).toBe(false);
       titles.add(title);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://nporto.com${route}`);
@@ -57,6 +70,16 @@ test('host returns real 404s, removes public recordings, and redirects legacy ro
     expect(new URL(response.headers().location, 'https://nporto.com').pathname, from).toBe(to);
     expect((await request.get(from)).status(), from).toBe(200);
   }
+});
+
+test('a cached footer updates to the visitor’s current year after hydration', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const year = new Date().getFullYear() + 1;
+  await page.clock.setFixedTime(new Date(year, 0, 2));
+  await page.goto('/');
+  await expect(page.locator('.copyright time')).toHaveText(String(year));
+  expect(errors).toEqual([]);
 });
 
 test('navigation hydrates cleanly and restores history', async ({ page }) => {
@@ -234,21 +257,55 @@ test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open 
   await expect(page.locator('#publications h2')).toBeInViewport();
 });
 
-test('rolling type respects its keyboard pause control and reduced motion', async ({ page }) => {
+test('areas of practice follow the reader’s scroll and wrap under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const pause = page.getByRole('checkbox', { name: 'Pause rolling text' });
-  const track = page.locator('.ticker-track');
-  await pause.focus();
-  await page.keyboard.press('Space');
-  await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await expect(page.locator('.motion-label').getByText('Resume', { exact: true })).toBeVisible();
-  await page.keyboard.press('Space');
-  await expect(track).toHaveCSS('animation-play-state', 'running');
-  await expect(page.locator('.motion-label').getByText('Pause', { exact: true })).toBeVisible();
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const strip = page.getByRole('region', { name: 'Areas of practice' });
+  await expect(strip.getByRole('listitem')).toHaveCount(12);
+  const offset = () => strip.evaluate(el => el.scrollLeft);
+  await strip.evaluate(el => window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - window.innerHeight * .6));
+  await expect.poll(offset).toBeGreaterThan(0);
+  const first = await offset();
+  await page.evaluate(() => window.scrollBy(0, 60));
+  await expect.poll(offset).toBeGreaterThan(first);
+  await strip.focus();
+  const beforeKey = await offset();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(offset).toBeGreaterThan(beforeKey);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(track).toHaveCSS('animation-name', 'none');
-  await expect(pause).toBeHidden();
+  await expect(strip.getByRole('list')).toHaveCSS('flex-wrap', 'wrap');
+  expect(await strip.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+test('navigation and wide-screen bio headings stay visible without covering anchors', async ({ page }) => {
+  const banner = page.getByRole('banner');
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/about#publications', { waitUntil: 'networkidle' });
+    const section = page.locator('#publications');
+    const heading = section.getByRole('heading', { level: 2 });
+    const headerHeight = await banner.evaluate(el => el.getBoundingClientRect().height);
+    await expect.poll(() => section.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(headerHeight);
+    await page.evaluate(() => window.scrollBy(0, 320));
+    await expect.poll(() => banner.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
+    const top = () => heading.evaluate(el => el.getBoundingClientRect().top);
+    if (width > 690) {
+      await expect.poll(top).toBeGreaterThanOrEqual(headerHeight);
+      await expect.poll(top).toBeLessThan(headerHeight + 40);
+    } else await expect.poll(top).toBeLessThan(0);
+  }
+});
+
+test('the plain-text guide links to the public work and research without JavaScript', async ({ request }) => {
+  const response = await request.get('/llms.txt');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/plain');
+  const guide = await response.text();
+  expect(guide).toContain(portfolioTagline);
+  expect(guide).toContain('[ThrombUS+](https://nporto.com/work/thrombus-plus): Research Software Engineer, 2024-2027');
+  expect(guide).toContain('[CARRE](https://nporto.com/work/carre): Research Software Engineer, 2014-2016');
+  expect(guide).toContain('https://doi.org/10.5220/0014741500004070');
+  expect(guide).not.toMatch(/sourceReference|CV 2025, page|Owner implementation request/);
 });
 
 for (const width of [320, 375, 680, 768, 1024, 1440]) {

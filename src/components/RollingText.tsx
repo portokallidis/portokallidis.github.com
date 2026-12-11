@@ -1,24 +1,29 @@
-const disciplines = ['Software engineering', 'Applied AI', 'Technical leadership', 'Research'];
-
-function TypeStrip() {
-  return <div className="type-strip">
-    {disciplines.map(label => <span key={label}>
-      {label}<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-        <path d="m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z" />
-      </svg>
-    </span>)}
-  </div>;
-}
+import { useEffect, useRef } from 'react';
+import { practiceAreas } from '../content';
 
 export default function RollingText() {
-  return <div className="ticker" role="region" aria-label="Areas of practice">
-    <p className="visually-hidden">{disciplines.join(', ')}</p>
-    <input className="visually-hidden motion-toggle" type="checkbox" id="pause-ticker" aria-label="Pause rolling text" />
-    <div className="ticker-viewport" aria-hidden="true">
-      <div className="ticker-track"><TypeStrip /><TypeStrip /></div>
-    </div>
-    <label className="motion-label" htmlFor="pause-ticker">
-      <span className="pause-text">Pause</span><span className="resume-text">Resume</span>
-    </label>
+  const viewport = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const strip = viewport.current;
+    if (!strip) return;
+    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let previousY = window.scrollY;
+    function rollWithPage() {
+      const delta = window.scrollY - previousY;
+      previousY = window.scrollY;
+      if (!strip || !delta || motion?.matches || strip === document.activeElement) return;
+      const bounds = strip.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      strip.scrollLeft += delta * (strip.scrollWidth - strip.clientWidth) / window.innerHeight;
+    }
+    window.addEventListener('scroll', rollWithPage, { passive: true });
+    return () => window.removeEventListener('scroll', rollWithPage);
+  }, []);
+
+  return <div ref={viewport} className="ticker" role="region" aria-label="Areas of practice" tabIndex={0}>
+    <ul className="type-strip" role="list">
+      {practiceAreas.map(label => <li key={label}>{label}</li>)}
+    </ul>
   </div>;
 }

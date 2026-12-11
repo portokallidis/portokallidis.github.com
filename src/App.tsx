@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { Arrow, Brand } from './components/Shared';
 import { contact } from './content';
@@ -50,13 +50,15 @@ function NavigationEffects () {
   return null;
 }
 
-export default function App() {
+export default function App({ initialYear = new Date().getFullYear() }: { initialYear?: number }) {
   const { pathname } = useLocation();
+  const [year, setYear] = useState(initialYear);
+  useEffect(() => { setYear(new Date().getFullYear()); }, []);
   const published = publishedRoute(pathname);
   const links = [{ path: '/work', label: 'Work' }, { path: '/about', label: 'About' }];
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="site-header frame">
+    <header className="site-header"><div className="header-inner frame">
       <Brand />
       <nav aria-label="Main navigation">
         {links.map(({ path, label }) => {
@@ -65,7 +67,7 @@ export default function App() {
         })}
         <Link to="/#contact">Contact <Arrow diagonal /></Link>
       </nav>
-    </header>
+    </div></header>
     <main id="main-content" tabIndex={-1}>
       <Suspense fallback={<p className="frame loading" role="status">Loading page…</p>}>
         <NavigationEffects />
@@ -83,10 +85,10 @@ export default function App() {
       </Suspense>
     </main>
     <footer className="site-footer frame">
-      <Brand />
+      <div className="footer-signature"><Brand /><small className="copyright">© <time dateTime={String(year)}>{year}</time> Nick Portokallidis</small></div>
       <nav aria-label="Footer navigation">
         <a href={contact.github}>GitHub <Arrow diagonal /></a>
-        <a href="https://2018.nporto.com/">Previous portfolio <Arrow diagonal /></a>
+        <a href="https://2025.nporto.com/">2025 archive <Arrow diagonal /></a>
         <Link to="/privacy">Privacy</Link>
       </nav>
     </footer>

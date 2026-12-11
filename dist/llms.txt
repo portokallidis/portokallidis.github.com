@@ -1,0 +1,36 @@
+# Nick Portokallidis
+
+> Shipping software and products since 2009. Publishing research on AI.
+
+Software engineering · Distributed Systems · Cloud Engineering · IoT · EdTech · AI pipelines · Software architecture · Systems integration · Knowledge graphs · Applied AI · Technical leadership · Research
+
+## Portfolio
+
+- [Project index](https://nporto.com/work)
+- [Biography and education](https://nporto.com/about)
+- [Publications](https://nporto.com/about#publications)
+- [Contact](https://nporto.com/#contact)
+- [GitHub](https://github.com/portokallidis)
+
+## Projects
+
+- [SYLVA AG](https://nporto.com/work/sylva): Technical Lead, 2017-2024. Software architecture, code reviews, project planning, team leadership, and development.
+- [ThrombUS+](https://nporto.com/work/thrombus-plus): Research Software Engineer, 2024-2027. Designed a common SDK template for wearable sensors and USB ultrasound, and introduced local network discovery for the wearables.
+- [CARRE](https://nporto.com/work/carre): Research Software Engineer, 2014-2016. Risk data entry, Educational Resources Ontology, and Educational Data Aggregator.
+- [Culcha GmbH](https://nporto.com/work#culcha): Developer, 2020. Prototyping, proof of concept, and MVP launch.
+- [Bliss by E.ON](https://nporto.com/work#bliss): Developer, 2019. Application maintenance, bug fixes, and extensions.
+- [Travojo.net](https://nporto.com/work#travojo): Developer, 2018-2019. Maintenance and extensions for travel-receipt SaaS.
+- [Pagenews.gr](https://nporto.com/work#pagenews): Frontend Developer, 2016. Frontend development and real-time API integration.
+- [Naroclips](https://nporto.com/work#naroclips): Developer, 2016. Aggregation pipeline and visual analytics.
+
+## Publications
+
+- [A Dataset for Benchmarking Machine Learning Models for Autonomous Deep Vein Thrombosis Detection Based on Compression Ultrasound Videos](https://doi.org/10.5220/0014741500004070): BIOSTEC 2026, 19th International Joint Conference on Biomedical Engineering Systems and Technologies, Volume 4: HEALTHINF, pp. 853-862, 2026.
+- [A Comprehensive Infrastructure and Methodology for Multi-Modal Data Acquisition to Empower AI-Based Rehabilitation](https://doi.org/10.5220/0014351200004070): BIOSTEC 2026, 19th International Joint Conference on Biomedical Engineering Systems and Technologies, Volume 3: HEALTHINF, pp. 269-278, 2026.
+- [ThrombUS+ Project: Toward Wearable Continuous Point-of-Care Monitoring for Deep Vein Thrombosis of the Lower Limb](https://doi.org/10.34133/csbj.0082): Computational and Structural Biotechnology Journal, 35(2), Article 0082, 2026.
+- [Integrated Visualisation of Wearable Sensor Data and Risk Models for Individualised Health Monitoring and Risk Assessment to Promote Patient Empowerment](https://nporto.com/about#publications): Journal of Visualization, 2016.
+- [Integrating medical scientific knowledge with the semantically Quantified Self](https://nporto.com/about#publications): ISWC 2016, 15th International Semantic Web Conference, 2016.
+- [Capturing Provenance, Evolution and Modification of Clinical Protocols via a Heterogeneous, Semantic Social Network](https://nporto.com/about#publications): Social Media & Participatory Health, 13th International Congress in Nursing Informatics, 2016.
+- [An Ontology based Scheme for Formal Care Plan Meta-Description](https://nporto.com/about#publications): Medicon 2016, XIV Mediterranean Conference on Medical and Biological Engineering and Computing, 2016.
+- [Aggregating Educational Data for Patient Empowerment](https://nporto.com/about#publications): ELEVIT 2015, 6th Panhellenic Conference on Biomedical Technology, 2015.
+- [Semantic Conceptual Model for Managing Clinical Protocols](https://nporto.com/about#publications): ELEVIT 2015, 6th Panhellenic Conference on Biomedical Technology, 2015.
