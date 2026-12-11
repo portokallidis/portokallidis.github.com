@@ -34,7 +34,6 @@ Project records, education, publications and case-study Markdown live in `src/co
 | Travojo.net | [Product mark from Travojo’s archived site](https://web.archive.org/web/20190223145233id_/https://www.travojo.net/images/logo.svg) |
 | Pagenews.gr | [Publisher’s P emblem](https://www.pagenews.gr/wp-content/themes/pagenews_vw/common/imgs/justp.png) |
 | Naroclips | [Wordmark from the archived NaroClips site](https://web.archive.org/web/20180603071930id_/http://naroclips.com/templates/el/images/logo.png) |
-| Electronic Clinical Protocols | [e-ClinPro wordmark from the product header in Nick’s earlier portfolio](https://2018.nporto.com/img/projects/e-clinpro/1-view.png) |
 
 The site serves IBM Plex Mono from `public/fonts/`. Typography and controls live in `src/styles.css`. Impeccable uses [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) for the audience and visual direction.
 

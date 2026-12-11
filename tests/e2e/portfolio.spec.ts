@@ -194,7 +194,6 @@ test('project logos stay with their records when filtering and opening details',
     travojo: 'travojo.svg',
     pagenews: 'pagenews.png',
     naroclips: 'naroclips.png',
-    'electronic-clinical-protocols': 'e-clinpro.png',
   };
   await expect(page.locator('.project-index img')).toHaveCount(Object.keys(marks).length);
   for (const [slug, filename] of Object.entries(marks)) {

@@ -216,38 +216,6 @@ export const projects: Project[] = [
     approval,
     sourceReference: 'CV 2025, pages 4-5, Professional Experience: Naroclips',
   },
-  {
-    slug: 'electronic-clinical-protocols',
-    name: 'Electronic Clinical Protocols',
-    logo: { src: '/brand/e-clinpro.png', width: 108, height: 36, alt: 'e-ClinPro' },
-    title: 'Connecting clinical protocols and semantic information',
-    domain: 'Healthcare',
-    classification: 'research',
-    role: 'Research contribution',
-    start: 2014,
-    end: 2015,
-    dateLabel: '2014-2015',
-    summary:
-      'Social-network and ontology development for Electronic Clinical Protocols within the Thales Project at the National and Kapodistrian University of Athens.',
-    contribution: 'Electronic Clinical Protocols social network and ontology development.',
-    technologies: [
-      'HTML5',
-      'NodeJS',
-      'AngularJS',
-      'Docker',
-      'Dokku',
-      'MongoDB',
-      'Loopback API',
-      'Bioportal API',
-      'Pubmed API',
-      'OWL',
-      'Karma E2E testing',
-    ],
-    featured: false,
-    body: '',
-    approval,
-    sourceReference: 'CV 2025, page 2, Research Experience & Projects: Thales Project',
-  },
 ];
 
 export const featuredProjects = projects.filter(project => project.featured);
