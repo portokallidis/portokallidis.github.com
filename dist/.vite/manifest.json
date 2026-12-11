@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-B6FK7fsE.js",
+    "file": "assets/index-n9aho7Cv.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -13,11 +13,11 @@
       "src/routes/NotFound.tsx"
     ],
     "css": [
-      "assets/index-C73v6ZOo.css"
+      "assets/index-C_q4ni-G.css"
     ]
   },
   "src/routes/About.tsx": {
-    "file": "assets/About-DPB1Z2ZT.js",
+    "file": "assets/About-BT_t4X_T.js",
     "name": "About",
     "src": "src/routes/About.tsx",
     "isDynamicEntry": true,
@@ -26,7 +26,7 @@
     ]
   },
   "src/routes/CaseStudy.tsx": {
-    "file": "assets/CaseStudy-DPNBmObj.js",
+    "file": "assets/CaseStudy-DYLJjlJj.js",
     "name": "CaseStudy",
     "src": "src/routes/CaseStudy.tsx",
     "isDynamicEntry": true,
@@ -36,7 +36,7 @@
     ]
   },
   "src/routes/Home.tsx": {
-    "file": "assets/Home-BCl-yj3A.js",
+    "file": "assets/Home-oAHVosyP.js",
     "name": "Home",
     "src": "src/routes/Home.tsx",
     "isDynamicEntry": true,
@@ -45,7 +45,7 @@
     ]
   },
   "src/routes/NotFound.tsx": {
-    "file": "assets/NotFound-Dw-OW0WT.js",
+    "file": "assets/NotFound-B6mwI3gA.js",
     "name": "NotFound",
     "src": "src/routes/NotFound.tsx",
     "isDynamicEntry": true,
@@ -54,7 +54,7 @@
     ]
   },
   "src/routes/Privacy.tsx": {
-    "file": "assets/Privacy-C9qnhNN-.js",
+    "file": "assets/Privacy-Bs212kV7.js",
     "name": "Privacy",
     "src": "src/routes/Privacy.tsx",
     "isDynamicEntry": true,
@@ -63,7 +63,7 @@
     ]
   },
   "src/routes/Work.tsx": {
-    "file": "assets/Work-B-izxUqN.js",
+    "file": "assets/Work-C83cgdfc.js",
     "name": "Work",
     "src": "src/routes/Work.tsx",
     "isDynamicEntry": true,

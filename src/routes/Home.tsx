@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
-import { Arrow, TextLink, Contact, Portrait } from '../components/Shared';
+import { Arrow, TextLink, Contact, Portrait, ProjectLogo } from '../components/Shared';
 import RollingText from '../components/RollingText';
+import { sylvaLogo, thrombusLogo } from '../content';
 
 export default function Home() {
   return <>
@@ -19,11 +20,11 @@ export default function Home() {
       <div className="features">
         <article className="feature"><Link className="feature-link" to="/work/sylva">
           <div className="feature-copy"><p className="metadata">Education · Technical lead</p><h3>SYLVA AG <Arrow diagonal /></h3><p>I led development of tools for teachers to create courses, teach classes, and grade student work.</p></div>
-          <img className="project-logo" src="/brand/sylva.png" alt="" width="640" height="179" loading="lazy" decoding="async" />
+          <ProjectLogo {...sylvaLogo} />
         </Link></article>
         <article className="feature"><Link className="feature-link" to="/work/thrombus-plus">
           <div className="feature-copy"><p className="metadata">Healthcare · Wearable systems</p><h3>ThrombUS+ <Arrow diagonal /></h3><p>I worked on the sensors and software behind a wearable system for research into deep vein thrombosis.</p></div>
-          <img className="project-logo" src="/brand/thrombus-plus.png" alt="" width="1044" height="132" loading="lazy" decoding="async" />
+          <ProjectLogo {...thrombusLogo} />
         </Link></article>
       </div>
     </section>

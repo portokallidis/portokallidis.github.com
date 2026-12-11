@@ -9,6 +9,7 @@ export type Domain =
 export interface Project {
   slug: string;
   name: string;
+  logo: { src: string; width: number; height: number; alt?: string };
   title: string;
   domain: Domain;
   classification: 'professional' | 'research';

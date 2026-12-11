@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { featuredProjects, projects } from '../content';
-import { Contact, ProjectStory } from '../components/Shared';
+import { Contact, ProjectLogo, ProjectStory } from '../components/Shared';
 import { domains, parseDomain } from '../validation';
 
 export default function Work() {
@@ -38,6 +38,7 @@ export default function Work() {
             <summary>
               <span className="project-id"><span className="metadata">{project.domain}</span><strong>{project.name}</strong></span>
               <span className="index-title">{project.title}</span>
+              <ProjectLogo {...project.logo} />
               <span className="metadata project-date">{project.dateLabel}</span>
               <span className="detail-sign" aria-hidden="true" />
             </summary>

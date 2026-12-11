@@ -29,6 +29,10 @@ export function Portrait({ cover = false }: { cover?: boolean }) {
   />;
 }
 
+export function ProjectLogo({ src, width, height, alt = '' }: Project['logo']) {
+  return <img className="project-logo" src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />;
+}
+
 export function Contact() {
   return <section className="contact-section frame" id="contact" aria-labelledby="contact-title">
     <div><h2 id="contact-title">Say <em>hello</em><span className="stop">.</span></h2>
@@ -42,6 +46,7 @@ export function ProjectStory({ project }: { project: Project }) {
     <Link className="project-row" to={'/work/' + project.slug}>
       <div className="project-id"><span className="metadata">{project.domain}</span><h3>{project.name}</h3></div>
       <p>{project.title}</p>
+      <ProjectLogo {...project.logo} />
       <span className="metadata project-date">{project.dateLabel}</span>
       <span className="row-arrow"><Arrow diagonal /></span>
     </Link>

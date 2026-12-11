@@ -163,7 +163,13 @@ h1 em, h2 em { font-weight: inherit; }
 .filter-bar, .case-facts { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.1rem; border-block: 1px solid var(--rule); margin-top: 2rem; padding-block: 1rem; }
 .filter-bar label { font-size: .94rem; }
 .filter-bar select { min-height: 40px; padding: .36rem 1.4rem .36rem .7rem; border: 1px solid var(--ink); border-radius: 0; background-color: transparent; color: var(--ink); }
-.project-row, .index-detail summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(85px, .39fr) 25px; align-items: center; gap: 1.1rem; padding-block: clamp(17px,1.8vw,27px); border-bottom: 1px solid var(--rule); text-decoration: none; list-style: none; }
+.project-row, .index-detail summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) clamp(96px, 11vw, 138px) minmax(85px, .39fr) 25px;
+  align-items: center; gap: clamp(.65rem, 1.3vw, 1.1rem); padding-block: clamp(17px,1.8vw,27px);
+  border-bottom: 1px solid var(--rule); text-decoration: none; list-style: none;
+}
+.project-index .project-logo { width: 100%; height: 46px; object-fit: scale-down; }
+#naroclips .project-logo { height: auto; padding: 5px 8px; background: #2b609e; }
 .index-detail summary::-webkit-details-marker { display: none; }
 .index-detail summary:hover .project-id strong { color: var(--accent); }
 .project-id { display: grid; gap: .2rem; }
@@ -237,10 +243,15 @@ h1 em, h2 em { font-weight: inherit; }
   .about-intro { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .about-portrait { width: 180px; }
   .record-list li { grid-template-columns: 5rem 1fr; gap: .6rem; }
-  .project-row, .index-detail summary { grid-template-columns: minmax(0,1fr) 24px; gap: .38rem .8rem; }
-  .project-row > p, .index-title { grid-column: 1; grid-row: 2; }
-  .project-date { grid-column: 1; grid-row: 3; justify-self: start; }
-  .row-arrow, .detail-sign { grid-column: 2; grid-row: 1 / 4; }
+  .project-row, .index-detail summary {
+    grid-template-columns: minmax(0, 1fr) clamp(92px, 25vw, 136px); gap: .45rem .8rem;
+    grid-template-areas: "name logo" "title title" "date action";
+  }
+  .project-id { grid-area: name; }
+  .project-index .project-logo { grid-area: logo; height: 36px; }
+  .project-row > p, .index-title { grid-area: title; }
+  .project-date { grid-area: date; justify-self: start; }
+  .row-arrow, .detail-sign { grid-area: action; }
 }
 @media (max-width: 390px) {
   .record-list li { grid-template-columns: 1fr; }

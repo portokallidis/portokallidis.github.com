@@ -57,7 +57,7 @@ Draw the action face with a thin ink border and a transparent interior. The soli
 
 - Underline the current navigation link. Give supporting links a stroked arrow and primary actions an outlined button with a solid angled shadow.
 - Run the four practice areas in a 48-second loop with a keyboard-operable Pause and Resume text control. Reduced motion shows one wrapping line of labels.
-- Use the original colors and proportions of the SYLVA and ThrombUS+ wordmarks. In the full index, a field selector sits above ruled rows of names, descriptions and dates.
+- Use each project’s own artwork in its original colors and proportions. The index lines up the logos between the descriptions and dates. On phones the logo sits next to the name and the description has the full row. The white NaroClips wordmark uses the blue from its original header.
 
 ## Do's and Don'ts
 

@@ -16,10 +16,14 @@ export const contact = {
   github: 'https://github.com/portokallidis',
 };
 
+export const sylvaLogo = { src: '/brand/sylva.png', width: 640, height: 179 };
+export const thrombusLogo = { src: '/brand/thrombus-plus.png', width: 1044, height: 132 };
+
 export const projects: Project[] = [
   {
     slug: 'sylva',
     name: 'SYLVA AG',
+    logo: sylvaLogo,
     title: 'One platform for creating courses, teaching, and grading',
     domain: 'Education',
     classification: 'professional',
@@ -51,6 +55,7 @@ export const projects: Project[] = [
   {
     slug: 'thrombus-plus',
     name: 'ThrombUS+',
+    logo: thrombusLogo,
     title: 'Wearable systems and integration research',
     domain: 'Healthcare',
     classification: 'research',
@@ -72,6 +77,7 @@ export const projects: Project[] = [
   {
     slug: 'carre',
     name: 'CARRE',
+    logo: { src: '/brand/carre.png', width: 132, height: 74 },
     title: 'Structuring healthcare knowledge and educational resources',
     domain: 'Healthcare',
     classification: 'research',
@@ -106,6 +112,7 @@ export const projects: Project[] = [
   {
     slug: 'culcha',
     name: 'Culcha GmbH',
+    logo: { src: '/brand/culcha.svg', width: 96, height: 23 },
     title: 'From prototype to workplace application',
     domain: 'Workplace',
     classification: 'professional',
@@ -125,6 +132,7 @@ export const projects: Project[] = [
   {
     slug: 'bliss',
     name: 'Bliss by E.ON',
+    logo: { src: '/brand/bliss.png', width: 256, height: 256 },
     title: 'Supporting a sustainability application',
     domain: 'Sustainability',
     classification: 'professional',
@@ -144,6 +152,7 @@ export const projects: Project[] = [
   {
     slug: 'travojo',
     name: 'Travojo.net',
+    logo: { src: '/brand/travojo.svg', width: 347, height: 452 },
     title: 'Maintaining travel-receipt software',
     domain: 'SaaS',
     classification: 'professional',
@@ -170,6 +179,7 @@ export const projects: Project[] = [
   {
     slug: 'pagenews',
     name: 'Pagenews.gr',
+    logo: { src: '/brand/pagenews.png', width: 100, height: 100 },
     title: 'A frontend connected to real-time news',
     domain: 'Media',
     classification: 'professional',
@@ -189,6 +199,7 @@ export const projects: Project[] = [
   {
     slug: 'naroclips',
     name: 'Naroclips',
+    logo: { src: '/brand/naroclips.png', width: 200, height: 55 },
     title: 'Making aggregated media easier to explore',
     domain: 'Media',
     classification: 'professional',
@@ -208,6 +219,7 @@ export const projects: Project[] = [
   {
     slug: 'electronic-clinical-protocols',
     name: 'Electronic Clinical Protocols',
+    logo: { src: '/brand/e-clinpro.png', width: 108, height: 36, alt: 'e-ClinPro' },
     title: 'Connecting clinical protocols and semantic information',
     domain: 'Healthcare',
     classification: 'research',

@@ -183,6 +183,36 @@ test('one self-hosted IBM Plex Mono family sets text and controls on every page'
   }
 });
 
+test('project logos stay with their records when filtering and opening details', async ({ page }) => {
+  await page.goto('/work');
+  const marks = {
+    sylva: 'sylva.png',
+    'thrombus-plus': 'thrombus-plus.png',
+    carre: 'carre.png',
+    culcha: 'culcha.svg',
+    bliss: 'bliss.png',
+    travojo: 'travojo.svg',
+    pagenews: 'pagenews.png',
+    naroclips: 'naroclips.png',
+    'electronic-clinical-protocols': 'e-clinpro.png',
+  };
+  await expect(page.locator('.project-index img')).toHaveCount(Object.keys(marks).length);
+  for (const [slug, filename] of Object.entries(marks)) {
+    const logo = page.locator('#' + slug).locator('img');
+    await expect(logo).toHaveAttribute('src', '/brand/' + filename);
+    await logo.scrollIntoViewIfNeeded();
+    await logo.evaluate((image: HTMLImageElement) => image.decode());
+  }
+  await page.getByRole('combobox').selectOption('Media');
+  await expect(page.locator('.project-index img')).toHaveCount(2);
+  const summary = page.locator('#naroclips summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#naroclips .project-detail-copy')).toBeVisible();
+  await expect(summary.locator('img')).toHaveAttribute('src', '/brand/naroclips.png');
+  await expect(page.locator('#pagenews img')).toHaveAttribute('src', '/brand/pagenews.png');
+});
+
 test('the cover leads to SYLVA and ThrombUS+ and the experience indicators open their records', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'See my work' }).click();
