@@ -1,4 +1,3 @@
-import { WindowTitle } from '../components/Desktop';
 import { Link } from 'react-router';
 import { education, publications } from '../content';
 import { displayPreferredName } from '../display-name';
@@ -9,7 +8,7 @@ const papers = [...publications].sort((a, b) => b.year - a.year);
 export default function About() {
   return <>
     <div className="frame inner-page about-page">
-      <WindowTitle icon="profile">About Nick.</WindowTitle>
+      <h1>About Nick<span className="stop">.</span></h1>
       <header className="about-intro" id="approach">
         <div>
           <p className="standfirst">I came to software through mathematics. I’ve since built applications, led development teams, and published research with people from several fields.</p>

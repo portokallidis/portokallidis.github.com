@@ -225,16 +225,23 @@ test('the raised work key travels diagonally on press and returns on release', a
   await expect.poll(() => face.evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(top + 3);
 });
 
-test('the monogram stands alone and the introduction window rolls up with the keyboard', async ({ page }) => {
+test('the personal cover has a light canvas and entirely outlined beveled buttons', async ({ page }) => {
   await page.goto('/');
   for (const brand of await page.locator('.brand').all()) expect((await brand.innerText()).trim()).toBe('');
-  const window = page.locator('.intro-window');
-  await expect(window).toHaveAttribute('open', '');
-  await window.locator('summary').focus();
-  await page.keyboard.press('Space');
-  await expect(window).not.toHaveAttribute('open', '');
-  await page.keyboard.press('Enter');
-  await expect(window.locator('h1')).toBeVisible();
+  const key = page.getByRole('link', { name: 'See my work' });
+  const face = key.locator('.key-cap');
+  await expect(face).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  const planes = await face.evaluate(el => ['::before', '::after'].map(pseudo => {
+    const css = getComputedStyle(el, pseudo);
+    return { fill: css.backgroundColor, line: css.borderRightStyle, angle: css.transform };
+  }));
+  for (const plane of planes) {
+    expect(plane.fill).toBe('rgba(0, 0, 0, 0)');
+    expect(plane.line).toBe('solid');
+    expect(plane.angle).not.toBe('none');
+  }
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(252, 251, 248)');
+  await expect(page.locator('.cover summary')).toHaveCount(0);
 });
 
 test('every edge of the projecting work key activates with a mouse or a tap', async ({ browser }) => {

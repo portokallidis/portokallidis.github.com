@@ -1,4 +1,3 @@
-import { WindowTitle } from '../components/Desktop';
 import Markdown from 'react-markdown';
 import { Link } from 'react-router';
 import { featuredProjects } from '../content';
@@ -18,8 +17,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
   return <>
     <div className="frame inner-page">
       <header className="case-intro">
-        <WindowTitle icon="document">{project.name}.</WindowTitle>
-        <Link className="key back-link" to="/work"><span className="key-cap"><Arrow /> Project index</span></Link>
+        <h1>{project.name}<span className="stop">.</span></h1>
+        <Link className="back-link" to="/work"><Arrow /> Project index</Link>
         <p className="standfirst">{project.title}</p>
         <dl className="case-facts">
           <div><dt>My role</dt><dd>{project.role}</dd></div>

@@ -1,11 +1,15 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { contact } from '../content';
-import { PixelIcon, WindowTitle } from './Desktop';
 import type { Project } from '../content';
 
-export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+export function Arrow({ diagonal = false, down = false }: { diagonal?: boolean; down?: boolean }) {
   const path = diagonal ? 'M5 19 19 5M6 5h13v13' : 'M3 12h17m-7-7 7 7-7 7';
-  return <svg className="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={path} /></svg>;
+  return <svg className={down ? "arrow arrow-down" : "arrow"} aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={path} /></svg>;
+}
+
+export function TextLink({ to, children }: { to: string; children: ReactNode }) {
+  return <Link className="text-link" to={to}>{children} <Arrow diagonal /></Link>;
 }
 
 export function Brand() {
@@ -19,21 +23,17 @@ export function Portrait({ cover = false }: { cover?: boolean }) {
     className={cover ? 'portrait cover-portrait' : 'portrait about-portrait'}
     src="/art/nick-portrait.webp"
     srcSet="/art/nick-portrait-480.webp 480w, /art/nick-portrait.webp 800w"
-    sizes={cover ? '(max-width: 680px) 55vw, (max-width: 1150px) 40vw, 490px' : '(max-width: 680px) 260px, 340px'}
+    sizes={cover ? '(max-width: 650px) 155px, 210px' : '(max-width: 680px) 260px, 340px'}
     width="800" height="800" fetchPriority={cover ? 'high' : undefined}
     alt="Ink portrait of Nick Portokallidis"
   />;
 }
 
 export function Contact() {
-  return <section className="contact-section" id="contact" aria-labelledby="contact-title">
-    <div className="frame window contact-window">
-      <WindowTitle as="h2" icon="mail"><span id="contact-title">Say hello.</span></WindowTitle>
-      <div className="contact-inner">
-        <p>Have a project or a question in mind? I’d love to hear about it.</p>
-        <a className="key button primary-key" href={'mailto:' + contact.email}><span className="key-cap"><PixelIcon name="mail" />Email me</span></a>
-      </div>
-    </div>
+  return <section className="contact-section frame" id="contact" aria-labelledby="contact-title">
+    <div><h2 id="contact-title">Say <em>hello</em><span className="stop">.</span></h2>
+      <p>Have a project or a question in mind? I’d love to hear about it.</p></div>
+    <a className="key" href={'mailto:' + contact.email}><span className="key-cap">Email me <Arrow diagonal /></span></a>
   </section>;
 }
 

@@ -1,326 +1,208 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T11:38:15.134Z",
+  "generatedAt": "2026-12-11T11:55:51.102Z",
   "title": "Nick Portokallidis’s portfolio",
   "extensions": {
     "colorMeta": {
-      "desktop": {
-        "role": "primary",
-        "displayName": "Desktop teal",
-        "canonical": "#14686c",
-        "tonalRamp": [
-          "oklch(15% 0.0339 199.9)",
-          "oklch(27% 0.0560 199.9)",
-          "oklch(39% 0.0703 199.9)",
-          "oklch(51% 0.0746 199.9)",
-          "oklch(63% 0.0685 199.9)",
-          "oklch(75% 0.0528 199.9)",
-          "oklch(87% 0.0297 199.9)",
-          "oklch(95% 0.0117 199.9)"
-        ]
-      },
-      "shell": {
-        "role": "neutral",
-        "displayName": "Window gray",
-        "canonical": "#d3d5ce",
-        "tonalRamp": [
-          "oklch(15% 0.0044 119.6)",
-          "oklch(27% 0.0073 119.6)",
-          "oklch(39% 0.0092 119.6)",
-          "oklch(51% 0.0097 119.6)",
-          "oklch(63% 0.0089 119.6)",
-          "oklch(75% 0.0069 119.6)",
-          "oklch(87% 0.0039 119.6)",
-          "oklch(95% 0.0015 119.6)"
-        ]
-      },
       "paper": {
         "role": "neutral",
-        "displayName": "Reading pane",
-        "canonical": "#eeeee4",
+        "displayName": "Warm paper",
+        "canonical": "#fcfbf8",
         "tonalRamp": [
-          "oklch(15% 0.0060 106.7)",
-          "oklch(27% 0.0100 106.7)",
-          "oklch(39% 0.0125 106.7)",
-          "oklch(51% 0.0133 106.7)",
-          "oklch(63% 0.0122 106.7)",
-          "oklch(75% 0.0094 106.7)",
-          "oklch(87% 0.0053 106.7)",
-          "oklch(95% 0.0021 106.7)"
+          "oklch(15% 0.0019 91.4)",
+          "oklch(26% 0.0030 91.4)",
+          "oklch(38% 0.0038 91.4)",
+          "oklch(49% 0.0041 91.4)",
+          "oklch(61% 0.0039 91.4)",
+          "oklch(72% 0.0032 91.4)",
+          "oklch(84% 0.0020 91.4)",
+          "oklch(95% 0.0006 91.4)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Text ink",
-        "canonical": "#1c282b",
+        "displayName": "Ink",
+        "canonical": "#232522",
         "tonalRamp": [
-          "oklch(15% 0.0079 214.8)",
-          "oklch(27% 0.0131 214.8)",
-          "oklch(39% 0.0164 214.8)",
-          "oklch(51% 0.0174 214.8)",
-          "oklch(63% 0.0160 214.8)",
-          "oklch(75% 0.0123 214.8)",
-          "oklch(87% 0.0069 214.8)",
-          "oklch(95% 0.0027 214.8)"
+          "oklch(15% 0.0028 134.9)",
+          "oklch(26% 0.0045 134.9)",
+          "oklch(38% 0.0058 134.9)",
+          "oklch(49% 0.0062 134.9)",
+          "oklch(61% 0.0059 134.9)",
+          "oklch(72% 0.0048 134.9)",
+          "oklch(84% 0.0030 134.9)",
+          "oklch(95% 0.0010 134.9)"
         ]
       },
-      "blue": {
-        "role": "primary",
-        "displayName": "Cobalt",
-        "canonical": "#163c9d",
-        "tonalRamp": [
-          "oklch(15% 0.0743 264.0)",
-          "oklch(27% 0.1227 264.0)",
-          "oklch(39% 0.1539 264.0)",
-          "oklch(51% 0.1635 264.0)",
-          "oklch(63% 0.1502 264.0)",
-          "oklch(75% 0.1157 264.0)",
-          "oklch(87% 0.0650 264.0)",
-          "oklch(95% 0.0256 264.0)"
-        ]
-      },
-      "light": {
+      "muted": {
         "role": "neutral",
-        "displayName": "Bevel highlight",
-        "canonical": "#fffef2",
+        "displayName": "Muted gray",
+        "canonical": "#565b56",
         "tonalRamp": [
-          "oklch(15% 0.0072 102.8)",
-          "oklch(27% 0.0118 102.8)",
-          "oklch(39% 0.0148 102.8)",
-          "oklch(51% 0.0158 102.8)",
-          "oklch(63% 0.0145 102.8)",
-          "oklch(75% 0.0111 102.8)",
-          "oklch(87% 0.0063 102.8)",
-          "oklch(95% 0.0025 102.8)"
+          "oklch(15% 0.0046 145.4)",
+          "oklch(26% 0.0074 145.4)",
+          "oklch(38% 0.0094 145.4)",
+          "oklch(49% 0.0101 145.4)",
+          "oklch(61% 0.0095 145.4)",
+          "oklch(72% 0.0078 145.4)",
+          "oklch(84% 0.0049 145.4)",
+          "oklch(95% 0.0016 145.4)"
         ]
       },
-      "focus": {
-        "role": "primary",
-        "displayName": "Keyboard focus",
-        "canonical": "#122f80",
-        "tonalRamp": [
-          "oklch(15% 0.0641 264.7)",
-          "oklch(27% 0.1058 264.7)",
-          "oklch(39% 0.1328 264.7)",
-          "oklch(51% 0.1410 264.7)",
-          "oklch(63% 0.1295 264.7)",
-          "oklch(75% 0.0998 264.7)",
-          "oklch(87% 0.0560 264.7)",
-          "oklch(95% 0.0221 264.7)"
-        ]
-      },
-      "key-face": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Standard key",
-        "canonical": "#d5d8d1",
+        "displayName": "Rule gray",
+        "canonical": "#c9cac2",
         "tonalRamp": [
-          "oklch(15% 0.0045 125.7)",
-          "oklch(27% 0.0075 125.7)",
-          "oklch(39% 0.0094 125.7)",
-          "oklch(51% 0.0100 125.7)",
-          "oklch(63% 0.0092 125.7)",
-          "oklch(75% 0.0071 125.7)",
-          "oklch(87% 0.0040 125.7)",
-          "oklch(95% 0.0016 125.7)"
+          "oklch(15% 0.0050 112.4)",
+          "oklch(26% 0.0080 112.4)",
+          "oklch(38% 0.0102 112.4)",
+          "oklch(49% 0.0110 112.4)",
+          "oklch(61% 0.0104 112.4)",
+          "oklch(72% 0.0085 112.4)",
+          "oklch(84% 0.0053 112.4)",
+          "oklch(95% 0.0017 112.4)"
         ]
       },
-      "primary-key-face": {
-        "role": "secondary",
-        "displayName": "Gold action key",
-        "canonical": "#ffda73",
+      "accent": {
+        "role": "primary",
+        "displayName": "Blue",
+        "canonical": "#304a9e",
         "tonalRamp": [
-          "oklch(15% 0.0585 89.9)",
-          "oklch(27% 0.0966 89.9)",
-          "oklch(39% 0.1212 89.9)",
-          "oklch(51% 0.1287 89.9)",
-          "oklch(63% 0.1182 89.9)",
-          "oklch(75% 0.0911 89.9)",
-          "oklch(87% 0.0511 89.9)",
-          "oklch(95% 0.0201 89.9)"
-        ]
-      },
-      "current-key-face": {
-        "role": "secondary",
-        "displayName": "Current navigation",
-        "canonical": "#c1cdeb",
-        "tonalRamp": [
-          "oklch(15% 0.0199 268.2)",
-          "oklch(27% 0.0329 268.2)",
-          "oklch(39% 0.0413 268.2)",
-          "oklch(51% 0.0439 268.2)",
-          "oklch(63% 0.0403 268.2)",
-          "oklch(75% 0.0310 268.2)",
-          "oklch(87% 0.0174 268.2)",
-          "oklch(95% 0.0069 268.2)"
-        ]
-      },
-      "rolling-type": {
-        "role": "secondary",
-        "displayName": "Display phosphor",
-        "canonical": "#d0f9a2",
-        "tonalRamp": [
-          "oklch(15% 0.0544 129.0)",
-          "oklch(27% 0.0899 129.0)",
-          "oklch(39% 0.1128 129.0)",
-          "oklch(51% 0.1198 129.0)",
-          "oklch(63% 0.1100 129.0)",
-          "oklch(75% 0.0848 129.0)",
-          "oklch(87% 0.0476 129.0)",
-          "oklch(95% 0.0188 129.0)"
+          "oklch(15% 0.0636 267.4)",
+          "oklch(26% 0.1021 267.4)",
+          "oklch(38% 0.1302 267.4)",
+          "oklch(49% 0.1400 267.4)",
+          "oklch(61% 0.1318 267.4)",
+          "oklch(72% 0.1079 267.4)",
+          "oklch(84% 0.0675 267.4)",
+          "oklch(95% 0.0219 267.4)"
         ]
       }
     },
     "typographyMeta": {
-      "first-name": {
-        "displayName": "First name",
-        "purpose": "The largest line in Nick’s introduction."
+      "display": {
+        "displayName": "Greeting",
+        "purpose": "The homepage greeting with the name set in italic."
       },
-      "titlebar": {
-        "displayName": "Window title",
-        "purpose": "The label beside a pixel icon on the cobalt bar."
+      "heading": {
+        "displayName": "Section heading",
+        "purpose": "Selected work, experience, contact and biography sections."
       },
-      "key": {
-        "displayName": "Action key",
-        "purpose": "A main action in the introduction or contact window."
+      "title": {
+        "displayName": "Featured project",
+        "purpose": "Project names beside the selected-work illustrations."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Project descriptions and reading text."
+        "purpose": "Navigation, introductions and explanatory prose."
       },
       "metadata": {
         "displayName": "Metadata",
-        "purpose": "Project fields, role labels, and dates."
+        "purpose": "Uppercase fields, dates and case-study facts."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Labels on outlined calls to action."
       }
     },
-    "shadows": [
-      {
-        "name": "Window frame",
-        "value": "inset 2px 2px #e7e9e1, inset -2px -2px #8e9b97, 3px 3px #778681, 5px 5px #51615e, 10px 12px 0 #163c4180",
-        "purpose": "Inset highlights, two hard edges, and a cast shadow on the desktop."
-      },
-      {
-        "name": "Raised action key",
-        "value": "5px 5px 0 #35434b",
-        "purpose": "Cast behind both projecting walls with a CSS drop shadow."
-      },
-      {
-        "name": "Pressed key",
-        "value": "1px 1px 0 #35434b",
-        "purpose": "Cast immediately beneath the shortened walls."
-      }
-    ],
+    "shadows": [],
     "motion": [
       {
-        "name": "Key lift and return",
+        "name": "button-face",
         "value": "transform 110ms ease-out",
-        "purpose": "The pointer lifts a key two pixels up and left."
+        "purpose": "The face lifts one pixel on hover-capable pointers."
       },
       {
-        "name": "Key press",
+        "name": "button-press",
         "value": "0s",
-        "purpose": "The cap travels down and right and both walls shorten to two pixels. The underlying link or label holds its target across the original face and walls."
+        "purpose": "The face compresses immediately along the bevel."
       },
       {
-        "name": "Project window",
-        "value": "transform 120ms ease-out",
-        "purpose": "A selected project window shifts on hover and press."
+        "name": "practice-strip",
+        "value": "roll-type 48s linear infinite",
+        "purpose": "A seamless loop that visitors can pause."
       },
       {
-        "name": "Rolling type",
-        "value": "roll-type 44s linear infinite",
-        "purpose": "Two identical strips advance one strip width per loop. Reduced motion displays one static list."
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Show one static set of practice labels and remove transition durations."
       }
     ],
     "breakpoints": [
       {
-        "name": "Compact cover and index",
-        "value": "950px"
+        "name": "narrow",
+        "value": "690px"
       },
       {
-        "name": "Stacked content",
-        "value": "680px"
-      },
-      {
-        "name": "Compact records and actions",
+        "name": "compact",
         "value": "390px"
-      },
-      {
-        "name": "Compact navigation",
-        "value": "350px"
       }
     ]
   },
   "components": [
     {
-      "name": "Standard key",
+      "name": "Outlined action",
       "kind": "button",
-      "refersTo": "button",
-      "description": "Secondary action in the introduction window.",
-      "html": "<div class=\"ds-preview\"><a class=\"ds-key ds-button\" href=\"/about\" data-discover=\"true\"><span class=\"ds-key-cap\">About me <svg class=\"ds-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 12h17m-7-7 7 7-7 7\"></path></svg></span></a></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-key, .ds-button, .ds-key-cap, .ds-arrow), :where(.ds-key, .ds-button, .ds-key-cap, .ds-arrow)::before, :where(.ds-key, .ds-button, .ds-key-cap, .ds-arrow)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-arrow { flex: none; display: inline-block; vertical-align: middle; }\n.ds-arrow { width: .97em; height: .97em; stroke-width: 2.2; }\n.ds-key { --key-face: #d5d8d1; --key-light: #fffef3; --key-mid: #a7b0aa; --key-front: #7d8a86; --key-side: #5b6868; --key-height: 39px; --key-y: .24em; --key-x: .77em; --key-gap: .44em; --bevel: 3px; --run: 6px; --drop: 7px; --rest-shadow: drop-shadow(2px 3px 0 #344349); position: relative; display: inline-flex; flex: none; color: #1c282b; font: 400 clamp(1.23rem, 1.75vw, 1.58rem)/1.05 \"Jersey 25\", monospace; text-decoration: none; touch-action: manipulation; }\n.ds-key::after { content: \"\"; position: absolute; inset: -2px calc(0px - var(--run)) calc(0px - var(--drop)) -2px; }\n.ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); position: relative; display: inline-flex; width: 100%; pointer-events: none; align-items: center; justify-content: center; gap: var(--key-gap); min-height: var(--key-height); padding: var(--key-y) var(--key-x); border: var(--bevel) solid; border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); background: var(--key-face); box-shadow: 0 0 0 1px #495451; filter: var(--rest-shadow); transition: transform 110ms ease-out; }\n.ds-key-cap::before, .ds-key-cap::after { content: \"\"; position: absolute; }\n.ds-key-cap::before { left: calc(100% + var(--bevel)); top: calc(0px - var(--bevel)); width: var(--wall-x); height: calc(100% + var(--wall-y) + var(--bevel) + var(--bevel)); background: var(--key-side); clip-path: polygon(0 0, 100% var(--wall-y), 100% 100%, 0 calc(100% - var(--wall-y))); }\n.ds-key-cap::after { left: calc(0px - var(--bevel)); top: calc(100% + var(--bevel)); width: calc(100% + var(--wall-x) + var(--bevel) + var(--bevel)); height: var(--wall-y); background: var(--key-front); clip-path: polygon(0 0, calc(100% - var(--wall-x)) 0, 100% 100%, var(--wall-x) 100%); }\n.ds-button { --bevel: 4px; --run: 14px; --drop: 12px; --key-height: 54px; --key-y: .29em; --key-x: .85em; font-size: clamp(1.55rem, 2.2vw, 2rem); --rest-shadow: drop-shadow(5px 5px 0 #35434b); }\n@media (hover: hover) { .ds-key:hover .ds-key-cap { transform: translate(-2px, -2px); } }\n.ds-key:active .ds-key-cap { --wall-x: 2px; --wall-y: 2px; transform: translate(calc(var(--run) - 2px), calc(var(--drop) - 2px)); border-color: var(--key-mid) var(--key-light) var(--key-light) var(--key-mid); filter: drop-shadow(1px 1px 0 #35434b); transition-duration: 0s; }\n@media (hover: hover) { .ds-key:active:not(:hover) .ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); transform: none; filter: var(--rest-shadow); border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); } }\n@media (max-width: 680px) { .ds-button { --bevel: 3px; --key-height: 43px; --key-y: .3em; --key-x: .65em; font-size: 1.32rem; --run: 9px; --drop: 8px; --rest-shadow: drop-shadow(2px 3px 0 #35434b); } }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-key, .ds-button, .ds-key-cap, .ds-arrow) { transition-duration: 0s !important; } }"
+      "refersTo": "action-link",
+      "description": "The main action uses a transparent moving face and a stationary anchor that includes the bevel.",
+      "html": "<a class=\"ds-key\" href=\"#selected-work\"><span class=\"ds-key-cap\">See my work <svg class=\"ds-arrow ds-arrow-down\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 12h17m-7-7 7 7-7 7\"></path></svg></span></a>",
+      "css": ":host { color: var(--ink, #232522); background: var(--paper, #fcfbf8); font: 400 100%/1.55 var(--body, \"DM Sans\", sans-serif); color-scheme: light; }\n.ds-key-cap svg { box-sizing: border-box; }\n.ds-key, .ds-key::before, .ds-key::after, .ds-key-cap, .ds-key-cap::before, .ds-key-cap::after { box-sizing: border-box; }\na { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }\na:hover { color: var(--accent, #304a9e); }\n:focus-visible { outline: 2px dashed var(--accent, #304a9e); outline-offset: 5px; }\n.ds-arrow { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.13em; }\n.ds-arrow-down { transform: rotate(90deg); }\n.ds-key { --run: 9px; --drop: 7px; --line: 1.5px; position: relative; display: inline-flex; flex: none; color: var(--ink, #232522); text-decoration: none; touch-action: manipulation; }\n.ds-key::before, .ds-key::after { content: \"\"; position: absolute; }\n.ds-key::before { inset: auto calc(-2px - var(--run)) calc(-2px - var(--drop)) calc(var(--run) + 2px); height: calc(100% - var(--drop)); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; opacity: .43; pointer-events: none; }\n.ds-key::after { inset: -2px calc(-1px - var(--run)) calc(-1px - var(--drop)) -2px; }\n.ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .8em; width: 100%; min-height: 44px; padding: .54em 1.08em; pointer-events: none; border: var(--line) solid currentColor; font: 600 .99rem/1.2 var(--body, \"DM Sans\", sans-serif); white-space: nowrap; transition: transform 110ms ease-out; }\n.ds-key-cap::before, .ds-key-cap::after { content: \"\"; position: absolute; border: var(--line) solid currentColor; transform-origin: left top; }\n.ds-key-cap::before { left: calc(100% + var(--line)); top: calc(0px - var(--line)); width: var(--wall-x); height: calc(100% + var(--line) + var(--line)); border-left: 0; transform: skewY(37.875deg); }\n.ds-key-cap::after { left: calc(0px - var(--line)); top: calc(100% + var(--line)); width: calc(100% + var(--line) + var(--line)); height: var(--wall-y); border-top: 0; transform: skewX(52.125deg); }\n@media (hover: hover) {\n  .ds-key:hover .ds-key-cap { transform: translate(-1px,-1px); }\n}\n.ds-key:active .ds-key-cap { --wall-x: 1.8px; --wall-y: 1.4px; transform: translate(calc(var(--run) - 1.8px),calc(var(--drop) - 1.4px)); transition-duration: 0s; }\n@media (hover: hover) {\n  .ds-key:active:not(:hover) .ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); transform: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ds-key-cap { transition-duration: 0s !important; }\n}"
     },
     {
-      "name": "Primary key",
-      "kind": "button",
-      "refersTo": "primary-key",
-      "description": "Gold face for the featured work or email action.",
-      "html": "<div class=\"ds-preview\"><a class=\"ds-key ds-button ds-primary-key\" href=\"#selected-work\"><span class=\"ds-key-cap\"><svg class=\"ds-pixel-icon\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"#303435\" d=\"M2 5h8l2 2h9v3h2v10H1V5z\"></path><path fill=\"#e89831\" d=\"M3 7h6l2 2h8v2H3z\"></path><path fill=\"#ffe291\" d=\"M4 10h17v3H3v-2h1z\"></path><path fill=\"#f7bc47\" d=\"M3 13h18v5H3z\"></path><path fill=\"#fff0ad\" d=\"M3 12h16v1H3z\"></path></svg>See my work</span></a></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-key, .ds-button, .ds-primary-key, .ds-key-cap, .ds-pixel-icon), :where(.ds-key, .ds-button, .ds-primary-key, .ds-key-cap, .ds-pixel-icon)::before, :where(.ds-key, .ds-button, .ds-primary-key, .ds-key-cap, .ds-pixel-icon)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-pixel-icon { flex: none; display: inline-block; vertical-align: middle; }\n.ds-pixel-icon { width: 1.12em; height: 1.12em; }\n.ds-key { --key-face: #d5d8d1; --key-light: #fffef3; --key-mid: #a7b0aa; --key-front: #7d8a86; --key-side: #5b6868; --key-height: 39px; --key-y: .24em; --key-x: .77em; --key-gap: .44em; --bevel: 3px; --run: 6px; --drop: 7px; --rest-shadow: drop-shadow(2px 3px 0 #344349); position: relative; display: inline-flex; flex: none; color: #1c282b; font: 400 clamp(1.23rem, 1.75vw, 1.58rem)/1.05 \"Jersey 25\", monospace; text-decoration: none; touch-action: manipulation; }\n.ds-key::after { content: \"\"; position: absolute; inset: -2px calc(0px - var(--run)) calc(0px - var(--drop)) -2px; }\n.ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); position: relative; display: inline-flex; width: 100%; pointer-events: none; align-items: center; justify-content: center; gap: var(--key-gap); min-height: var(--key-height); padding: var(--key-y) var(--key-x); border: var(--bevel) solid; border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); background: var(--key-face); box-shadow: 0 0 0 1px #495451; filter: var(--rest-shadow); transition: transform 110ms ease-out; }\n.ds-key-cap::before, .ds-key-cap::after { content: \"\"; position: absolute; }\n.ds-key-cap::before { left: calc(100% + var(--bevel)); top: calc(0px - var(--bevel)); width: var(--wall-x); height: calc(100% + var(--wall-y) + var(--bevel) + var(--bevel)); background: var(--key-side); clip-path: polygon(0 0, 100% var(--wall-y), 100% 100%, 0 calc(100% - var(--wall-y))); }\n.ds-key-cap::after { left: calc(0px - var(--bevel)); top: calc(100% + var(--bevel)); width: calc(100% + var(--wall-x) + var(--bevel) + var(--bevel)); height: var(--wall-y); background: var(--key-front); clip-path: polygon(0 0, calc(100% - var(--wall-x)) 0, 100% 100%, var(--wall-x) 100%); }\n.ds-button { --bevel: 4px; --run: 14px; --drop: 12px; --key-height: 54px; --key-y: .29em; --key-x: .85em; font-size: clamp(1.55rem, 2.2vw, 2rem); --rest-shadow: drop-shadow(5px 5px 0 #35434b); }\n.ds-primary-key { --key-face: #ffda73; --key-light: #fff1bd; --key-mid: #eab650; --key-front: #bf8737; --key-side: #8d632f; }\n@media (hover: hover) { .ds-key:hover .ds-key-cap { transform: translate(-2px, -2px); } }\n.ds-key:active .ds-key-cap { --wall-x: 2px; --wall-y: 2px; transform: translate(calc(var(--run) - 2px), calc(var(--drop) - 2px)); border-color: var(--key-mid) var(--key-light) var(--key-light) var(--key-mid); filter: drop-shadow(1px 1px 0 #35434b); transition-duration: 0s; }\n@media (hover: hover) { .ds-key:active:not(:hover) .ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); transform: none; filter: var(--rest-shadow); border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); } }\n@media (max-width: 680px) { .ds-button { --bevel: 3px; --key-height: 43px; --key-y: .3em; --key-x: .65em; font-size: 1.32rem; --run: 9px; --drop: 8px; --rest-shadow: drop-shadow(2px 3px 0 #35434b); } }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-key, .ds-button, .ds-primary-key, .ds-key-cap, .ds-pixel-icon) { transition-duration: 0s !important; } }"
-    },
-    {
-      "name": "Current navigation key",
+      "name": "Main navigation",
       "kind": "nav",
-      "refersTo": "current-nav-key",
-      "description": "The current section has a pale blue face and an accessible current-page state.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-site-header\"><nav aria-label=\"Main navigation\"><a class=\"ds-key\" aria-current=\"page\" href=\"/work\" data-discover=\"true\"><span class=\"ds-key-cap\"><svg class=\"ds-pixel-icon\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"#303435\" d=\"M2 5h8l2 2h9v3h2v10H1V5z\"></path><path fill=\"#e89831\" d=\"M3 7h6l2 2h8v2H3z\"></path><path fill=\"#ffe291\" d=\"M4 10h17v3H3v-2h1z\"></path><path fill=\"#f7bc47\" d=\"M3 13h18v5H3z\"></path><path fill=\"#fff0ad\" d=\"M3 12h16v1H3z\"></path></svg>Work</span></a></nav></div></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-site-header, .ds-key, .ds-key-cap, .ds-pixel-icon), :where(.ds-site-header, .ds-key, .ds-key-cap, .ds-pixel-icon)::before, :where(.ds-site-header, .ds-key, .ds-key-cap, .ds-pixel-icon)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-pixel-icon { flex: none; display: inline-block; vertical-align: middle; }\n.ds-pixel-icon { width: 1.12em; height: 1.12em; }\n.ds-site-header, .ds-site-header nav { display: flex; align-items: center; }\n.ds-site-header { min-height: 74px; gap: 1rem; justify-content: space-between; }\n.ds-site-header nav { gap: clamp(12px, 1.45vw, 23px); padding: 0 10px 7px 0; }\n.ds-key { --key-face: #d5d8d1; --key-light: #fffef3; --key-mid: #a7b0aa; --key-front: #7d8a86; --key-side: #5b6868; --key-height: 39px; --key-y: .24em; --key-x: .77em; --key-gap: .44em; --bevel: 3px; --run: 6px; --drop: 7px; --rest-shadow: drop-shadow(2px 3px 0 #344349); position: relative; display: inline-flex; flex: none; color: #1c282b; font: 400 clamp(1.23rem, 1.75vw, 1.58rem)/1.05 \"Jersey 25\", monospace; text-decoration: none; touch-action: manipulation; }\n.ds-key::after { content: \"\"; position: absolute; inset: -2px calc(0px - var(--run)) calc(0px - var(--drop)) -2px; }\n.ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); position: relative; display: inline-flex; width: 100%; pointer-events: none; align-items: center; justify-content: center; gap: var(--key-gap); min-height: var(--key-height); padding: var(--key-y) var(--key-x); border: var(--bevel) solid; border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); background: var(--key-face); box-shadow: 0 0 0 1px #495451; filter: var(--rest-shadow); transition: transform 110ms ease-out; }\n.ds-key-cap::before, .ds-key-cap::after { content: \"\"; position: absolute; }\n.ds-key-cap::before { left: calc(100% + var(--bevel)); top: calc(0px - var(--bevel)); width: var(--wall-x); height: calc(100% + var(--wall-y) + var(--bevel) + var(--bevel)); background: var(--key-side); clip-path: polygon(0 0, 100% var(--wall-y), 100% 100%, 0 calc(100% - var(--wall-y))); }\n.ds-key-cap::after { left: calc(0px - var(--bevel)); top: calc(100% + var(--bevel)); width: calc(100% + var(--wall-x) + var(--bevel) + var(--bevel)); height: var(--wall-y); background: var(--key-front); clip-path: polygon(0 0, calc(100% - var(--wall-x)) 0, 100% 100%, var(--wall-x) 100%); }\n.ds-site-header nav a[aria-current] { --key-face: #c1cdeb; --key-light: #f0f3ff; --key-mid: #93a6d1; --key-front: #7f91ad; --key-side: #586986; }\n@media (hover: hover) { .ds-key:hover .ds-key-cap { transform: translate(-2px, -2px); } }\n.ds-key:active .ds-key-cap { --wall-x: 2px; --wall-y: 2px; transform: translate(calc(var(--run) - 2px), calc(var(--drop) - 2px)); border-color: var(--key-mid) var(--key-light) var(--key-light) var(--key-mid); filter: drop-shadow(1px 1px 0 #35434b); transition-duration: 0s; }\n@media (hover: hover) { .ds-key:active:not(:hover) .ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); transform: none; filter: var(--rest-shadow); border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); } }\n@media (max-width: 680px) { .ds-site-header { min-height: 58px; gap: .5rem; } .ds-site-header nav { gap: 10px; padding: 0 7px 5px 0; } .ds-site-header nav a { --bevel: 2px; --key-height: 32px; --key-y: .23em; --key-x: .48em; --key-gap: .25em; font-size: 1.1rem; --run: 4px; --drop: 5px; } .ds-site-header nav .ds-pixel-icon { width: 17px; height: 17px; } }\n@media (max-width: 350px) { .ds-site-header nav a { --key-x: .36em; } .ds-site-header nav { gap: 8px; } .ds-site-header nav .ds-pixel-icon { width: 15px; height: 15px; } }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-site-header, .ds-key, .ds-key-cap, .ds-pixel-icon) { transition-duration: 0s !important; } }"
+      "refersTo": "navigation-link",
+      "description": "Work, About and Contact sit at the right of the header. An underline marks the current page.",
+      "html": "<nav aria-label=\"Main navigation\" class=\"ds-navigation\"><a aria-current=\"page\" href=\"/work\">Work</a><a href=\"/about\">About</a><a href=\"/#contact\">Contact <svg class=\"ds-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a></nav>",
+      "css": ":host { color: var(--ink, #232522); background: var(--paper, #fcfbf8); font: 400 100%/1.55 var(--body, \"DM Sans\", sans-serif); color-scheme: light; }\n.ds-navigation, .ds-navigation a, .ds-navigation svg { box-sizing: border-box; }\na { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }\na:hover { color: var(--accent, #304a9e); }\n:focus-visible { outline: 2px dashed var(--accent, #304a9e); outline-offset: 5px; }\n.ds-arrow { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.13em; }\n.ds-navigation { display: flex; align-items: center; }\n.ds-navigation { gap: clamp(19px, 3vw, 47px); }\n.ds-navigation a { display: inline-flex; align-items: center; min-height: 42px; gap: .25em; font-size: .99rem; text-decoration: none; }\n.ds-navigation a[aria-current], .ds-navigation a:hover { text-decoration: underline; text-underline-offset: .34em; }\n@media (max-width: 690px) {\n  .ds-navigation { gap: clamp(16px,4vw,27px); }\n  .ds-navigation a { font-size: .89rem; }\n}"
     },
     {
-      "name": "Introduction window",
+      "name": "Supporting link",
       "kind": "custom",
-      "refersTo": "intro-window",
-      "description": "Native disclosure with a cobalt title bar and a plus or minus control.",
-      "html": "<div class=\"ds-preview\"><details class=\"ds-intro-window ds-window\" open=\"\"><summary class=\"ds-titlebar\" title=\"Roll up or open the introduction\"><svg class=\"ds-pixel-icon\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"#263334\" d=\"M1 3h22v18H1z\"></path><path fill=\"#eee9d9\" d=\"M3 5h18v14H3z\"></path><path fill=\"#7492d3\" d=\"M4 6h16v3H4z\"></path><path fill=\"#454f60\" d=\"M6 11h4v5H6zm6 0h6v2h-6zm0 4h5v1h-5z\"></path></svg>Introduction<i class=\"ds-bar-grip\" aria-hidden=\"true\"></i><span class=\"ds-roll-sign\" aria-hidden=\"true\"></span></summary><div class=\"ds-intro-body\"><p class=\"ds-cover-intro\">I write code, lead teams, and test ideas. Here are a few things I’ve made along the way.</p></div></details></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-intro-window, .ds-window, .ds-titlebar, .ds-pixel-icon, .ds-bar-grip, .ds-roll-sign, .ds-intro-body, .ds-cover-intro), :where(.ds-intro-window, .ds-window, .ds-titlebar, .ds-pixel-icon, .ds-bar-grip, .ds-roll-sign, .ds-intro-body, .ds-cover-intro)::before, :where(.ds-intro-window, .ds-window, .ds-titlebar, .ds-pixel-icon, .ds-bar-grip, .ds-roll-sign, .ds-intro-body, .ds-cover-intro)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-pixel-icon { flex: none; display: inline-block; vertical-align: middle; }\n.ds-pixel-icon { width: 1.12em; height: 1.12em; }\n.ds-window { border: 2px solid; border-color: #fffef2 #485152 #485152 #fffef2; background: #d3d5ce; box-shadow: inset 2px 2px #e7e9e1, inset -2px -2px #8e9b97, 3px 3px #778681, 5px 5px #51615e, 10px 12px 0 #163c4180; }\n.ds-intro-window { position: relative; z-index: 1; align-self: start; padding: 5px; }\n.ds-titlebar { display: flex; align-items: center; gap: .42em; padding: .25em .48em; color: #fffef4; background: linear-gradient(90deg, #163391, #2349a9 67%, #3a64bd); font: 400 clamp(22px, 2vw, 30px)/1.08 \"Jersey 25\", monospace; text-align: left; list-style: none; }\n.ds-titlebar::-webkit-details-marker { display: none; }\n.ds-titlebar .ds-pixel-icon { width: 1.05em; height: 1.05em; }\n.ds-bar-grip { flex: 1; margin-inline-start: .45em; height: .39em; background: repeating-linear-gradient(0deg, transparent 0 2px, #d2e2ff36 2px 3px); }\n.ds-roll-sign { position: relative; flex: none; width: 25px; height: 22px; background: #d3d5ce; border: 2px solid; border-color: #fffef2 #333b43 #333b43 #fffef2; box-shadow: inset -1px -1px #8a9693; }\n.ds-roll-sign::before, .ds-intro-window:not([open]) .ds-roll-sign::after { content: \"\"; position: absolute; background: #243444; inset: calc(50% - 1px) 4px auto; height: 3px; }\n.ds-intro-window:not([open]) .ds-roll-sign::after { inset: 3px auto 3px calc(50% - 1px); width: 3px; height: auto; }\n.ds-intro-window summary:focus-visible { outline-color: #ffe295; outline-offset: -3px; }\n.ds-intro-body { padding: clamp(20px, 2.5vw, 39px) clamp(20px, 2.6vw, 40px) clamp(34px, 3vw, 48px); background: #eeeee4; }\n.ds-cover-intro { max-width: 39ch; margin-top: clamp(21px, 1.9vw, 30px); font-size: clamp(17px, 1.37vw, 21px); line-height: 1.48; }\n@media (max-width: 680px) { .ds-intro-window { grid-column: 1/-1; margin-right: 5px; } .ds-intro-body { padding: clamp(16px, 4vw, 24px) clamp(15px, 4vw, 26px) clamp(23px, 5vw, 28px); } .ds-cover-intro { margin-top: 15px; font-size: 1.04rem; } }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-intro-window, .ds-window, .ds-titlebar, .ds-pixel-icon, .ds-bar-grip, .ds-roll-sign, .ds-intro-body, .ds-cover-intro) { transition-duration: 0s !important; } }"
+      "refersTo": "text-link",
+      "description": "An underlined label and diagonal arrow accompany a secondary route such as About.",
+      "html": "<a class=\"ds-text-link\" href=\"/about\">About me <svg class=\"ds-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></a>",
+      "css": ":host { color: var(--ink, #232522); background: var(--paper, #fcfbf8); font: 400 100%/1.55 var(--body, \"DM Sans\", sans-serif); color-scheme: light; }\n.ds-text-link, .ds-text-link svg { box-sizing: border-box; }\na { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }\na:hover { color: var(--accent, #304a9e); }\n:focus-visible { outline: 2px dashed var(--accent, #304a9e); outline-offset: 5px; }\n.ds-arrow { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.13em; }\n.ds-text-link { display: inline-flex; align-items: center; gap: .32em; width: fit-content; min-height: 40px; font-size: .95rem; }"
     },
     {
-      "name": "Project record",
-      "kind": "card",
+      "name": "Practice strip",
+      "kind": "custom",
+      "refersTo": "practice-strip",
+      "description": "Two copies scroll continuously. A checkbox pauses the strip and a reduced-motion preference displays the four labels once.",
+      "html": "<div class=\"ds-ticker\" role=\"region\" aria-label=\"Areas of practice\"><p class=\"ds-visually-hidden\">Software engineering, Applied AI, Technical leadership, Research</p><input class=\"ds-visually-hidden ds-motion-toggle\" type=\"checkbox\" id=\"ds-pause-ticker\" aria-label=\"Pause rolling text\"><div class=\"ds-ticker-window\" aria-hidden=\"true\"><div class=\"ds-ticker-track\"><div class=\"ds-type-strip\"><span>Software engineering<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Applied AI<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Technical leadership<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Research<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span></div><div class=\"ds-type-strip\"><span>Software engineering<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Applied AI<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Technical leadership<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Research<svg aria-hidden=\"true\" width=\"10\" height=\"10\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span></div></div></div><label class=\"ds-key ds-motion-label\" for=\"ds-pause-ticker\" title=\"Pause or resume rolling text\"><span class=\"ds-key-cap\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path class=\"ds-pause-icon\" d=\"M6 5h4v14H6zm8 0h4v14h-4z\"></path><path class=\"ds-play-icon\" d=\"m7 4 13 8-13 8z\"></path></svg></span></label></div>",
+      "css": ":host { color: var(--ink, #232522); background: var(--paper, #fcfbf8); font: 400 100%/1.55 var(--body, \"DM Sans\", sans-serif); color-scheme: light; }\n.ds-ticker, .ds-ticker-window, .ds-ticker-track, .ds-type-strip, .ds-type-strip > span, .ds-ticker svg, .ds-ticker input, .ds-ticker p { box-sizing: border-box; }\n.ds-key, .ds-key::before, .ds-key::after, .ds-key-cap, .ds-key-cap::before, .ds-key-cap::after { box-sizing: border-box; }\np { margin: 0; }\ninput { font: inherit; }\n:focus-visible { outline: 2px dashed var(--accent, #304a9e); outline-offset: 5px; }\n.ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }\n.ds-key { --run: 9px; --drop: 7px; --line: 1.5px; position: relative; display: inline-flex; flex: none; color: var(--ink, #232522); text-decoration: none; touch-action: manipulation; }\n.ds-key::before, .ds-key::after { content: \"\"; position: absolute; }\n.ds-key::before { inset: auto calc(-2px - var(--run)) calc(-2px - var(--drop)) calc(var(--run) + 2px); height: calc(100% - var(--drop)); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; opacity: .43; pointer-events: none; }\n.ds-key::after { inset: -2px calc(-1px - var(--run)) calc(-1px - var(--drop)) -2px; }\n.ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .8em; width: 100%; min-height: 44px; padding: .54em 1.08em; pointer-events: none; border: var(--line) solid currentColor; font: 600 .99rem/1.2 var(--body, \"DM Sans\", sans-serif); white-space: nowrap; transition: transform 110ms ease-out; }\n.ds-key-cap::before, .ds-key-cap::after { content: \"\"; position: absolute; border: var(--line) solid currentColor; transform-origin: left top; }\n.ds-key-cap::before { left: calc(100% + var(--line)); top: calc(0px - var(--line)); width: var(--wall-x); height: calc(100% + var(--line) + var(--line)); border-left: 0; transform: skewY(37.875deg); }\n.ds-key-cap::after { left: calc(0px - var(--line)); top: calc(100% + var(--line)); width: calc(100% + var(--line) + var(--line)); height: var(--wall-y); border-top: 0; transform: skewX(52.125deg); }\n@media (hover: hover) {\n  .ds-key:hover .ds-key-cap { transform: translate(-1px,-1px); }\n}\n.ds-key:active .ds-key-cap { --wall-x: 1.8px; --wall-y: 1.4px; transform: translate(calc(var(--run) - 1.8px),calc(var(--drop) - 1.4px)); transition-duration: 0s; }\n@media (hover: hover) {\n  .ds-key:active:not(:hover) .ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); transform: none; }\n}\n.ds-ticker { display: flex; align-items: center; position: relative; max-width: 1400px; margin-inline: auto; border-block: 1px solid var(--rule, #c9cac2); padding: 8px max(16px, calc((100% - 1184px)/2)); gap: 12px; }\n.ds-ticker-window { overflow: hidden; flex: 1; }\n.ds-ticker-track { display: flex; width: max-content; animation: ds-roll-type 48s linear infinite; }\n.ds-type-strip { display: flex; min-width: max(750px, 85vw); justify-content: space-around; flex: none; }\n.ds-type-strip > span { display: inline-flex; align-items: center; justify-content: space-between; white-space: nowrap; gap: clamp(28px, 4vw, 65px); padding-right: clamp(28px, 4vw, 65px); color: #4a5049; font: 500 clamp(.74rem, 1.05vw, .93rem)/1.4 var(--mono, \"IBM Plex Mono\", monospace); }\n.ds-type-strip svg { width: .56em; height: .56em; color: var(--accent, #304a9e); }\n.ds-motion-label { --run: 3.6px; --drop: 2.8px; --line: 1px; cursor: pointer; margin: 0 5px 3px 0; }\n.ds-motion-label .ds-key-cap { min-height: 27px; width: 31px; padding: 0; }\n.ds-motion-label::before { display: none; }\n.ds-motion-label svg { width: 13px; height: 13px; }\n.ds-motion-toggle:focus-visible ~ .ds-motion-label { outline: 2px dashed var(--accent, #304a9e); outline-offset: 4px; }\n.ds-play-icon, .ds-motion-toggle:checked ~ .ds-motion-label .ds-pause-icon { display: none; }\n.ds-motion-toggle:checked ~ .ds-ticker-window .ds-ticker-track { animation-play-state: paused; }\n.ds-motion-toggle:checked ~ .ds-motion-label .ds-play-icon { display: block; }\n@keyframes ds-roll-type {\n  to { transform: translateX(-50%); }\n}\n@media (max-width: 690px) {\n  .ds-ticker { padding: 7px 9px; gap: 8px; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ds-key-cap { transition-duration: 0s !important; }\n  .ds-ticker-track { animation: none; width: 100%; }\n  .ds-motion-toggle, .ds-motion-label, .ds-type-strip + .ds-type-strip { display: none; }\n  .ds-type-strip { width: 100%; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 3px 20px; }\n  .ds-type-strip > span { padding: 0; gap: 10px; }\n}"
+    },
+    {
+      "name": "Project index row",
+      "kind": "custom",
       "refersTo": "project-row",
-      "description": "A linked index row keeps the field, project, summary, and dates together.",
-      "html": "<div class=\"ds-preview\"><a class=\"ds-project-row\" href=\"/work/sylva\" data-discover=\"true\"><div class=\"ds-project-id\"><span class=\"ds-metadata\">Education</span><h3>SYLVA AG</h3></div><p>One platform for creating courses, teaching, and grading</p><span class=\"ds-metadata ds-project-date\">2017-2024</span><span class=\"ds-row-arrow\"><svg class=\"ds-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></span></a></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-project-row, .ds-project-id, .ds-metadata, .ds-project-date, .ds-row-arrow, .ds-arrow), :where(.ds-project-row, .ds-project-id, .ds-metadata, .ds-project-date, .ds-row-arrow, .ds-arrow)::before, :where(.ds-project-row, .ds-project-id, .ds-metadata, .ds-project-date, .ds-row-arrow, .ds-arrow)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-arrow { flex: none; display: inline-block; vertical-align: middle; }\n.ds-arrow { width: .97em; height: .97em; stroke-width: 2.2; }\n.ds-metadata { font: 500 .75rem/1.5 \"IBM Plex Mono\", monospace; letter-spacing: .025em; text-transform: uppercase; }\n.ds-project-row:hover h3 { text-decoration: underline; text-underline-offset: .11em; }\n.ds-project-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(85px, .42fr) 30px; align-items: center; gap: 1rem; padding: clamp(14px, 1.7vw, 25px) 1rem; background: #eeeee4; border: 2px solid; border-color: #fffef2 #9ca69e #9ca69e #fffef2; text-decoration: none; list-style: none; }\n.ds-project-row:hover { background: #faf8ea; }\n.ds-project-id { display: grid; gap: .24rem; }\n.ds-project-id .ds-metadata { color: #3a5261; }\n.ds-project-id h3, .ds-project-id strong { font: 400 clamp(26px, 2.3vw, 37px)/1.06 \"Jersey 25\", monospace; }\n.ds-project-date { justify-self: end; text-align: right; }\n.ds-row-arrow { display: grid; place-items: center; justify-self: end; width: 26px; height: 26px; color: #163c9d; }\n@media (max-width: 950px) and (min-width: 681px) { .ds-project-row { grid-template-columns: 1fr 1.2fr auto 24px; gap: .75rem; } }\n@media (max-width: 680px) { .ds-project-row { grid-template-columns: minmax(0, 1fr) 24px; gap: .4rem .8rem; } .ds-project-row > p { grid-column: 1; grid-row: 2; } .ds-project-date { grid-column: 1; grid-row: 3; justify-self: start; } .ds-row-arrow { grid-column: 2; grid-row: 1 / 4; } }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-project-row, .ds-project-id, .ds-metadata, .ds-project-date, .ds-row-arrow, .ds-arrow) { transition-duration: 0s !important; } }"
+      "description": "A full-width link aligns the project name and field, description, date and direction arrow.",
+      "html": "<a class=\"ds-project-row\" href=\"/work/sylva\"><div class=\"ds-project-id\"><span class=\"ds-metadata\">Education</span><h3>SYLVA AG</h3></div><p>One platform for creating courses, teaching, and grading</p><span class=\"ds-metadata ds-project-date\">2017-2024</span><span class=\"ds-row-arrow\"><svg class=\"ds-arrow\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M6 5h13v13\"></path></svg></span></a>",
+      "css": ":host { color: var(--ink, #232522); background: var(--paper, #fcfbf8); font: 400 100%/1.55 var(--body, \"DM Sans\", sans-serif); color-scheme: light; }\n.ds-project-row, .ds-project-id, .ds-project-row h3, .ds-project-row p, .ds-project-row span, .ds-project-row svg { box-sizing: border-box; }\nh3, p { margin: 0; }\nh3 { font-weight: 400; }\na { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }\na:hover { color: var(--accent, #304a9e); }\n:focus-visible { outline: 2px dashed var(--accent, #304a9e); outline-offset: 5px; }\n.ds-arrow { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.13em; }\n.ds-metadata { font: 500 .72rem/1.5 var(--mono, \"IBM Plex Mono\", monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #565b56); }\n.ds-project-row:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .11em; }\n.ds-project-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr) minmax(85px, .39fr) 25px; align-items: center; gap: 1.1rem; padding-block: clamp(17px,1.8vw,27px); border-bottom: 1px solid var(--rule, #c9cac2); text-decoration: none; list-style: none; }\n.ds-project-id { display: grid; gap: .2rem; }\n.ds-project-id h3, .ds-project-id strong { font: 400 clamp(27px, 2.5vw, 38px)/1.08 var(--serif, \"Instrument Serif\", Georgia, serif); }\n.ds-project-date, .ds-row-arrow { justify-self: end; }\n.ds-row-arrow { width: 23px; height: 23px; color: var(--accent, #304a9e); display: grid; place-items: center; }\n@media (max-width: 690px) {\n  .ds-project-row { grid-template-columns: minmax(0,1fr) 24px; gap: .38rem .8rem; }\n  .ds-project-row > p { grid-column: 1; grid-row: 2; }\n  .ds-project-date { grid-column: 1; grid-row: 3; justify-self: start; }\n  .ds-row-arrow { grid-column: 2; grid-row: 1 / 4; }\n}"
     },
     {
       "name": "Field selector",
       "kind": "input",
       "refersTo": "field-select",
-      "description": "The project index uses a labeled native select in a sunken gray panel.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-filter-bar\"><label for=\"ds-domain\">Filter by field</label><select id=\"ds-domain\"><option value=\"All\" selected=\"\">All fields</option><option value=\"Education\">Education</option><option value=\"Healthcare\">Healthcare</option><option value=\"Sustainability\">Sustainability</option><option value=\"SaaS\">SaaS</option><option value=\"Media\">Media</option><option value=\"Workplace\">Workplace</option></select></div></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-filter-bar), :where(.ds-filter-bar)::before, :where(.ds-filter-bar)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.3rem; margin-top: 1.6rem; padding: .85rem 1rem; background: #dee1d8; border: 2px solid; border-color: #919d96 #fffef2 #fffef2 #919d96; }\n.ds-filter-bar label { font: 400 1.45rem/1.15 \"Jersey 25\", monospace; }\n.ds-filter-bar select { min-height: 43px; padding: .35rem 1.5rem .35rem .7rem; border: 2px solid; border-color: #6b7772 #fffef2 #fffef2 #6b7772; border-radius: 0; background: #faf9ed; color: #1c282b; }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-filter-bar) { transition-duration: 0s !important; } }"
-    },
-    {
-      "name": "Rolling practice areas",
-      "kind": "custom",
-      "refersTo": "rolling-text",
-      "description": "A continuous strip with keyboard pause and a static reduced-motion layout.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-ticker\" role=\"region\" aria-label=\"Areas of practice\"><p class=\"ds-visually-hidden\">Software engineering, Applied AI, Technical leadership, Research</p><input class=\"ds-visually-hidden ds-motion-toggle\" type=\"checkbox\" id=\"ds-pause-ticker\" aria-label=\"Pause rolling text\"><div class=\"ds-ticker-window\" aria-hidden=\"true\"><div class=\"ds-ticker-track\"><div class=\"ds-type-strip\"><span>Software engineering<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Applied AI<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Technical leadership<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Research<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span></div><div class=\"ds-type-strip\"><span>Software engineering<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Applied AI<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Technical leadership<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span><span>Research<svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z\"></path></svg></span></div></div></div><label class=\"ds-key ds-motion-label\" for=\"ds-pause-ticker\" title=\"Pause or resume rolling text\"><span class=\"ds-key-cap\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path class=\"ds-pause-icon\" d=\"M6 5h4v14H6zm8 0h4v14h-4z\"></path><path class=\"ds-play-icon\" d=\"m7 4 13 8-13 8z\"></path></svg></span></label></div></div>",
-      "css": ":host { display: block; min-width: 0; color: #1c282b; font: 400 1rem/1.5 \"DM Sans\", sans-serif; }\n:where(.ds-ticker, .ds-visually-hidden, .ds-motion-toggle, .ds-ticker-window, .ds-ticker-track, .ds-type-strip, .ds-key, .ds-motion-label, .ds-key-cap, .ds-pause-icon, .ds-play-icon), :where(.ds-ticker, .ds-visually-hidden, .ds-motion-toggle, .ds-ticker-window, .ds-ticker-track, .ds-type-strip, .ds-key, .ds-motion-label, .ds-key-cap, .ds-pause-icon, .ds-play-icon)::before, :where(.ds-ticker, .ds-visually-hidden, .ds-motion-toggle, .ds-ticker-window, .ds-ticker-track, .ds-type-strip, .ds-key, .ds-motion-label, .ds-key-cap, .ds-pause-icon, .ds-play-icon)::after { box-sizing: border-box; }\n.ds-preview :is(h1, h2, h3, p) { margin: 0; }\n.ds-preview :is(select, input) { font: inherit; }\n.ds-preview :is(select, summary) { cursor: pointer; }\n.ds-preview a { color: inherit; text-underline-offset: .2em; }\n.ds-preview :focus-visible { outline: 3px dashed #122f80; outline-offset: 4px; }\n.ds-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }\n.ds-ticker { background: #d3d5ce; border-block: 2px solid; border-color: #fffef2 #454e50; box-shadow: inset 0 -2px #929d99, 0 2px #204a4c; }\n.ds-key { --key-face: #d5d8d1; --key-light: #fffef3; --key-mid: #a7b0aa; --key-front: #7d8a86; --key-side: #5b6868; --key-height: 39px; --key-y: .24em; --key-x: .77em; --key-gap: .44em; --bevel: 3px; --run: 6px; --drop: 7px; --rest-shadow: drop-shadow(2px 3px 0 #344349); position: relative; display: inline-flex; flex: none; color: #1c282b; font: 400 clamp(1.23rem, 1.75vw, 1.58rem)/1.05 \"Jersey 25\", monospace; text-decoration: none; touch-action: manipulation; }\n.ds-key::after { content: \"\"; position: absolute; inset: -2px calc(0px - var(--run)) calc(0px - var(--drop)) -2px; }\n.ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); position: relative; display: inline-flex; width: 100%; pointer-events: none; align-items: center; justify-content: center; gap: var(--key-gap); min-height: var(--key-height); padding: var(--key-y) var(--key-x); border: var(--bevel) solid; border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); background: var(--key-face); box-shadow: 0 0 0 1px #495451; filter: var(--rest-shadow); transition: transform 110ms ease-out; }\n.ds-key-cap::before, .ds-key-cap::after { content: \"\"; position: absolute; }\n.ds-key-cap::before { left: calc(100% + var(--bevel)); top: calc(0px - var(--bevel)); width: var(--wall-x); height: calc(100% + var(--wall-y) + var(--bevel) + var(--bevel)); background: var(--key-side); clip-path: polygon(0 0, 100% var(--wall-y), 100% 100%, 0 calc(100% - var(--wall-y))); }\n.ds-key-cap::after { left: calc(0px - var(--bevel)); top: calc(100% + var(--bevel)); width: calc(100% + var(--wall-x) + var(--bevel) + var(--bevel)); height: var(--wall-y); background: var(--key-front); clip-path: polygon(0 0, calc(100% - var(--wall-x)) 0, 100% 100%, var(--wall-x) 100%); }\n@media (hover: hover) { .ds-key:hover .ds-key-cap { transform: translate(-2px, -2px); } }\n.ds-key:active .ds-key-cap { --wall-x: 2px; --wall-y: 2px; transform: translate(calc(var(--run) - 2px), calc(var(--drop) - 2px)); border-color: var(--key-mid) var(--key-light) var(--key-light) var(--key-mid); filter: drop-shadow(1px 1px 0 #35434b); transition-duration: 0s; }\n@media (hover: hover) { .ds-key:active:not(:hover) .ds-key-cap { --wall-x: var(--run); --wall-y: var(--drop); transform: none; filter: var(--rest-shadow); border-color: var(--key-light) var(--key-mid) var(--key-mid) var(--key-light); } }\n.ds-ticker { position: relative; display: flex; padding: 6px 6px 8px; align-items: stretch; }\n.ds-ticker-window { overflow: hidden; flex: 1; display: grid; align-content: center; border: 2px solid; border-color: #4a5754 #fffef2 #fffef2 #4a5754; background: repeating-linear-gradient(0deg, #182520 0 2px, #1d2b24 2px 4px); }\n.ds-ticker-track { display: flex; width: max-content; animation: roll-type 44s linear infinite; }\n.ds-type-strip { display: flex; min-width: 100vw; justify-content: space-around; flex: none; }\n.ds-type-strip > span { display: flex; align-items: center; gap: clamp(16px, 3vw, 49px); padding: .24em clamp(16px, 3vw, 49px) .28em 0; color: #d0f9a2; white-space: nowrap; font: 400 clamp(22px, 2.15vw, 34px)/1 \"Jersey 25\", monospace; letter-spacing: .015em; text-transform: uppercase; }\n.ds-type-strip svg { width: .41em; height: .41em; }\n.ds-motion-label { --run: 3px; --drop: 4px; margin: 0 5px 4px 8px; --key-height: 38px; width: 42px; --key-x: .32rem; --key-y: .32rem; cursor: pointer; }\n.ds-motion-label svg { width: 18px; height: 18px; }\n.ds-motion-toggle:focus-visible ~ .ds-motion-label { outline: 3px dashed #163c9d; outline-offset: 2px; }\n.ds-play-icon, .ds-motion-toggle:checked ~ .ds-motion-label .ds-pause-icon { display: none; }\n.ds-motion-toggle:checked ~ .ds-ticker-window .ds-ticker-track { animation-play-state: paused; }\n.ds-motion-toggle:checked ~ .ds-motion-label .ds-play-icon { display: block; }\n@keyframes roll-type { to { transform: translateX(-50%); } }\n@media (prefers-reduced-motion: reduce) { .ds-ticker-track { animation: none; width: 100%; } .ds-motion-toggle, .ds-motion-label, .ds-type-strip + .ds-type-strip { display: none; } .ds-type-strip { min-width: 0; width: 100%; flex-wrap: wrap; padding: .28rem clamp(18px, 5.2vw, 82px); justify-content: center; gap: .25rem 1.1rem; } .ds-type-strip > span { font-size: clamp(16px, 1.6vw, 26px); padding: .1em 0; gap: .7rem; } }\n@media (prefers-reduced-motion: reduce) { .ds-preview :where(.ds-ticker, .ds-visually-hidden, .ds-motion-toggle, .ds-ticker-window, .ds-ticker-track, .ds-type-strip, .ds-key, .ds-motion-label, .ds-key-cap, .ds-pause-icon, .ds-play-icon) { transition-duration: 0s !important; } }"
+      "description": "A labeled native select filters the project index by field.",
+      "html": "<div class=\"ds-filter-bar\"><label for=\"ds-domain\">Filter by field</label><select id=\"ds-domain\"><option value=\"All\" selected=\"\">All fields</option><option value=\"Education\">Education</option><option value=\"Healthcare\">Healthcare</option><option value=\"Sustainability\">Sustainability</option><option value=\"SaaS\">SaaS</option><option value=\"Media\">Media</option><option value=\"Workplace\">Workplace</option></select></div>",
+      "css": ":host { color: var(--ink, #232522); background: var(--paper, #fcfbf8); font: 400 100%/1.55 var(--body, \"DM Sans\", sans-serif); color-scheme: light; }\n.ds-filter-bar, .ds-filter-bar label, .ds-filter-bar select { box-sizing: border-box; }\nselect { font: inherit; }\nselect { cursor: pointer; }\n:focus-visible { outline: 2px dashed var(--accent, #304a9e); outline-offset: 5px; }\n.ds-filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.1rem; border-block: 1px solid var(--rule, #c9cac2); margin-top: 2rem; padding-block: 1rem; }\n.ds-filter-bar label { font-size: .94rem; }\n.ds-filter-bar select { min-height: 40px; padding: .36rem 1.4rem .36rem .7rem; border: 1px solid var(--ink, #232522); border-radius: 0; background-color: transparent; color: var(--ink, #232522); }"
     }
   ],
   "narrative": {
-    "northStar": "Classic desktop",
-    "overview": "Nick introduces himself in an open window on coastal wallpaper. Project stories and contact details use the same familiar desktop controls.",
+    "northStar": "Ink portrait on warm paper",
+    "overview": "Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting, with enough space to read the name and introduction together.",
     "keyCharacteristics": [
-      "The black NP monogram stands alone in the toolbar.",
-      "The ink portrait sits directly on the wallpaper with its transparent edges visible."
+      "The bare NP monogram links home.",
+      "The frameless portrait shows the paper through its transparent edges."
     ],
     "rules": [],
     "dos": [
-      "Do leave room below and to the right of each raised key for its projecting sides and shadow."
+      "Do keep the link or label and its pointer target stationary while the button face moves."
     ],
     "donts": [
-      "Don't remove the text labels from the Work, About, and Contact keys."
+      "Don't number the experience links."
     ]
   }
 }

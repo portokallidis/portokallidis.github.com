@@ -1,9 +1,8 @@
-import { WindowTitle } from '../components/Desktop';
 import { contact } from '../content';
 
 export default function Privacy() {
   return <div className="frame inner-page">
-    <header className="page-intro"><WindowTitle icon="document">Site privacy.</WindowTitle></header>
+    <header className="page-intro"><h1>Site privacy<span className="stop">.</span></h1></header>
     <article className="prose privacy-copy">
       <h2>Reading the site</h2>
       <p>These pages, fonts, and illustrations come from the portfolio’s host. The site uses no analytics, advertising, or application cookies. The hosting provider may receive technical details such as your IP address when it delivers a page.</p>

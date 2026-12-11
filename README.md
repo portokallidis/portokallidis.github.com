@@ -22,6 +22,6 @@ The build produces the static site in `dist/`. The GitHub Pages workflow builds 
 
 ## Content and design
 
-Project records, education, publications, and case-study Markdown live in `src/content/`. The portrait, pixel-art wallpaper, and project illustrations live in `public/art/`. The desktop icons and window title bars are defined in `src/components/Desktop.tsx`. Impeccable uses [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) for the audience and visual direction.
+Project records, education, publications, and case-study Markdown live in `src/content/`. The portrait and project illustrations live in `public/art/`. The shared navigation, portrait and contact section use the typography and outline controls in `src/styles.css`. Impeccable uses [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) for the audience and visual direction.
 
 The evidence records and historical verification reports in `docs/` describe the earlier site at commit `64bc999`.

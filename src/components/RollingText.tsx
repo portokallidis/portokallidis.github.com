@@ -3,7 +3,7 @@ const disciplines = ['Software engineering', 'Applied AI', 'Technical leadership
 function TypeStrip() {
   return <div className="type-strip">
     {disciplines.map(label => <span key={label}>
-      {label}<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+      {label}<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
         <path d="m12 0 2.2 7.4 6.3-3.9-3.8 6.4L24 12l-7.3 2.1 3.8 6.4-6.3-3.9L12 24l-2.2-7.4-6.3 3.9 3.8-6.4L0 12l7.3-2.1-3.8-6.4 6.3 3.9z" />
       </svg>
     </span>)}

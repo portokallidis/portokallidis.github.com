@@ -12,12 +12,14 @@ People considering Nick for a software engineering role, a product collaboration
 
 ## Product purpose
 
-Open with “Hi, I’m Nick Portokallidis.” Follow his name with first-person, industry-neutral language about writing code, leading teams, and testing ideas. Visitors can browse the project index, publications, and education directly.
+Open with “Hi, I’m Nick Portokallidis.” Introduce his work across software, team leadership and AI research in the first person. Visitors can follow a project to its case study, browse publications and education on the About page, or get in touch.
 
 ## Brand commitments
 
-Nick’s illustrated portrait and standalone NP monogram identify his classic desktop portfolio. A rolling strip names his areas of practice. The experience links use unnumbered descriptions of software leadership, wearable systems, and published AI research.
+Nick’s ink portrait and standalone NP monogram identify the site. A rolling strip names his areas of practice. Unnumbered experience links lead to examples of software leadership, systems integration and published AI research.
 
 ## Content
 
-Feature the SYLVA AG education platform first and ThrombUS+ second. Use the approved records in `src/content` for project roles, dates, and publications. Distinguish Nick’s contribution from the wider programme’s aims. The prerendered pages keep the portfolio readable without JavaScript, and the rolling text has a static presentation for readers who prefer reduced motion.
+Feature SYLVA AG first, where Nick led development of a platform for creating courses, teaching and grading. Follow it with ThrombUS+, where he contributed to wearable sensing and software integration in deep vein thrombosis research. Use the approved records in `src/content` for roles, dates and publications.
+
+Prerender the pages so readers can browse without JavaScript. Keep the practice areas readable when visitors pause the strip or request reduced motion.

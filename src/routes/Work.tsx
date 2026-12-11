@@ -1,4 +1,3 @@
-import { WindowTitle } from '../components/Desktop';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { featuredProjects, projects } from '../content';
@@ -16,7 +15,7 @@ export default function Work() {
   return <>
     <div className="frame inner-page">
       <header className="page-intro">
-        <WindowTitle icon="folder">Project index.</WindowTitle>
+        <h1>Project index<span className="stop">.</span></h1>
         <p>Browse by field to see what I contributed to each project.</p>
       </header>
       <div className="filter-bar">

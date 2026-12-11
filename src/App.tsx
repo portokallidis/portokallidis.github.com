@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router';
-import { Brand } from './components/Shared';
-import { PixelIcon } from './components/Desktop';
+import { Arrow, Brand } from './components/Shared';
 import { contact } from './content';
 import { notFoundMeta, publishedRoute, retiredLabPaths, routeManifest, siteOrigin } from './route-manifest';
 
@@ -54,21 +53,18 @@ function NavigationEffects () {
 export default function App() {
   const { pathname } = useLocation();
   const published = publishedRoute(pathname);
-  const links = [{ path: '/work', label: 'Work', icon: 'folder' }, { path: '/about', label: 'About', icon: 'profile' }] as const;
-
+  const links = [{ path: '/work', label: 'Work' }, { path: '/about', label: 'About' }];
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="console-bar">
-      <div className="site-header frame">
-        <Brand />
-        <nav aria-label="Main navigation">
-          {links.map(({ path, label, icon }) => {
-            const active = published && (published.path === path || published.path.startsWith(path + '/'));
-            return <Link className="key" key={path} to={path} aria-current={active ? 'page' : undefined}><span className="key-cap"><PixelIcon name={icon} />{label}</span></Link>;
-          })}
-          <Link className="key" to="/#contact"><span className="key-cap"><PixelIcon name="mail" />Contact</span></Link>
-        </nav>
-      </div>
+    <header className="site-header frame">
+      <Brand />
+      <nav aria-label="Main navigation">
+        {links.map(({ path, label }) => {
+          const active = published && (published.path === path || published.path.startsWith(path + '/'));
+          return <Link key={path} to={path} aria-current={active ? 'page' : undefined}>{label}</Link>;
+        })}
+        <Link to="/#contact">Contact <Arrow diagonal /></Link>
+      </nav>
     </header>
     <main id="main-content" tabIndex={-1}>
       <Suspense fallback={<p className="frame loading" role="status">Loading page…</p>}>
@@ -89,9 +85,9 @@ export default function App() {
     <footer className="site-footer frame">
       <Brand />
       <nav aria-label="Footer navigation">
-        <a className="key" href={contact.github}><span className="key-cap">GitHub</span></a>
-        <a className="key" href="https://2018.nporto.com/"><span className="key-cap">Previous portfolio</span></a>
-        <Link className="key" to="/privacy"><span className="key-cap">Privacy</span></Link>
+        <a href={contact.github}>GitHub <Arrow diagonal /></a>
+        <a href="https://2018.nporto.com/">Previous portfolio <Arrow diagonal /></a>
+        <Link to="/privacy">Privacy</Link>
       </nav>
     </footer>
   </>;
