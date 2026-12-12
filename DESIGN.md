@@ -32,7 +32,7 @@ components:
 
 **Ink portrait on warm paper**
 
-Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person greeting on a plain warm-white background. Each selected project pairs his contribution with the official company or project logo.
+Fabian Irsara’s spare, portrait-first introduction informs the homepage. Nick’s ink drawing sits above a first-person headline on a plain warm-white background. Each selected project pairs his contribution with the official company or project logo.
 
 - The bare NP monogram links home.
 - The frameless portrait shows the paper through its transparent edges. Hovering the photo lets both eyes follow the mouse a little to the left or right. Touch and reduced motion keep the drawing still.
@@ -43,7 +43,7 @@ Use ink for headlines, muted gray for supporting text and a fine gray rule betwe
 
 ## Typography
 
-Use IBM Plex Mono throughout. Regular sets the greeting and body copy, italic emphasizes Nick’s name, medium identifies projects and metadata, and semibold distinguishes actions. Self-host the fonts so the publication list can render authors’ diacritics in the same family.
+Use IBM Plex Mono throughout. Regular sets the headline and body copy, italic emphasizes “research papers” in the headline, medium identifies projects and metadata, and semibold distinguishes actions. Self-host the fonts so the publication list can render authors’ diacritics in the same family.
 
 ## Layout
 

@@ -8,7 +8,7 @@ export default function Home() {
   return <>
     <section className="cover frame" aria-labelledby="cover-title">
       <Portrait cover />
-      <h1 id="cover-title">Hi, I’m <em>Nick Portokallidis</em><span className="stop">.</span></h1>
+      <h1 id="cover-title">I write software and <em>research papers</em><span className="stop">.</span></h1>
       <p className="cover-intro"><span>{taglineLines[0]}</span>{' '}<span>{taglineLines[1]}</span></p>
       <div className="cover-links">
         <a className="key" href="#selected-work"><span className="key-cap">See my work <Arrow down /></span></a>

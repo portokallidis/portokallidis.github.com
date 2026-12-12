@@ -12,7 +12,7 @@ People considering Nick for a software engineering role, a product collaboration
 
 ## Product purpose
 
-Open with “Hi, I’m Nick Portokallidis.” Follow with “Shipping software and products since 2009. Publishing research on AI.” Visitors can follow a project to its case study, browse publications and education on the About page, or get in touch.
+Open with “I write software and research papers.” Follow with “I’ve been building products since 2009. My research focuses on AI.” Visitors can follow a project to its case study, browse publications and education on the About page, or get in touch.
 
 ## Brand commitments
 

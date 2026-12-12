@@ -230,7 +230,7 @@ h1 em, h2 em { font-weight: inherit; }
   .site-header nav a { font-size: .89rem; }
   .cover { padding-block: 24px 48px; }
   .cover-portrait { width: 155px; margin-bottom: 20px; }
-  .cover h1 { font-size: clamp(2rem, 7.5vw, 2.65rem); }
+  .cover h1 { font-size: clamp(1.875rem, 7.5vw, 2.65rem); }
   .cover-intro { max-width: 42ch; font-size: 1rem; }
   .cover-links { gap: 23px; margin-top: 20px; }
   .feature-link { grid-template-columns: minmax(0,1fr) clamp(94px,26vw,148px); grid-template-areas: "field logo" "title logo" "summary summary"; gap: .2rem clamp(12px,3vw,22px); }

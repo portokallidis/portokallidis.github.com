@@ -1,5 +1,5 @@
 export const siteOrigin = import.meta.env?.VITE_SITE_ORIGIN ?? 'https://nporto.com';
-export const taglineLines = ['Shipping software and products since 2009.', 'Publishing research on AI.'] as const;
+export const taglineLines = ['I’ve been building products since 2009.', 'My research focuses on AI.'] as const;
 export const portfolioTagline = taglineLines.join(' ');
 export const routeManifest = [
   { path: '/', title: 'Nick Portokallidis | nporto.com', description: portfolioTagline, kind: 'home' },

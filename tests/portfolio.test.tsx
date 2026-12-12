@@ -2,11 +2,11 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { expect, it } from 'vitest';
 import Home from '../src/routes/Home';
-import { portfolioTagline, publishedRoute } from '../src/route-manifest';
+import { publishedRoute } from '../src/route-manifest';
 
-it('introduces Nick by name and exposes the areas of practice as a focusable list', () => {
+it('identifies Nick in the portrait and exposes the areas of practice as a focusable list', () => {
   render(<MemoryRouter><Home /></MemoryRouter>);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Nick Portokallidis/i);
+  expect(screen.getByRole('img', { name: 'Ink portrait of Nick Portokallidis' })).toBeInTheDocument();
   const areas = screen.getByRole('region', { name: 'Areas of practice' });
   expect(areas).toHaveAttribute('tabindex', '0');
   const list = within(areas).getByRole('list');
@@ -31,9 +31,10 @@ it('uses unnumbered descriptive experience links', () => {
 
 it('introduces Nick without assigning the visitor to an industry', () => {
   render(<MemoryRouter><Home /></MemoryRouter>);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hi, I’m Nick Portokallidis.');
-  const intro = screen.getByRole('region', { name: /Hi, I’m Nick Portokallidis/i });
-  expect(within(intro).getByRole('paragraph').textContent).toBe('Shipping software and products since 2009. Publishing research on AI.');
-  expect(publishedRoute('/')?.description).toBe(portfolioTagline);
+  const intro = screen.getByRole('region', { name: /I write software and research papers/i });
+  expect(within(intro).getByRole('heading', { level: 1 })).toHaveTextContent('I write software and research papers.');
+  const description = within(intro).getByRole('paragraph').textContent;
+  expect(description).toBe('I’ve been building products since 2009. My research focuses on AI.');
+  expect(publishedRoute('/')?.description).toBe(description);
   expect(intro).not.toHaveTextContent(/healthcare|teacher|classroom|ultrasound|medical|education/i);
 });

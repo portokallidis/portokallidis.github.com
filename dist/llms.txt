@@ -1,6 +1,6 @@
 # Nick Portokallidis
 
-> Shipping software and products since 2009. Publishing research on AI.
+> I’ve been building products since 2009. My research focuses on AI.
 
 Software engineering · Distributed Systems · Cloud Engineering · IoT · EdTech · AI pipelines · Software architecture · Systems integration · Knowledge graphs · Applied AI · Technical leadership · Research
 
