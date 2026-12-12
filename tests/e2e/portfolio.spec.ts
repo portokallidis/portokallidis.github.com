@@ -48,6 +48,8 @@ test('every route serves unique complete HTML before JavaScript', async ({ brows
       expect(content.length, route).toBeGreaterThan(150);
       expect(content, route).not.toMatch(/\bNikolaos\b|\bN\.\s+Portokallidis\b|portokallidis@gmail\.com/);
       if (route === '/') {
+        await expect(page.locator('h1')).toHaveText('Hi, I’m Nick Portokallidis.');
+        await expect(page.getByText('I write software and research papers.', { exact: true })).toBeVisible();
         await expect(page.locator('.cover-intro')).toHaveText(portfolioTagline);
         await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', portfolioTagline);
       }

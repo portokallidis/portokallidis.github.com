@@ -31,9 +31,11 @@ it('uses unnumbered descriptive experience links', () => {
 
 it('introduces Nick without assigning the visitor to an industry', () => {
   render(<MemoryRouter><Home /></MemoryRouter>);
-  const intro = screen.getByRole('region', { name: /I write software and research papers/i });
-  expect(within(intro).getByRole('heading', { level: 1 })).toHaveTextContent('I write software and research papers.');
-  const description = within(intro).getByRole('paragraph').textContent;
+  const intro = screen.getByRole('region', { name: /Hi, I’m Nick Portokallidis/i });
+  expect(within(intro).getByRole('heading', { level: 1 })).toHaveTextContent('Hi, I’m Nick Portokallidis.');
+  const [lead, details] = within(intro).getAllByRole('paragraph');
+  expect(lead.textContent).toBe('I write software and research papers.');
+  const description = details.textContent;
   expect(description).toBe('I’ve been building products since 2009. My research focuses on AI.');
   expect(publishedRoute('/')?.description).toBe(description);
   expect(intro).not.toHaveTextContent(/healthcare|teacher|classroom|ultrasound|medical|education/i);

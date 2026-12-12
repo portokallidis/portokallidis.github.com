@@ -118,7 +118,8 @@ main:focus { outline: 0; }
 .cover h1, .section h2, .contact-section h2, .inner-page h1, .bio-section h2, .feature h3 { letter-spacing: -.035em; text-wrap: balance; }
 .cover h1 { font-size: clamp(2rem, 5.7vw, 4.25rem); line-height: 1.12; }
 h1 em, h2 em { font-weight: inherit; }
-.cover-intro { max-width: 64ch; color: #464c45; margin-top: clamp(18px, 1.9vw, 28px); font-size: clamp(1rem, 1.32vw, 1.18rem); line-height: 1.6; text-wrap: balance; }
+.cover-lead { margin-top: clamp(16px, 1.8vw, 24px); font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.4; text-wrap: balance; }
+.cover-intro { max-width: 64ch; color: #464c45; margin-top: .5rem; font-size: clamp(1rem, 1.32vw, 1.18rem); line-height: 1.6; text-wrap: balance; }
 .cover-intro span { display: inline-block; max-width: 100%; }
 .cover-links { display: flex; flex-wrap: wrap; align-items: center; gap: 17px 32px; padding: 0 11px 9px 0; margin-top: 26px; }
 .ticker {
